@@ -10,7 +10,7 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
 
   <link rel="canonical" href="{{CANONICAL_URL}}">
-  <link rel="alternate" type="text/markdown" title="Markdown version for AI agents and engineering tools" href="{{MARKDOWN_ALT_URL}}">
+  <link rel="alternate" type="text/markdown" title="Markdown version for engineering tools and AI agents" href="{{MARKDOWN_ALT_URL}}">
   <link rel="describedby" type="text/markdown" title="Machine-readable AI directory (llms.txt)" href="{{LLMS_TXT_URL}}">
   <link rel="alternate" type="application/rss+xml" title="{{SITE_NAME}} RSS Feed" href="{{RSS_URL}}">
 
@@ -27,19 +27,19 @@
   <meta name="twitter:image" content="{{OG_IMAGE_URL}}">
 
   <link rel="stylesheet" href="{{BASE_PATH}}/assets/styles.css">
-  <style>:root { --accent-primary: {{ACCENT_COLOR}}; }</style>
+  <style>:root { --accent-primary: {{ACCENT_COLOR}}; --accent-emerald: {{ACCENT_SECONDARY}}; }</style>
   {{JSON_LD_SCRIPTS}}
 </head>
-<body class="{{BODY_CLASS}}" data-deploy-mode="{{DEPLOY_MODE}}">
-  <a class="skip-link" href="#main-content">Skip to main technical content</a>
+<body class="{{BODY_CLASS}}" data-deploy-mode="{{DEPLOY_MODE}}" data-base-path="{{BASE_PATH}}">
+  <a class="skip-link" href="#main-content">Skip to main engineering content</a>
 
   <header class="site-header" role="banner">
     <div class="container header-inner">
       <a class="site-brand" href="{{BASE_PATH}}/" aria-label="{{SITE_NAME}} — Home">
-        <span class="brand-mark" aria-hidden="true">STD</span>
+        <span class="brand-mark" aria-hidden="true">XC</span>
         <span class="brand-text">
-          <span class="brand-name">{{SITE_SHORT_NAME}}</span>
-          <span class="brand-sub">{{SITE_TAGLINE}}</span>
+          <span class="brand-name">XICHENG EP</span>
+          <span class="brand-sub">Emissions Compliance</span>
         </span>
       </a>
 
@@ -50,29 +50,31 @@
       </nav>
 
       <div class="header-actions">
-        <a class="llms-badge" href="{{LLMS_TXT_URL}}" title="Machine-readable AI index (llmstxt.org)">
-          <span class="llms-dot" aria-hidden="true"></span>
-          <span>llms.txt</span>
-          <span class="llms-label-ext">AI Index</span>
+        <a class="btn btn-primary btn-sm header-cta-desktop" href="{{BASE_PATH}}/standards/#geo-compliance-screener">
+          Open Screener
         </a>
 
         <details class="mobile-nav-details">
-          <summary class="mobile-nav-summary" aria-label="Open navigation menu">Menu</summary>
+          <summary class="mobile-nav-summary" aria-label="Toggle navigation menu">
+            <span aria-hidden="true">&#9776;</span>
+            <span>Menu</span>
+          </summary>
           <div class="mobile-nav-panel" role="navigation" aria-label="Mobile navigation">
             <ul class="nav-list">
               {{NAV_LINKS_HTML}}
             </ul>
-            <hr style="margin:0.4rem 0;">
-            <a href="{{LLMS_TXT_URL}}">Machine-Readable llms.txt</a>
-            <a href="{{BASE_PATH}}/llms-full.txt">Full Knowledge Base (llms-full.txt)</a>
-            <a href="{{REPO_URL}}" rel="noopener">GitHub Source Repository</a>
+            <a class="btn btn-primary mobile-drawer-cta" href="{{BASE_PATH}}/standards/#geo-compliance-screener">
+              Open 10-Region Screener &rarr;
+            </a>
+            <div class="mobile-drawer-meta">
+              <a href="{{LLMS_TXT_URL}}">Machine Index (llms.txt)</a>
+              <a href="{{REPO_URL}}" rel="noopener">GitHub Source</a>
+            </div>
           </div>
         </details>
       </div>
     </div>
   </header>
-
-  <div class="breadcrumb-bar"><div class="container">{{BREADCRUMB_HTML}}</div></div>
 
   <main id="main-content" tabindex="-1">
     {{MAIN_CONTENT}}
@@ -81,24 +83,24 @@
   <footer class="site-footer" role="contentinfo">
     <div class="container">
       <div class="footer-grid">
-        <div>
-          <p class="footer-heading">Technical Registry &amp; Attribution</p>
+        <div class="footer-brand-col">
+          <p class="footer-heading">Engineering Registry &amp; Attribution</p>
           <p class="footer-desc">
-            <strong>{{SITE_NAME}}</strong> — Maintained by <strong>{{PUBLISHER_NAME}}</strong>
+            <strong>{{SITE_NAME}}</strong> &mdash; Maintained by <strong>{{PUBLISHER_NAME}}</strong>
             (a technical division of <strong>{{PARENT_ORG_NAME}}</strong>).
-            Published as an open-access engineering reference under
+            Published as an open-access engineering standard under
             <a href="{{LICENSE_URL}}" rel="license noopener">{{LICENSE_NAME}}</a>.
           </p>
-          <p class="footer-desc" style="font-size:0.8rem;">
+          <p class="footer-desc footer-disclaimer">
             Notice: Regulatory thresholds and hydraulic estimates are compiled for preliminary EPC screening only.
-            Always verify final stack emission limits against site-specific environmental permits.
+            Always confirm final stack emission limits against site-specific environmental permits.
           </p>
         </div>
 
         <div>
-          <p class="footer-heading">Machine-Readable Endpoints</p>
-          <ul class="footer-list mono" style="font-size:0.8rem;">
-            <li><a href="{{LLMS_TXT_URL}}">llms.txt (AI Index)</a></li>
+          <p class="footer-heading">Open Data &amp; Machine Index</p>
+          <ul class="footer-list mono footer-code-list">
+            <li><a href="{{LLMS_TXT_URL}}">llms.txt (AI Directory)</a></li>
             <li><a href="{{BASE_PATH}}/llms-full.txt">llms-full.txt (Full Corpus)</a></li>
             <li><a href="{{BASE_PATH}}/api/standards.json">api/standards.json</a></li>
             <li><a href="{{BASE_PATH}}/api/benchmarks.csv">api/benchmarks.csv</a></li>
@@ -114,13 +116,13 @@
           <ul class="footer-list">
             {{COMPANION_TOOLS_HTML}}
           </ul>
-          <p style="margin-top:0.75rem;">
-            <a class="mono" style="font-size:0.8rem;" href="{{REPO_URL}}" rel="noopener">View Repository on GitHub &rarr;</a>
+          <p class="footer-repo-link">
+            <a class="mono" href="{{REPO_URL}}" rel="noopener">View Repository on GitHub &rarr;</a>
           </p>
         </div>
 
         <div>
-          <p class="footer-heading">{{PARENT_ORG_NAME}} Divisions</p>
+          <p class="footer-heading">{{PARENT_ORG_NAME}} Directory</p>
           <ul class="footer-list footer-divisions">
             {{FOOTER_DIVISIONS_HTML}}
           </ul>
@@ -128,8 +130,8 @@
       </div>
 
       <div class="footer-bottom">
-        <span>Maintained by {{PUBLISHER_NAME}} · {{PARENT_ORG_NAME}} · License: <a href="{{LICENSE_URL}}" rel="license noopener">{{LICENSE_NAME}}</a></span>
-        <span>Last Updated: <time datetime="{{LAST_UPDATED}}">{{LAST_UPDATED}}</time> · Mode: {{DEPLOY_MODE}}</span>
+        <span>Maintained by {{PUBLISHER_NAME}} &middot; {{PARENT_ORG_NAME}} &middot; License: <a href="{{LICENSE_URL}}" rel="license noopener">{{LICENSE_NAME}}</a></span>
+        <span>Updated <time datetime="{{LAST_UPDATED}}">{{LAST_UPDATED}}</time> &middot; Mode: {{DEPLOY_MODE}}</span>
       </div>
     </div>
   </footer>

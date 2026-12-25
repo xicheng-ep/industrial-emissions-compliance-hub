@@ -1204,13 +1204,21 @@
           <div class="screener-kpi-grid" id="gs-kpi-grid"></div>
           <div id="gs-spec-summary" class="callout callout-info" style="margin-top: 0; margin-bottom: 1rem;"></div>
           <div class="screener-alerts" id="gs-alerts"></div>
-          <div class="screener-exports" id="gs-exports" role="group" aria-label="Export screening results">
-            <button type="button" class="btn btn-sm" data-gs-export="markdown">Copy Markdown Summary</button>
-            <button type="button" class="btn btn-sm" data-gs-export="csv">Download CSV</button>
-            <button type="button" class="btn btn-sm" data-gs-export="json">Download JSON</button>
-            <button type="button" class="btn btn-teal btn-sm" data-gs-export="hash">Copy Shareable #hash URL</button>
+          <div class="screener-handoff" id="gs-handoff">
+            <div class="screener-handoff-copy" id="gs-handoff-copy"></div>
+            <div class="screener-action-cluster">
+              <details class="export-dropdown" id="gs-exports">
+                <summary class="btn btn-secondary">Export &amp; Share &#9662;</summary>
+                <div class="export-dropdown-menu" role="group" aria-label="Export screening results">
+                  <button type="button" class="popover-item" data-gs-export="markdown">Copy Markdown Summary</button>
+                  <button type="button" class="popover-item" data-gs-export="csv">Download CSV Spec</button>
+                  <button type="button" class="popover-item" data-gs-export="json">Download JSON Spec</button>
+                  <button type="button" class="popover-item" data-gs-export="hash">Copy Shareable #hash URL</button>
+                </div>
+              </details>
+              <a class="btn btn-primary" id="gs-rfq-cta" href="#" target="_blank" rel="noopener">Request Flagship Quote &rarr;</a>
+            </div>
           </div>
-          <div class="screener-handoff" id="gs-handoff"></div>
         </div>
       </div>
     `;
@@ -1251,6 +1259,8 @@
     const kpiGrid = mountEl.querySelector("#gs-kpi-grid");
     const specSummary = mountEl.querySelector("#gs-spec-summary");
     const alertsBox = mountEl.querySelector("#gs-alerts");
+    const handoffCopy = mountEl.querySelector("#gs-handoff-copy");
+    const rfqCta = mountEl.querySelector("#gs-rfq-cta");
     const handoffBox = mountEl.querySelector("#gs-handoff");
 
     if (kpiGrid) {
@@ -1347,31 +1357,26 @@
     }
 
     if (handoffBox) {
-      const domainLabel = String(siteConfig.publisher.divisionDomain || "air-emissions.com").replace(
+      const domainLabel = String(siteConfig.publisher.divisionDomain || "plastic-xc.com").replace(
         /^https?:\/\//i,
         ""
       );
       const compactFullLink =
         mode === "compact"
-          ? `<a class="btn btn-sm" href="${escapeHtml(
+          ? ` <a class="handoff-inline-link" href="${escapeHtml(
               `${siteConfig.basePath}/standards/#${stateHash}`
-            )}">Open Full 10-Region Matrix →</a>`
+            )}">Open Full 10-Region Workbench &rarr;</a>`
           : "";
 
-      handoffBox.innerHTML = `
-        <p>
-          <strong>Need stamped mass-transfer sizing or P&amp;ID review?</strong>
-          Transparent engineering handoff to <code>${escapeHtml(
-            domainLabel
-          )}</code> with these parameters prefilled via clean <code>#hash</code> state (zero tracking cookies, zero query pollution).
-        </p>
-        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
-          ${compactFullLink}
-          <a class="btn btn-primary" href="${escapeHtml(
-            rfqHandoffUrl
-          )}" target="_blank" rel="noopener">Request Engineering Review →</a>
-        </div>
-      `;
+      if (handoffCopy) {
+        handoffCopy.innerHTML = `<p><strong>Stamped sizing &amp; P&amp;ID review:</strong> Prefills these parameters directly to <code>${escapeHtml(
+          domainLabel
+        )}</code> via clean <code>#hash</code> state.${compactFullLink}</p>`;
+      }
+      if (rfqCta) {
+        rfqCta.setAttribute("href", rfqHandoffUrl);
+        rfqCta.textContent = `Request Flagship Quote \u2192 ${domainLabel}`;
+      }
     }
   }
 
@@ -1907,8 +1912,26 @@
   }
 
   // =========================================================================
-  // 5. Optional Print Helper ([data-print-page])
+  // 5. Popover / Drawer Dismissal & Print Helper
   // =========================================================================
+
+  function initPopoverDismiss() {
+    const selector = "details.export-dropdown[open], details.cite-popover[open], details.mobile-nav-details[open]";
+    document.addEventListener("click", (evt) => {
+      const openDetails = document.querySelectorAll(selector);
+      openDetails.forEach((d) => {
+        if (!d.contains(evt.target)) {
+          d.open = false;
+        }
+      });
+    });
+    document.addEventListener("keydown", (evt) => {
+      if (evt.key !== "Escape") return;
+      document.querySelectorAll(selector).forEach((d) => {
+        d.open = false;
+      });
+    });
+  }
 
   function initPrintButtons() {
     const btns = document.querySelectorAll("[data-print-page]");
@@ -1929,6 +1952,12 @@
 
   function bootstrap() {
     const siteConfig = getSiteConfig();
+
+    try {
+      initPopoverDismiss();
+    } catch {
+      // Fail silently
+    }
 
     try {
       initTableFilters();

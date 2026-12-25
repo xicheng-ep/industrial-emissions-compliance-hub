@@ -1,64 +1,49 @@
-<header class="page-header">
+<header class="editorial-subhero">
   <div class="container">
     <div class="subhero-row">
       <div class="subhero-main">
-        <span class="section-kicker">10-Region Regulatory Compliance Registry</span>
+        {{BREADCRUMB_HTML}}
+        <span class="hero-kicker">10-Region Regulatory Registry</span>
         <h1>{{PAGE_HEADING}}</h1>
-        <div class="doc-meta-strip">
-          <span>Jurisdictions: <strong>10 Industrial Regions</strong></span>
-          <span>Target Gases: <strong>HCl, HF, NH&#8323;, SO&#8322;, H&#8322;SO&#8324;, H&#8322;S, VOC</strong></span>
-          <span>Last Verified: <time datetime="{{LAST_VERIFIED}}">{{LAST_VERIFIED}}</time></span>
+        <p class="subhero-brief">{{DIRECT_ANSWER_TEXT}}</p>
+        <div class="subhero-meta-strip">
+          <span>10 Industrial Jurisdictions</span>
+          <span>7 Regulated Gases (HCl, HF, NH&#8323;, SO&#8322;, H&#8322;SO&#8324;, H&#8322;S, VOC)</span>
+          <span>Verified <time datetime="{{LAST_VERIFIED}}">{{LAST_VERIFIED}}</time></span>
         </div>
       </div>
 
       <div class="subhero-actions no-print">
-        <a class="btn btn-sm btn-teal" href="{{MARKDOWN_ALT_URL}}" type="text/markdown">Markdown Twin (.md)</a>
-        <a class="btn btn-sm" href="{{BASE_PATH}}/api/standards.json">standards.json</a>
-        <a class="btn btn-sm" href="{{BASE_PATH}}/api/benchmarks.csv">benchmarks.csv</a>
+        <a class="btn btn-sm btn-emerald" href="{{BASE_PATH}}/api/benchmarks.csv">Download CSV</a>
+        <details class="cite-popover">
+          <summary class="btn btn-sm btn-hero-ghost">Cite &amp; Export &#9662;</summary>
+          <div class="cite-popover-menu" role="group" aria-label="Copy citation and dataset exports">
+            <span class="popover-label">Copy Citation</span>
+            <button type="button" class="popover-item" data-copy-citation="apa">APA Format</button>
+            <button type="button" class="popover-item" data-copy-citation="ieee">IEEE Format</button>
+            <button type="button" class="popover-item" data-copy-citation="bibtex">BibTeX Entry</button>
+            <button type="button" class="popover-item" data-copy-citation="markdown">Markdown Link</button>
+            <hr>
+            <a class="popover-item" href="{{BASE_PATH}}/api/standards.json">Raw standards.json</a>
+            <a class="popover-item" href="{{MARKDOWN_ALT_URL}}" type="text/markdown">Plain Markdown View</a>
+            <button type="button" class="popover-item" data-print-page>Print A4 Datasheet</button>
+          </div>
+        </details>
+        <span class="sr-only">Canonical: {{CANONICAL_URL}}</span>
       </div>
     </div>
   </div>
 </header>
 
-<div class="container" style="padding-top:1.25rem;">
-  <section class="geo-answer-box" aria-label="Direct regulatory compliance summary">
-    <div class="geo-answer-label">
-      <span>Direct Regulatory Summary</span>
-      <span class="badge badge-info">Verified {{LAST_VERIFIED}}</span>
-    </div>
-    <p class="geo-answer-text">{{DIRECT_ANSWER_TEXT}}</p>
-  </section>
-
-  <div class="doc-utility-bar no-print" aria-label="Document citation and export toolbar">
-    <div class="citation-toolbar" role="group" aria-label="Copy citation format">
-      <span class="toolbar-label">Cite Dataset:</span>
-      <button type="button" class="btn btn-sm" data-copy-citation="apa">APA</button>
-      <button type="button" class="btn btn-sm" data-copy-citation="ieee">IEEE</button>
-      <button type="button" class="btn btn-sm" data-copy-citation="bibtex">BibTeX</button>
-      <button type="button" class="btn btn-sm" data-copy-citation="markdown">Markdown</button>
-    </div>
-    <div class="md-twin-group">
-      <a class="btn btn-sm btn-teal" href="{{MARKDOWN_ALT_URL}}" type="text/markdown">View as Markdown for AI Agents</a>
-      <button type="button" class="btn btn-sm" data-print-page>Print A4 PDF</button>
-      <span class="sr-only">Canonical: {{CANONICAL_URL}}</span>
-    </div>
-  </div>
-
-  <div class="callout callout-info" role="note">
-    <span class="callout-title">Reference Basis &amp; Permit Verification Notice</span>
-    <p>{{STANDARDS_DISCLAIMER}}</p>
-  </div>
-</div>
-
-<section class="section" aria-labelledby="screener-heading">
+<section class="section section-tight-top" aria-labelledby="screener-heading">
   <div class="container">
     <section id="geo-compliance-screener" class="screener-section" data-screener-mode="full" aria-labelledby="screener-heading">
       <div class="screener-topbar">
         <div>
-          <span class="section-kicker">Zero-Backend Client-Side Workbench</span>
+          <span class="section-kicker">Client-Side Engineering Workbench</span>
           <h2 id="screener-heading">10-Region Acid Gas Emission Compliance &amp; Scrubber Screener</h2>
         </div>
-        <span class="badge badge-info">Deterministic · Zero Server · Shareable #hash URL</span>
+        <span class="badge badge-info">Zero Login &middot; Shareable #hash State</span>
       </div>
 
       <div class="screener-interactive-mount" data-screener-root></div>
@@ -66,8 +51,8 @@
       <div class="screener-fallback-wrap" data-screener-fallback>
         <div class="section-header" style="margin-bottom:0.75rem;">
           <div>
-            <span class="section-kicker">Complete Static Matrix (100% Crawler &amp; Print Readable)</span>
-            <h3 id="matrix-heading" style="margin:0;">Ten-Jurisdiction Stack Emission Limits Table</h3>
+            <span class="section-kicker">Complete Regulatory Table</span>
+            <h3 id="matrix-heading" style="margin:0;">Ten-Jurisdiction Stack Emission Limits Matrix</h3>
           </div>
           <a class="btn btn-sm" href="{{BASE_PATH}}/api/standards.json">Raw JSON API</a>
         </div>
@@ -75,12 +60,17 @@
         <div class="table-filter-bar no-print">
           <label for="filter-standards-matrix" class="sr-only">Filter 10-region standards matrix table</label>
           <input id="filter-standards-matrix" type="search" class="table-search-input" data-table-filter="standards-matrix-table" placeholder="Filter by region (India, Saudi, UAE, Vietnam, EU, US), authority, or gas..." autocomplete="off">
-          <span class="mono" style="font-size:0.785rem;color:var(--ink-muted);" data-table-count="standards-matrix-table">10 International Jurisdictions</span>
+          <span class="mono table-count-label" data-table-count="standards-matrix-table">10 International Jurisdictions</span>
         </div>
 
         <p class="table-swipe-hint" aria-hidden="true">&larr; Swipe horizontally to inspect all 7 regulated gas streams &rarr;</p>
         <div class="spec-table-wrap" tabindex="0" role="region" aria-label="Ten-region industrial stack emission limits matrix">
           {{STANDARDS_MATRIX_TABLE_HTML}}
+        </div>
+
+        <div class="callout callout-info" role="note" style="margin-bottom:0;">
+          <span class="callout-title">Reference Basis &amp; Permit Verification Notice</span>
+          <p>{{STANDARDS_DISCLAIMER}}</p>
         </div>
       </div>
     </section>
@@ -92,21 +82,21 @@
     <span class="section-kicker">Mandatory Process Engineering Gates</span>
     <h2 id="red-flags-heading" style="margin-top:0;border:0;padding:0;">Five Critical Scrubber Safety &amp; Compliance Red Flags</h2>
 
-    <div class="card-grid" style="margin-top:1.25rem;">
+    <div class="guides-grid-3" style="margin-top:1.25rem;">
       <div class="callout callout-danger" style="margin:0;">
-        <span class="callout-title">Red Flag 1 &amp; 2 · Chemical Incompatibility</span>
+        <span class="callout-title">Red Flag 1 &amp; 2 &middot; Chemical Incompatibility</span>
         <p><strong>HF Present:</strong> Strictly ban glass-fiber FRP shells and ceramic packing; specify Virgin PP-H, PVDF, or synthetic-veil thermoplastic liners.</p>
         <p><strong>HCl + NH&#8323; or Acid + Cyanide:</strong> Never co-duct acid and ammonia (forms plugging NH&#8324;Cl white smoke) or acid and cyanide (fatal HCN evolution).</p>
       </div>
 
       <div class="callout callout-warn" style="margin:0;">
-        <span class="callout-title">Red Flag 3 &amp; 4 · Thermal &amp; 40HQ Logistics</span>
+        <span class="callout-title">Red Flag 3 &amp; 4 &middot; Thermal &amp; 40HQ Logistics</span>
         <p><strong>Gas Temp &gt;60&deg;C:</strong> Standard polypropylene softens structurally; install an emergency upstream quench section or upgrade to PVDF/CPVC/FRP.</p>
         <p><strong>Tower OD &gt;2.20 m:</strong> Exceeds ISO 40HQ container door clearance (2.34 m); specify CNC bolted split-shell or dual parallel towers.</p>
       </div>
 
       <div class="callout callout-info" style="margin:0;">
-        <span class="callout-title">Red Flag 5 · Ultra-Strict &le;5 mg/Nm&sup3; Permits</span>
+        <span class="callout-title">Red Flag 5 &middot; Ultra-Strict &le;5 mg/Nm&sup3; Permits</span>
         <p>Single-stage packed-bed scrubbers struggle to guarantee outlet concentrations <code>&le;5 mg/Nm&sup3;</code> (or <code>&le;1 ppm</code> NH&#8323;) under peak inlet surges. Specify 2-stage or 3-stage cross-flow/counter-current polishing with automated pH/ORP dosing.</p>
       </div>
     </div>
@@ -118,11 +108,11 @@
     <div class="section-header">
       <div>
         <span class="section-kicker">Authority Basis &amp; Reference Conditions</span>
-        <h2 id="regions-heading">Jurisdiction-by-Jurisdiction Regulatory Profiles</h2>
+        <h2 id="regions-heading">Jurisdiction-by-Jurisdiction Regulatory Profiles (10 Regions)</h2>
       </div>
       <a class="btn btn-sm" href="{{BASE_PATH}}/methodology/">Unit &amp; Normalization Basis &rarr;</a>
     </div>
-    <div class="card-grid">
+    <div class="regions-grid-2">
       {{REGIONS_DETAIL_CARDS_HTML}}
     </div>
   </div>
@@ -137,25 +127,25 @@
       </div>
     </div>
 
-    <div class="card-grid-2">
-      <figure class="figure-diagram">
+    <div class="schematic-stack">
+      <figure class="figure-diagram figure-full">
         <div class="figure-header">
           <span>FIG 1. Counter-Current Packed-Bed Wet Scrubber Zones</span>
           <a href="{{DIAGRAM_SCRUBBER_URL}}">Open SVG &rarr;</a>
         </div>
         <div class="figure-canvas">
-          <img src="{{DIAGRAM_SCRUBBER_URL}}" alt="Counter-current packed-bed wet scrubber schematic showing gas inlet, quench zone above 60C, packing bed, spray header, mist eliminator, and stack outlet" loading="lazy" width="960" height="580">
+          <img src="{{DIAGRAM_SCRUBBER_URL}}" alt="Counter-current packed-bed wet scrubber schematic showing gas inlet, quench zone above 60C, packing bed, spray header, mist eliminator, and stack outlet" width="960" height="580">
         </div>
         <figcaption class="figure-caption">Functional process zones and mandatory thermal/chemical interlocks.</figcaption>
       </figure>
 
-      <figure class="figure-diagram">
+      <figure class="figure-diagram figure-full">
         <div class="figure-header">
           <span>FIG 2. ISO 40HQ Shipping Container Split-Shell Threshold</span>
           <a href="{{DIAGRAM_CONTAINER_URL}}">Open SVG &rarr;</a>
         </div>
         <div class="figure-canvas">
-          <img src="{{DIAGRAM_CONTAINER_URL}}" alt="ISO 40HQ shipping container clearance comparison for single-piece scrubbers at or below 2.2m versus bolted split-shell assemblies above 2.2m" loading="lazy" width="960" height="520">
+          <img src="{{DIAGRAM_CONTAINER_URL}}" alt="ISO 40HQ shipping container clearance comparison for single-piece scrubbers at or below 2.2m versus bolted split-shell assemblies above 2.2m" width="960" height="520">
         </div>
         <figcaption class="figure-caption">Container door clearance geometry driving sea-freight cost economics.</figcaption>
       </figure>
@@ -168,19 +158,19 @@
     <div class="section-header">
       <div>
         <span class="section-kicker">Cross-Region Design Cases</span>
-        <h2 id="standards-bench-heading">Applied Scrubber RFQ Benchmark Matrix</h2>
+        <h2 id="standards-bench-heading">Applied Scrubber EPC Benchmark Matrix</h2>
       </div>
-      <a class="btn btn-sm btn-teal" href="{{BASE_PATH}}/api/benchmarks.csv">Download CSV</a>
+      <a class="btn btn-sm btn-emerald-subtle" href="{{BASE_PATH}}/api/benchmarks.csv">Download CSV</a>
     </div>
 
     <div class="table-filter-bar no-print">
-      <label for="filter-standards-benchmarks" class="sr-only">Filter applied scrubber RFQ benchmarks</label>
+      <label for="filter-standards-benchmarks" class="sr-only">Filter applied scrubber EPC benchmarks</label>
       <input id="filter-standards-benchmarks" type="search" class="table-search-input" data-table-filter="benchmarks-table" placeholder="Filter benchmark scenarios by gas, region, industry, or risk flag..." autocomplete="off">
-      <span class="mono" style="font-size:0.785rem;color:var(--ink-muted);" data-table-count="benchmarks-table">Applied Scenarios</span>
+      <span class="mono table-count-label" data-table-count="benchmarks-table">Applied Scenarios</span>
     </div>
 
     <p class="table-swipe-hint" aria-hidden="true">&larr; Swipe horizontally to compare benchmark columns &rarr;</p>
-    <div class="spec-table-wrap" tabindex="0" role="region" aria-label="Applied scrubber RFQ benchmark scenarios">
+    <div class="spec-table-wrap" tabindex="0" role="region" aria-label="Applied scrubber EPC benchmark scenarios">
       {{BENCHMARKS_TABLE_HTML}}
     </div>
   </div>

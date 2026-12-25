@@ -163,7 +163,7 @@ function resolveRuntimeConfig(rawConfig, cliArgs) {
     licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
     publishedDate: '2026-01-15',
     lastUpdated: '2026-12-25',
-    theme: { accentColor: '#0f4c81', accentSecondary: '#b45309' },
+    theme: { accentColor: '#0d6e5b', accentSecondary: '#10b981' },
   };
   const defaultParentOrg = {
     name: 'XICHENG EP LTD',
@@ -1128,9 +1128,9 @@ function buildCompanionToolsCardsHtml(config) {
 function buildStatsSummaryHtml(standardsData, benchmarksData, articles, faqsData) {
   const stats = [
     { value: String(standardsData.regions.length), label: 'Industrial Jurisdictions' },
-    { value: String(standardsData.gases.length), label: 'Regulated Acid/VOC Gases' },
+    { value: String(standardsData.gases.length), label: 'Regulated Acid & VOC Gases' },
     { value: String(benchmarksData.benchmarks.length), label: 'EPC Design Benchmarks' },
-    { value: `${articles.length} Guides / ${faqsData.faqs.length} FAQs`, label: 'Technical Knowledge Base' },
+    { value: `${articles.length} Guides · ${faqsData.faqs.length} FAQs`, label: 'Engineering Knowledge Base' },
   ];
   return `<div class="kpi-strip">${stats
     .map(
@@ -1140,6 +1140,82 @@ function buildStatsSummaryHtml(standardsData, benchmarksData, articles, faqsData
         )}</span></div>`
     )
     .join('')}</div>`;
+}
+
+function buildHomeStandardsPreviewTableHtml(standardsData, tableId = 'standards-preview-table') {
+  const previewGases = ['HCl', 'HF', 'NH3', 'SO2'];
+  const headerCols = [
+    '<th scope="col">Jurisdiction</th>',
+    '<th scope="col">Authority</th>',
+    ...previewGases.map((g) => `<th scope="col">${escapeHtml(g)}</th>`),
+    '<th scope="col">Ref. Basis</th>',
+  ].join('');
+
+  const rows = standardsData.regions
+    .map((r) => {
+      const gasCells = previewGases
+        .map((g) => {
+          const lim = r.limits[g] || { display: 'Permit-specific', strictFlag: false, note: '' };
+          const strictDot = lim.strictFlag ? ' <span class="badge badge-strict">Strict</span>' : '';
+          return `<td><span class="limit-val">${escapeHtml(lim.display)}</span>${strictDot}</td>`;
+        })
+        .join('');
+      const shortBasis = r.referenceConditions.length > 48
+        ? `${r.referenceConditions.slice(0, 46).trim()}…`
+        : r.referenceConditions;
+
+      return `<tr data-region="${escapeHtml(r.code)}">
+  <th scope="row"><strong>${escapeHtml(r.region)}</strong> <span class="badge badge-neutral">${escapeHtml(r.code)}</span></th>
+  <td>${escapeHtml(r.authority)}</td>
+  ${gasCells}
+  <td><span class="cell-basis" title="${escapeHtml(r.referenceConditions)}">${escapeHtml(shortBasis)}</span></td>
+</tr>`;
+    })
+    .join('\n');
+
+  return `<table id="${escapeHtml(tableId)}" class="spec-table standards-table standards-preview-table">
+  <thead><tr>${headerCols}</tr></thead>
+  <tbody>
+${rows}
+  </tbody>
+</table>`;
+}
+
+function buildCompactFootprintStripHtml(config) {
+  const parent = config.publisher.parentOrganization;
+  const net = parent.manufacturingNetwork || {};
+  const track = parent.trackRecord || {};
+  const cards = [
+    {
+      kicker: 'CORPORATE HQ',
+      value: `Shenzhen · Est. ${parent.established}`,
+      detail: 'Guangming District R&D & Export Desk (Office Only)',
+    },
+    {
+      kicker: 'PRODUCTION BASES',
+      value: `${net.baseCount || 4} CN Bases · 30+ Factories`,
+      detail: 'Shaoguan, Kunshan, Hai’an, Mingguang + 20+ Provinces',
+    },
+    {
+      kicker: 'ASEAN BRANCHES',
+      value: `${(net.overseasBranches || []).length || 2} Vietnam Branches`,
+      detail: 'Bac Giang (Est. 2023) & Ho Chi Minh City Service Hub',
+    },
+    {
+      kicker: 'QUALITY & EXPORT',
+      value: `${track.systemsDelivered || '2,600+'} Systems · ${parent.certificationsCount || 11} Certs`,
+      detail: `60+ Countries · ${track.standardLeadTime || '15–30 Working Days'} · 24h Hydro FAT`,
+    },
+  ];
+  return `<div class="cinema-footprint-strip">${cards
+    .map(
+      (c) => `<div class="cinema-footprint-item">
+  <span class="cinema-fp-kicker">${escapeHtml(c.kicker)}</span>
+  <strong class="cinema-fp-val">${escapeHtml(c.value)}</strong>
+  <span class="cinema-fp-detail">${escapeHtml(c.detail)}</span>
+</div>`
+    )
+    .join('\n')}</div>`;
 }
 
 function buildStandardsMatrixTableHtml(standardsData, tableId = 'standards-matrix-table') {
@@ -1207,8 +1283,9 @@ function buildRegionsDetailCardsHtml(standardsData) {
     .join('\n');
 }
 
-function buildBenchmarksTableHtml(benchmarksData, tableId = 'benchmarks-table') {
-  const rows = benchmarksData.benchmarks
+function buildBenchmarksTableHtml(benchmarksData, tableId = 'benchmarks-table', { limit = 0 } = {}) {
+  const list = limit > 0 ? benchmarksData.benchmarks.slice(0, limit) : benchmarksData.benchmarks;
+  const rows = list
     .map((b) => {
       const flowDisplay =
         b.flowM3h !== ''
@@ -1260,22 +1337,36 @@ ${rows}
 </table>`;
 }
 
-function buildArticlesGridHtml(articles, urlHelpers) {
-  return articles
-    .map(
-      (a) => `<article class="card card-is-linked">
+function buildArticlesGridHtml(articles, urlHelpers, { includeFaqCompanion = false, faqCount = 0, glossaryCount = 0 } = {}) {
+  const cards = articles.map(
+    (a) => `<article class="card card-is-linked">
   <div class="card-meta"><span class="badge badge-info">${escapeHtml(a.category)}</span><span><time datetime="${escapeHtml(
-        a.dateModified
-      )}">${escapeHtml(a.dateModified)}</time> · ${escapeHtml(a.readingTime)}</span></div>
+      a.dateModified
+    )}">${escapeHtml(a.dateModified)}</time> &middot; ${escapeHtml(a.readingTime)}</span></div>
   <h3 class="card-title"><a class="card-stretched-link" href="${escapeHtml(urlHelpers.rel(a.relPath))}">${escapeHtml(a.title)}</a></h3>
   <p class="card-excerpt">${escapeHtml(a.description || a.directAnswer)}</p>
   <div class="card-footer">
-    <span>Read Engineering Guide &rarr;</span>
-    <a class="card-secondary-action badge badge-neutral" href="${escapeHtml(urlHelpers.rel(a.mdRelPath))}" type="text/markdown">.md Twin</a>
+    <span class="card-cta-label">Read Engineering Guide &rarr;</span>
   </div>
 </article>`
-    )
-    .join('\n');
+  );
+
+  if (includeFaqCompanion) {
+    cards.push(`<article class="card card-is-linked card-companion-faq">
+  <div class="card-meta"><span class="badge badge-ok">FAQ &amp; GLOSSARY</span><span>${escapeHtml(
+      String(faqCount)
+    )} Q&amp;As &middot; ${escapeHtml(String(glossaryCount))} Terms</span></div>
+  <h3 class="card-title"><a class="card-stretched-link" href="${escapeHtml(
+      urlHelpers.rel('/faq/')
+    )}">Technical FAQ &amp; Engineering Glossary</a></h3>
+  <p class="card-excerpt">Direct-answer engineering guidance on PP 60&deg;C thermal ceilings, HF-vs-FRP bans, HCl+NH&#8323; salt plugging, QCVN 19:2024 Kp/Kv factors, 40HQ limits, and dual-unit terminology.</p>
+  <div class="card-footer">
+    <span class="card-cta-label">Explore Technical FAQ &rarr;</span>
+  </div>
+</article>`);
+  }
+
+  return cards.join('\n');
 }
 
 function buildFaqHtml(faqsData) {
@@ -1497,20 +1588,17 @@ function buildMediaGalleryHtml(config, urlHelpers, { featuredOnly = false } = {}
   const items = featuredOnly ? allMedia.filter((m) => m.featuredOnHome) : allMedia;
   if (items.length === 0) return '';
 
-  const gridClass = featuredOnly ? 'media-gallery-grid media-gallery-preview' : 'media-gallery-grid';
+  const gridClass = featuredOnly ? 'cinema-grid cinema-grid-3' : 'cinema-grid cinema-grid-4';
   const cards = items
-    .map((m) => {
+    .map((m, idx) => {
       const imgSrc = urlHelpers.rel(`/assets/media/${m.filename}`);
-      return `<figure class="media-card" id="${escapeHtml(m.id || slugify(m.filename))}">
-  <div class="media-frame media-thumb">
-    <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(m.alt)}" width="${escapeHtml(m.width)}" height="${escapeHtml(m.height)}" loading="lazy" decoding="async">
-  </div>
-  <figcaption class="media-caption">
-    <div class="media-meta media-caption-head">
-      <span class="badge badge-neutral">${escapeHtml(m.categoryLabel || m.category)}</span>
-      <strong class="media-title">${escapeHtml(m.title)}</strong>
-    </div>
-    <p class="media-desc">${escapeHtml(m.caption)}</p>
+      const indexTag = String(idx + 1).padStart(2, '0');
+      return `<figure class="cinema-card" id="${escapeHtml(m.id || slugify(m.filename))}">
+  <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(m.alt)}" width="${escapeHtml(m.width)}" height="${escapeHtml(m.height)}" decoding="async">
+  <span class="cinema-tag">${escapeHtml(indexTag)} &middot; ${escapeHtml(m.categoryLabel || m.category)}</span>
+  <figcaption class="cinema-scrim">
+    <strong class="cinema-title">${escapeHtml(m.title)}</strong>
+    <p class="cinema-desc">${escapeHtml(m.caption)}</p>
   </figcaption>
 </figure>`;
     })
@@ -2386,18 +2474,34 @@ async function build() {
   const companionToolsCardsHtml = buildCompanionToolsCardsHtml(config);
   const statsSummaryHtml = buildStatsSummaryHtml(standardsData, benchmarksData, articles, faqsData);
   const standardsMatrixHtml = buildStandardsMatrixTableHtml(standardsData, 'standards-matrix-table');
-  const screenerHomeFallbackHtml = buildStandardsMatrixTableHtml(standardsData, 'standards-preview-table');
+  const screenerHomeFallbackHtml = buildHomeStandardsPreviewTableHtml(standardsData, 'standards-preview-table');
   const regionsDetailCardsHtml = buildRegionsDetailCardsHtml(standardsData);
   const benchmarksTableHtml = buildBenchmarksTableHtml(benchmarksData, 'benchmarks-table');
-  const articlesGridHtml = buildArticlesGridHtml(articles, urlHelpers);
+  const homeBenchmarksPreviewHtml = buildBenchmarksTableHtml(benchmarksData, 'benchmarks-preview-table', { limit: 4 });
+  const articlesGridHtml = buildArticlesGridHtml(articles, urlHelpers, {
+    includeFaqCompanion: true,
+    faqCount: faqsData.faqs.length,
+    glossaryCount: glossaryData.terms.length,
+  });
   const { categoryButtons: faqCategoriesHtml, faqItems: faqListHtml } = buildFaqHtml(faqsData);
   const glossaryDlHtml = buildGlossaryDlHtml(glossaryData);
   const apiEndpointsTableHtml = buildApiEndpointsTableHtml(urlHelpers);
   const manufacturingFootprintHtml = buildManufacturingFootprintHtml(config);
+  const compactFootprintStripHtml = buildCompactFootprintStripHtml(config);
   const verifiedMediaGalleryHtml = buildMediaGalleryHtml(config, urlHelpers, { featuredOnly: false });
   const homeMediaPreviewHtml = buildMediaGalleryHtml(config, urlHelpers, { featuredOnly: true });
   const diagramScrubberUrl = urlHelpers.rel('/assets/diagrams/scrubber-zones.svg');
   const diagramContainerUrl = urlHelpers.rel('/assets/diagrams/container-split-40hq.svg');
+  const heroMediaItem =
+    (config.verifiedMedia || []).find((m) => m.filename === 'rooftop-multi-train-scrubber-installation.webp') ||
+    (config.verifiedMedia || [])[0] || {
+      filename: 'rooftop-multi-train-scrubber-installation.webp',
+      alt: 'Installed rooftop multi-train polypropylene packed-bed wet scrubber systems with centrifugal fans and stacks',
+      width: 1344,
+      height: 756,
+    };
+  const heroMediaUrl = urlHelpers.rel(`/assets/media/${heroMediaItem.filename}`);
+  const heroMediaAlt = heroMediaItem.alt;
   const ogImageUrl = urlHelpers.abs(config.seo?.ogImage || '/assets/media/manufacturing-base-aerial.webp');
   const rssUrl = urlHelpers.abs('/feed.xml');
   const llmsTxtAbsUrl = urlHelpers.abs('/llms.txt');
@@ -2440,7 +2544,8 @@ async function build() {
         SITE_NAME: escapeHtml(config.site.name),
         SITE_SHORT_NAME: escapeHtml(config.site.shortName),
         SITE_TAGLINE: escapeHtml(config.site.tagline),
-        ACCENT_COLOR: escapeHtml(config.site.theme?.accentColor || '#0f4c81'),
+        ACCENT_COLOR: escapeHtml(config.site.theme?.accentColor || '#0d6e5b'),
+        ACCENT_SECONDARY: escapeHtml(config.site.theme?.accentSecondary || '#10b981'),
         OG_TYPE: escapeHtml(ogType),
         OG_IMAGE_URL: escapeHtml(ogImageUrl),
         JSON_LD_SCRIPTS: wrapJsonLdScript(jsonLdGraph),
@@ -2492,20 +2597,23 @@ async function build() {
     const mainContent = renderTemplate(
       templates.home,
       {
-        HERO_EYEBROW: escapeHtml(config.site.eyebrow || 'Open Industrial Engineering Registry'),
+        HERO_EYEBROW: escapeHtml('XICHENG EP · 10-REGION COMPLIANCE REGISTRY'),
         HERO_TITLE: escapeHtml(config.site.name),
         HERO_SUBTITLE: escapeHtml(config.site.tagline),
         DIRECT_ANSWER_TEXT: escapeHtml(config.site.directAnswer),
+        HERO_MEDIA_URL: escapeHtml(heroMediaUrl),
+        HERO_MEDIA_ALT: escapeHtml(heroMediaAlt),
         BASE_PATH: config.runtime.basePath,
         MARKDOWN_ALT_URL: escapeHtml(markdownAltUrl),
         CANONICAL_URL: escapeHtml(canonicalUrl),
         STATS_SUMMARY_HTML: statsSummaryHtml,
         SCREENER_PREVIEW_FALLBACK_HTML: screenerHomeFallbackHtml,
         ARTICLES_GRID_HTML: articlesGridHtml,
-        BENCHMARKS_TABLE_HTML: benchmarksTableHtml,
+        BENCHMARKS_TABLE_HTML: homeBenchmarksPreviewHtml,
+        BENCHMARKS_TOTAL_COUNT: String(benchmarksData.benchmarks.length),
         DIAGRAM_SCRUBBER_URL: escapeHtml(diagramScrubberUrl),
         DIAGRAM_CONTAINER_URL: escapeHtml(diagramContainerUrl),
-        MANUFACTURING_FOOTPRINT_HTML: manufacturingFootprintHtml,
+        MANUFACTURING_FOOTPRINT_HTML: compactFootprintStripHtml,
         HOME_MEDIA_PREVIEW_HTML: homeMediaPreviewHtml,
         COMPANION_TOOLS_CARDS_HTML: companionToolsCardsHtml,
         API_ENDPOINTS_TABLE_HTML: apiEndpointsTableHtml,
@@ -2560,6 +2668,7 @@ async function build() {
     const mainContent = renderTemplate(
       templates.standards,
       {
+        BREADCRUMB_HTML: buildBreadcrumbHtml(breadcrumbs, urlHelpers),
         PAGE_HEADING: 'Ten-Region Industrial Air Emission Standards & Compliance Screener',
         DIRECT_ANSWER_TEXT: escapeHtml(directAnswer),
         BASE_PATH: config.runtime.basePath,
@@ -2642,15 +2751,15 @@ async function build() {
       : '';
 
     const relatedDiagramHtml = a.relatedDiagram
-      ? `<figure class="figure-diagram">
+      ? `<figure class="figure-diagram figure-full">
   <div class="figure-header">
-    <span>Reference Engineering Schematic</span>
+    <span>Reference Engineering Diagram</span>
     <a href="${escapeHtml(urlHelpers.rel(a.relatedDiagram))}">Open Full SVG &rarr;</a>
   </div>
   <div class="figure-canvas">
     <img src="${escapeHtml(urlHelpers.rel(a.relatedDiagram))}" alt="${escapeHtml(
           a.relatedDiagramCaption || a.title
-        )}" loading="lazy">
+        )}" width="960" height="580">
   </div>
   ${a.relatedDiagramCaption ? `<figcaption class="figure-caption">${escapeHtml(a.relatedDiagramCaption)}</figcaption>` : ''}
 </figure>`
@@ -2664,6 +2773,7 @@ async function build() {
     const mainContent = renderTemplate(
       templates.article,
       {
+        BREADCRUMB_HTML: buildBreadcrumbHtml(breadcrumbs, urlHelpers),
         ARTICLE_CATEGORY: escapeHtml(a.category),
         ARTICLE_TITLE: escapeHtml(a.title),
         ARTICLE_SUBTITLE: escapeHtml(a.subtitle),
@@ -2740,6 +2850,7 @@ async function build() {
     const mainContent = renderTemplate(
       templates.faq,
       {
+        BREADCRUMB_HTML: buildBreadcrumbHtml(breadcrumbs, urlHelpers),
         PAGE_HEADING: 'Technical Engineering FAQ & Scrubbing Glossary',
         DIRECT_ANSWER_TEXT: escapeHtml(directAnswer),
         BASE_PATH: config.runtime.basePath,
@@ -2802,6 +2913,7 @@ async function build() {
     const mainContent = renderTemplate(
       templates.methodology,
       {
+        BREADCRUMB_HTML: buildBreadcrumbHtml(breadcrumbs, urlHelpers),
         PAGE_HEADING: 'Data Methodology, Engineering Guardrails & Citation Policy',
         DIRECT_ANSWER_TEXT: escapeHtml(directAnswer),
         BASE_PATH: config.runtime.basePath,

@@ -109,11 +109,11 @@
   <text x="572" y="504" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#0e4d92">P-101</text>
 
   <!-- Chemical Dosing & Blowdown -->
-  <line x1="378" y1="500" x2="378" y2="532" stroke="#0e4d92" stroke-width="1.8" marker-end="url(#arrow-liquid)"/>
-  <text x="378" y="547" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#2e3d52">Blowdown / Drain</text>
+  <line x1="365" y1="500" x2="365" y2="532" stroke="#0e4d92" stroke-width="1.8" marker-end="url(#arrow-liquid)"/>
+  <text x="410" y="547" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#2e3d52">Blowdown / Drain</text>
 
-  <line x1="462" y1="532" x2="462" y2="504" stroke="#0d6969" stroke-width="1.8" marker-end="url(#arrow-gas-clean)"/>
-  <text x="462" y="547" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#0d6969">NaOH / H₂SO₄ Dosing</text>
+  <line x1="484" y1="532" x2="484" y2="504" stroke="#0d6969" stroke-width="1.8" marker-end="url(#arrow-gas-clean)"/>
+  <text x="430" y="547" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#0d6969">NaOH / H₂SO₄ Dosing</text>
 
   <!-- Left Side Zone Callouts -->
   <g font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">

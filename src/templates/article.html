@@ -1,47 +1,46 @@
-<header class="page-header">
+<header class="editorial-subhero">
   <div class="container">
     <div class="subhero-row">
       <div class="subhero-main">
-        <span class="section-kicker">{{ARTICLE_CATEGORY}}</span>
+        {{BREADCRUMB_HTML}}
+        <span class="hero-kicker">{{ARTICLE_CATEGORY}}</span>
         <h1>{{ARTICLE_TITLE}}</h1>
         <p class="subhero-brief">{{ARTICLE_SUBTITLE}}</p>
-        <div class="doc-meta-strip">
-          <span>Published: <time datetime="{{ARTICLE_DATE_PUBLISHED}}">{{ARTICLE_DATE_PUBLISHED}}</time></span>
-          <span>Updated: <time datetime="{{ARTICLE_DATE_MODIFIED}}">{{ARTICLE_DATE_MODIFIED}}</time></span>
-          <span>Read Time: <strong>{{ARTICLE_READING_TIME}}</strong></span>
-          <span>Doc ID: <code>{{ARTICLE_SLUG}}</code></span>
+        <div class="subhero-meta-strip">
+          <span>Published <time datetime="{{ARTICLE_DATE_PUBLISHED}}">{{ARTICLE_DATE_PUBLISHED}}</time></span>
+          <span>Updated <time datetime="{{ARTICLE_DATE_MODIFIED}}">{{ARTICLE_DATE_MODIFIED}}</time></span>
+          <span>{{ARTICLE_READING_TIME}}</span>
+          <span>ID: <code>{{ARTICLE_SLUG}}</code></span>
         </div>
       </div>
 
       <div class="subhero-actions no-print">
-        <a class="btn btn-sm btn-teal" href="{{MARKDOWN_ALT_URL}}" type="text/markdown">View Markdown (.md)</a>
-        <a class="btn btn-sm btn-primary" href="{{BASE_PATH}}/standards/#geo-compliance-screener">Compliance Screener</a>
+        <a class="btn btn-sm btn-emerald" href="{{BASE_PATH}}/standards/#geo-compliance-screener">Compliance Screener</a>
+        <details class="cite-popover">
+          <summary class="btn btn-sm btn-hero-ghost">Cite &amp; Export &#9662;</summary>
+          <div class="cite-popover-menu" role="group" aria-label="Copy article citation and export">
+            <span class="popover-label">Copy Citation</span>
+            <button type="button" class="popover-item" data-copy-citation="apa">APA Format</button>
+            <button type="button" class="popover-item" data-copy-citation="ieee">IEEE Format</button>
+            <button type="button" class="popover-item" data-copy-citation="bibtex">BibTeX Entry</button>
+            <button type="button" class="popover-item" data-copy-citation="markdown">Markdown Link</button>
+            <hr>
+            <a class="popover-item" href="{{MARKDOWN_ALT_URL}}" type="text/markdown">Plain Markdown View</a>
+            <button type="button" class="popover-item" data-print-page>Print A4 Datasheet</button>
+          </div>
+        </details>
       </div>
     </div>
   </div>
 </header>
 
-<div class="container" style="padding-top:1.25rem;padding-bottom:2.5rem;">
-  <div class="doc-utility-bar no-print" aria-label="Article citation and machine-readable links">
-    <div class="citation-toolbar" role="group" aria-label="Copy citation format">
-      <span class="toolbar-label">Cite Article:</span>
-      <button type="button" class="btn btn-sm" data-copy-citation="apa">APA</button>
-      <button type="button" class="btn btn-sm" data-copy-citation="ieee">IEEE</button>
-      <button type="button" class="btn btn-sm" data-copy-citation="bibtex">BibTeX</button>
-      <button type="button" class="btn btn-sm" data-copy-citation="markdown">Markdown</button>
-    </div>
-    <div class="md-twin-group">
-      <a class="btn btn-sm btn-teal" href="{{MARKDOWN_ALT_URL}}" type="text/markdown">View as Markdown for AI Agents</a>
-      <button type="button" class="btn btn-sm" data-print-page>Print A4 PDF</button>
-    </div>
-  </div>
-
+<div class="container" style="padding-top:1.75rem;padding-bottom:2.75rem;">
   <div class="article-layout">
     <article class="article-main" data-article-slug="{{ARTICLE_SLUG}}">
       <section class="geo-answer-box" aria-label="Direct technical answer">
         <div class="geo-answer-label">
-          <span>Direct Technical Answer</span>
-          <span class="badge badge-info">Engineering Benchmark</span>
+          <span>Executive Engineering Summary</span>
+          <span class="badge badge-info">Verified Reference</span>
         </div>
         <p class="geo-answer-text">{{DIRECT_ANSWER_TEXT}}</p>
         <div class="badge-list" style="margin-top:0.85rem;">
@@ -68,12 +67,12 @@
         <div>
           <strong style="display:block;color:var(--ink-primary);margin-bottom:0.25rem;">Need Stamped GA Drawings or Mass-Transfer Verification?</strong>
           <p>
-            Run preliminary sizing in the zero-backend <a href="{{BASE_PATH}}/standards/#geo-compliance-screener">10-Region Compliance Screener</a>,
-            or submit your process stream parameters (gas composition, temperature, airflow, local permit limit) for formal EPC engineering review.
+            Run preliminary sizing in the <a href="{{BASE_PATH}}/standards/#geo-compliance-screener">10-Region Compliance Screener</a>,
+            or submit your process stream parameters (gas composition, temperature, airflow, local permit limit) to the flagship XICHENG EP engineering desk.
           </p>
         </div>
         <a class="btn btn-primary" href="{{RFQ_HANDOFF_URL}}" target="_blank" rel="noopener">
-          Request Engineering Review &rarr;
+          Request Flagship Quote &rarr; plastic-xc.com
         </a>
       </aside>
     </article>
@@ -87,12 +86,12 @@
       </div>
 
       <div class="sidebar-card">
-        <p class="sidebar-title">AI &amp; Data Companion</p>
+        <p class="sidebar-title">Engineering Companion</p>
         <ul class="toc-list mono" style="font-size:0.78rem;">
-          <li><a href="{{MARKDOWN_ALT_URL}}" type="text/markdown">Markdown Twin (.md)</a></li>
           <li><a href="{{BASE_PATH}}/standards/#geo-compliance-screener">10-Region Screener Tool</a></li>
-          <li><a href="{{BASE_PATH}}/api/standards.json">standards.json API</a></li>
-          <li><a href="{{BASE_PATH}}/api/benchmarks.csv">benchmarks.csv Dataset</a></li>
+          <li><a href="{{BASE_PATH}}/api/standards.json">standards.json Dataset</a></li>
+          <li><a href="{{BASE_PATH}}/api/benchmarks.csv">benchmarks.csv Export</a></li>
+          <li><a href="{{MARKDOWN_ALT_URL}}" type="text/markdown">Plain Markdown Version</a></li>
           <li><a href="{{BASE_PATH}}/llms.txt">Registry llms.txt</a></li>
         </ul>
       </div>
@@ -127,7 +126,7 @@
       </div>
       <a class="btn btn-sm" href="{{BASE_PATH}}/#engineering-guides">All Guides &rarr;</a>
     </div>
-    <div class="related-articles-wrap">
+    <div class="related-grid-2">
       {{RELATED_ARTICLES_HTML}}
     </div>
   </div>
