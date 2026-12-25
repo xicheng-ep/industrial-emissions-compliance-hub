@@ -124,7 +124,7 @@ function resolveRuntimeConfig(rawConfig, cliArgs) {
     throw new Error(`Invalid deployMode "${deployMode}". Expected "ghpages" or "cname".`);
   }
 
-  const org = (rawConfig.github?.org || 'xicheng02310-wq').trim();
+  const org = (rawConfig.github?.org || 'xicheng-ep').trim();
   const repo = (rawConfig.github?.repo || 'industrial-emissions-compliance-hub').trim();
   const branch = (rawConfig.github?.branch || 'main').trim();
   const repoUrl = (rawConfig.github?.repoUrl || `https://github.com/${org}/${repo}`).replace(/\/+$/, '');

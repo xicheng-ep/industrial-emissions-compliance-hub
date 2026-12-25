@@ -3,7 +3,7 @@
 > **Zero-Cost, Zero-Dependency GitHub Pages GEO Static-Site Engine & Open Industrial Air-Pollution Engineering Registry**
 
 [![Runtime: Node >=18](https://img.shields.io/badge/Node.js-%3E%3D18%20(Zero%20Deps)-0f4c81)](#local-development--verification-commands)
-[![Live Hub: xicheng02310-wq.github.io](https://img.shields.io/badge/GitHub%20Pages-xicheng02310--wq%20(%240%2Fmo)-0f766e)](#live-site--machine-readable-ai-discovery-endpoints)
+[![Live Hub: xicheng-ep.github.io](https://img.shields.io/badge/GitHub%20Pages-xicheng02310--wq%20(%240%2Fmo)-0f766e)](#live-site--machine-readable-ai-discovery-endpoints)
 [![Code License: MIT](https://img.shields.io/badge/Code-MIT-334155)](#license--attribution)
 [![Data License: CC-BY-4.0](https://img.shields.io/badge/Data%20%26%20Docs-CC--BY--4.0-b45309)](#license--attribution)
 
@@ -20,9 +20,9 @@ This open-access engineering repository compiles industrial stack emission limit
 Every deployment supports **both** native Stage-A GitHub Pages subpath hosting (`ghpages` mode — zero DNS changes required) and optional future Stage-B custom subdomain hosting (`cname` mode) from the same repository:
 
 - **Default Stage-A Live GitHub Pages URL (`ghpages` mode, $0/month, no DNS admin needed):**
-  `https://xicheng02310-wq.github.io/industrial-emissions-compliance-hub/`
+  `https://xicheng-ep.github.io/industrial-emissions-compliance-hub/`
 - **Optional Branded Free GitHub Organization (verified available `HTTP 404` on 2026-12-25):**
-  Create free GitHub Organization `xicheng-ep` under `xicheng02310-wq` and set `"org": "xicheng-ep"` in `config/site.config.json` to publish cleanly at `https://xicheng-ep.github.io/industrial-emissions-compliance-hub/`.
+  Create free GitHub Organization `xicheng-ep` under `xicheng-ep` and set `"org": "xicheng-ep"` in `config/site.config.json` to publish cleanly at `https://xicheng-ep.github.io/industrial-emissions-compliance-hub/`.
 - **Optional Future Stage-B Custom Subdomain (`cname` mode):**
   `https://standards.air-emissions.com/` (activate anytime via 1 DNS `CNAME` record + `"deployMode": "cname"`).
 
@@ -112,15 +112,15 @@ All visual proof is bundled locally into GitHub Pages (Fastly CDN) so AI crawler
 
 No paid hosting, no domain DNS admin access, no database, no `npm install`, and no local command-line tools are required to publish and maintain this hub:
 
-### Step 1 — Push to `xicheng02310-wq` & Enable GitHub Pages (1 Minute)
+### Step 1 — Push to `xicheng-ep` & Enable GitHub Pages (1 Minute)
 
 > **Account-Safety Check Before Pushing (`gh auth status`):**
-> Before running `git push` or `gh repo create` from a local terminal, ALWAYS run `gh auth status` first to verify that your active CLI identity is **`xicheng02310-wq`** — NOT another personal/developer account cached in `GH_TOKEN` or Git Credential Manager! If another account is active on your workstation, switch credentials or upload cleanly via the GitHub Web UI / GitHub Desktop signed in as **`xicheng02310-wq`**.
+> Before running `git push` or `gh repo create` from a local terminal, ALWAYS run `gh auth status` first to verify that your active CLI identity is **`xicheng-ep`** — NOT another personal/developer account cached in `GH_TOKEN` or Git Credential Manager! If another account is active on your workstation, switch credentials or upload cleanly via the GitHub Web UI / GitHub Desktop signed in as **`xicheng-ep`**.
 
-1. Create a public repository named `industrial-emissions-compliance-hub` under **`xicheng02310-wq`** *(or optionally create free Organization **`xicheng-ep`** under `xicheng02310-wq` first and update `"org": "xicheng-ep"` in `config/site.config.json`)*, then push this template to branch `main`.
+1. Create a public repository named `industrial-emissions-compliance-hub` under **`xicheng-ep`** *(or optionally create free Organization **`xicheng-ep`** under `xicheng-ep` first and update `"org": "xicheng-ep"` in `config/site.config.json`)*, then push this template to branch `main`.
 2. Open **Settings → Pages → Build and deployment → Source** and select **GitHub Actions**.
 3. Wait ~30 seconds for `.github/workflows/deploy-pages.yml` to build, pass all **7 automated GEO, media & redline audits**, and publish your live site at:
-   `https://xicheng02310-wq.github.io/industrial-emissions-compliance-hub/`
+   `https://xicheng-ep.github.io/industrial-emissions-compliance-hub/`
 
 ### Step 2 — Edit Content Directly in the GitHub Browser UI (Zero Code)
 - Edit site title, organization/account name, repository name, contact email (`xicheng023@outlook.com`), or custom domain in [`config/site.config.json`](config/site.config.json).
@@ -133,9 +133,9 @@ No paid hosting, no domain DNS admin access, no database, no `npm install`, and 
 - **Automatic IndexNow Pings (Bing → ChatGPT Search — works in Stage A `*.github.io` immediately!):**
   1. Generate a random 32-character hex key (e.g., `openssl rand -hex 16`).
   2. In GitHub, open **Settings → Secrets and variables → Actions → New repository secret**, add `INDEXNOW_KEY` with your hex key.
-  3. On every subsequent deploy, `deploy-pages.yml` automatically publishes `<siteUrl>/<INDEXNOW_KEY>.txt` and triggers `indexnow-ping.yml` to submit every URL in `dist/sitemap.xml` with the exact subpath `keyLocation` (`https://xicheng02310-wq.github.io/industrial-emissions-compliance-hub/<key>.txt`) to `https://api.indexnow.org/indexnow`. You can also trigger manual pings or dry-runs anytime from **Actions → IndexNow Ping**.
+  3. On every subsequent deploy, `deploy-pages.yml` automatically publishes `<siteUrl>/<INDEXNOW_KEY>.txt` and triggers `indexnow-ping.yml` to submit every URL in `dist/sitemap.xml` with the exact subpath `keyLocation` (`https://xicheng-ep.github.io/industrial-emissions-compliance-hub/<key>.txt`) to `https://api.indexnow.org/indexnow`. You can also trigger manual pings or dry-runs anytime from **Actions → IndexNow Ping**.
 - **Optional Future Stage-B Custom Subdomain (`cname` mode, when DNS admin access is available):**
-  1. Add a single DNS `CNAME` record at your DNS registrar (e.g., `standards.air-emissions.com` → `xicheng02310-wq.github.io`, or `<org>.github.io`).
+  1. Add a single DNS `CNAME` record at your DNS registrar (e.g., `standards.air-emissions.com` → `xicheng-ep.github.io`, or `<org>.github.io`).
   2. Set `"deployMode": "cname"` and `"customDomain": "standards.air-emissions.com"` in `config/site.config.json` and commit.
   3. GitHub Actions automatically emits `dist/CNAME`, switches all canonical/asset URLs to root `/`, and GitHub Pages provisions free Let's Encrypt HTTPS.
 
@@ -147,10 +147,10 @@ This template ships with four pre-configured division presets in `config/divisio
 
 | Preset Name | Role & Target GitHub Repo (`ghpages`) | Optional Stage-B Subdomain (`cname`) | Verified Live RFQ Endpoint | Engineering Focus |
 | --- | --- | --- | --- | --- |
-| `air-emissions` *(default active repo)* | Vertical Hub · `xicheng02310-wq/industrial-emissions-compliance-hub` | `standards.air-emissions.com` | `https://plastic-xc.com/contact-us/` *(Flagship `#hash` handoff; vertical portal: `air-emissions.com/fast-quote/`)* | 10-region stack limits, acid-gas/VOC wet scrubbers, 40HQ sizing & EPC bid audits |
-| `plastic-xc` | **Flagship Full-Line Hub** · `xicheng02310-wq/thermoplastic-fabrication-standards-hub` | `data.plastic-xc.com` | `https://plastic-xc.com/contact-us/` | Full-line XICHENG EP engineering standards (wet scrubbers, VOC carbon, tanks, hoods, fans, ducts, dampers, PP/PPs/PVC/PVDF fabrication & DVS 2207 welding) |
-| `xicheng-lab` | Vertical Hub · `xicheng02310-wq/lab-exhaust-compliance-hub` | `guides.xicheng-lab.com` | `https://xicheng-lab.com/contact-us/` *(parent: `plastic-xc.com`)* | Laboratory acid-digestion fume hoods, HF/perchloric wash-down ducting & rooftop scrubbers |
-| `pickling-tank` | Vertical Hub · `xicheng02310-wq/pickling-tank-engineering-hub` | `specs.pickling-tank.com` | `https://pickling-tank.com/request-a-quote/` *(parent: `plastic-xc.com`)* | DVS 2205 thermoplastic pickling tanks, HCl/HF/H2SO4 baths & lip-hood fume capture |
+| `air-emissions` *(default active repo)* | Vertical Hub · `xicheng-ep/industrial-emissions-compliance-hub` | `standards.air-emissions.com` | `https://plastic-xc.com/contact-us/` *(Flagship `#hash` handoff; vertical portal: `air-emissions.com/fast-quote/`)* | 10-region stack limits, acid-gas/VOC wet scrubbers, 40HQ sizing & EPC bid audits |
+| `plastic-xc` | **Flagship Full-Line Hub** · `xicheng-ep/thermoplastic-fabrication-standards-hub` | `data.plastic-xc.com` | `https://plastic-xc.com/contact-us/` | Full-line XICHENG EP engineering standards (wet scrubbers, VOC carbon, tanks, hoods, fans, ducts, dampers, PP/PPs/PVC/PVDF fabrication & DVS 2207 welding) |
+| `xicheng-lab` | Vertical Hub · `xicheng-ep/lab-exhaust-compliance-hub` | `guides.xicheng-lab.com` | `https://xicheng-lab.com/contact-us/` *(parent: `plastic-xc.com`)* | Laboratory acid-digestion fume hoods, HF/perchloric wash-down ducting & rooftop scrubbers |
+| `pickling-tank` | Vertical Hub · `xicheng-ep/pickling-tank-engineering-hub` | `specs.pickling-tank.com` | `https://pickling-tank.com/request-a-quote/` *(parent: `plastic-xc.com`)* | DVS 2205 thermoplastic pickling tanks, HCl/HF/H2SO4 baths & lip-hood fume capture |
 
 ### How to Switch Presets
 - **Option A — One-Off Build / Test via CLI:**
@@ -181,7 +181,7 @@ Requires only **Node.js >= 18** (zero `npm install` needed):
 
 ```bash
 npm run build           # Build using config/site.config.json deployMode (default: ghpages)
-npm run build:ghpages   # Build for https://xicheng02310-wq.github.io/<repo>/ (no CNAME)
+npm run build:ghpages   # Build for https://xicheng-ep.github.io/<repo>/ (no CNAME)
 npm run build:cname     # Build for https://<customDomain>/ (emits dist/CNAME)
 npm run check           # Run 7-gate GEO, link, schema, redline & local-media audit
 npm run check:ghpages   # Audit dist/ against ghpages subpath rules
@@ -226,7 +226,7 @@ Machine-readable citation metadata (CFF 1.2.0) is generated from `config/site.co
   year         = {2026},
   version      = {1.0.0},
   publisher    = {XICHENG EP LTD},
-  url          = {https://xicheng02310-wq.github.io/industrial-emissions-compliance-hub/},
+  url          = {https://xicheng-ep.github.io/industrial-emissions-compliance-hub/},
   license      = {CC-BY-4.0}
 }
 ```
