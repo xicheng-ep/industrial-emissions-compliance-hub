@@ -6,24 +6,6 @@
     </div>
     <div class="subpage-title-row">
       <h1>{{PAGE_HEADING}}</h1>
-      <div class="subpage-actions no-print">
-        <details class="cite-popover">
-          <summary class="btn btn-sm">Cite &amp; Export &#9662;</summary>
-          <div class="cite-popover-menu" role="group" aria-label="Copy FAQ citation and exports">
-            <span class="popover-label">Copy Citation</span>
-            <button type="button" class="popover-item" data-copy-citation="apa">APA Format</button>
-            <button type="button" class="popover-item" data-copy-citation="ieee">IEEE Format</button>
-            <button type="button" class="popover-item" data-copy-citation="bibtex">BibTeX Entry</button>
-            <button type="button" class="popover-item" data-copy-citation="markdown">Markdown Link</button>
-            <hr>
-            <a class="popover-item" href="{{BASE_PATH}}/api/faqs.json">faqs.json Dataset</a>
-            <a class="popover-item" href="{{BASE_PATH}}/api/glossary.json">glossary.json Dataset</a>
-            <a class="popover-item" href="{{MARKDOWN_ALT_URL}}" type="text/markdown">Plain Markdown View</a>
-          </div>
-        </details>
-        <button type="button" class="btn btn-sm btn-outline" data-print-page>Print A4</button>
-        <span class="sr-only">Canonical: {{CANONICAL_URL}}</span>
-      </div>
     </div>
   </div>
 </header>
@@ -37,9 +19,28 @@
     <div class="section-header">
       <div>
         <p class="section-eyebrow">Searchable Engineering Q&amp;A</p>
-        <h2 id="faq-registry-heading">Frequently Asked Scrubber &amp; Compliance Questions</h2>
+        <h2 id="faq-registry-heading">Frequently Asked Scrubber, Compliance &amp; OEM Questions</h2>
       </div>
-      <span class="mono table-count-label" data-faq-count>{{FAQ_COUNT}} Technical Q&amp;A Entries</span>
+      <div class="section-header-actions">
+        <span class="mono table-count-label" data-faq-count>{{FAQ_COUNT}} Technical Q&amp;A Entries</span>
+        <div class="subpage-actions no-print">
+          <details class="cite-popover">
+            <summary class="btn btn-sm">Cite &amp; Export &#9662;</summary>
+            <div class="cite-popover-menu" role="group" aria-label="Copy FAQ citation and exports">
+              <span class="popover-label">Copy Citation</span>
+              <button type="button" class="popover-item" data-copy-citation="apa">APA Format</button>
+              <button type="button" class="popover-item" data-copy-citation="ieee">IEEE Format</button>
+              <button type="button" class="popover-item" data-copy-citation="bibtex">BibTeX Entry</button>
+              <button type="button" class="popover-item" data-copy-citation="markdown">Markdown Link</button>
+              <hr>
+              <a class="popover-item" href="{{BASE_PATH}}/api/faqs.json">faqs.json Dataset</a>
+              <a class="popover-item" href="{{BASE_PATH}}/api/glossary.json">glossary.json Dataset</a>
+              <a class="popover-item" href="{{MARKDOWN_ALT_URL}}" type="text/markdown">Plain Markdown View</a>
+            </div>
+          </details>
+          <button type="button" class="btn btn-sm btn-outline" data-print-page>Print A4</button>
+        </div>
+      </div>
     </div>
 
     <div class="faq-controls no-print">

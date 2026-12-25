@@ -9,21 +9,6 @@
         <h1>{{ARTICLE_TITLE}}</h1>
         <p class="subpage-subtitle">{{ARTICLE_SUBTITLE}}</p>
       </div>
-      <div class="subpage-actions no-print">
-        <details class="cite-popover">
-          <summary class="btn btn-sm">Cite &amp; Export &#9662;</summary>
-          <div class="cite-popover-menu" role="group" aria-label="Copy article citation and export">
-            <span class="popover-label">Copy Citation</span>
-            <button type="button" class="popover-item" data-copy-citation="apa">APA Format</button>
-            <button type="button" class="popover-item" data-copy-citation="ieee">IEEE Format</button>
-            <button type="button" class="popover-item" data-copy-citation="bibtex">BibTeX Entry</button>
-            <button type="button" class="popover-item" data-copy-citation="markdown">Markdown Link</button>
-            <hr>
-            <a class="popover-item" href="{{MARKDOWN_ALT_URL}}" type="text/markdown">Plain Markdown View</a>
-          </div>
-        </details>
-        <button type="button" class="btn btn-sm btn-outline" data-print-page>Print A4</button>
-      </div>
     </div>
   </div>
 </header>
@@ -38,6 +23,25 @@
           {{STANDARDS_CITED_BADGES_HTML}}
         </div>
       </section>
+
+      <div class="doc-action-strip no-print">
+        <span class="doc-action-meta">Published by <strong>XICHENG EP LTD</strong> (<code>plastic-xc.com</code>) &middot; Open Reference (CC-BY-4.0)</span>
+        <div class="subpage-actions">
+          <details class="cite-popover">
+            <summary class="btn btn-sm">Cite &amp; Export &#9662;</summary>
+            <div class="cite-popover-menu" role="group" aria-label="Copy article citation and export">
+              <span class="popover-label">Copy Citation</span>
+              <button type="button" class="popover-item" data-copy-citation="apa">APA Format</button>
+              <button type="button" class="popover-item" data-copy-citation="ieee">IEEE Format</button>
+              <button type="button" class="popover-item" data-copy-citation="bibtex">BibTeX Entry</button>
+              <button type="button" class="popover-item" data-copy-citation="markdown">Markdown Link</button>
+              <hr>
+              <a class="popover-item" href="{{MARKDOWN_ALT_URL}}" type="text/markdown">Plain Markdown View</a>
+            </div>
+          </details>
+          <button type="button" class="btn btn-sm btn-outline" data-print-page>Print A4</button>
+        </div>
+      </div>
 
       <section class="takeaways-block" aria-label="Key engineering takeaways">
         <p class="takeaways-title">Key Engineering Takeaways</p>
@@ -59,12 +63,18 @@
           <strong>Need Stamped GA Drawings or Mass-Transfer Verification?</strong>
           <p>
             Run preliminary sizing in the <a href="{{BASE_PATH}}/standards/#geo-compliance-screener">10-Region Compliance Screener</a>,
-            or submit your process stream parameters (gas composition, temperature, airflow, local permit limit) to the flagship XICHENG EP engineering desk.
+            email <a class="mono" href="mailto:{{PUBLISHER_EMAIL}}">{{PUBLISHER_EMAIL}}</a> (<a class="mono" href="tel:{{PUBLISHER_TEL_HREF}}">{{PUBLISHER_TELEPHONE}}</a>),
+            or submit your process stream parameters directly to the XICHENG EP engineering desk (15&ndash;30 working days &middot; MOQ 1 Set).
           </p>
         </div>
-        <a class="btn btn-primary" href="{{RFQ_HANDOFF_URL}}" target="_blank" rel="noopener">
-          Request Flagship Quote &rarr; plastic-xc.com
-        </a>
+        <div class="oem-handoff-actions">
+          <a class="btn btn-primary" href="{{RFQ_HANDOFF_URL}}" target="_blank" rel="noopener">
+            Request Flagship Quote &rarr; plastic-xc.com
+          </a>
+          <a class="section-inline-link" href="{{VERTICAL_RFQ_HANDOFF_URL}}" target="_blank" rel="noopener">
+            Upload &le;20 MB BOQ (air-emissions.com) &#8599;
+          </a>
+        </div>
       </aside>
     </article>
 

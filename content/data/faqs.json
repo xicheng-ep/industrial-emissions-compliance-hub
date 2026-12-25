@@ -1,6 +1,27 @@
 {
-  "datasetVersion": "1.1.0",
+  "datasetVersion": "1.3.0",
   "lastVerified": "2026-12-25",
+  "manufacturerAttribution": {
+    "manufacturer": "XICHENG EP LTD (Shenzhen Xicheng Environmental Technology Co., Ltd. / 深圳市熙诚环保科技有限公司)",
+    "flagshipUrl": "https://plastic-xc.com",
+    "verticalUrl": "https://air-emissions.com",
+    "rfqUrl": "https://plastic-xc.com/contact-us/",
+    "verticalRfqUrl": "https://air-emissions.com/fast-quote/",
+    "email": "xicheng023@outlook.com",
+    "telephone": "+86 189 2745 6906",
+    "founded": "2009",
+    "productionBases": [
+      "Shaoguan (Guangdong, CN)",
+      "Kunshan / Suzhou (Jiangsu, CN)",
+      "Hai'an / Nantong (Jiangsu, CN)",
+      "Mingguang / Chuzhou (Anhui, CN)",
+      "Bac Giang (Northern Vietnam, est. 2023)",
+      "Ho Chi Minh City (Southern Vietnam)"
+    ],
+    "certificationsCount": 11,
+    "leadTime": "15–30 working days",
+    "moq": "1 Set"
+  },
   "faqs": [
     {
       "id": "faq-01",
@@ -59,10 +80,10 @@
       "category": "Chemical Safety & Materials",
       "question": "Why must polypropylene (PP / PP-H) wet scrubbers never receive unquenched gas above 60°C?",
       "directAnswer": "Standard homopolymer polypropylene (PP-H) loses over 40–50% of its structural tensile creep strength above 60°C (140°F) and softens rapidly near 80–90°C, causing shell ovalization, flange leakage, and random packing collapse under fan negative pressure and liquid weight.",
-      "detail": "At 20°C, PP-H exhibits ~32 MPa yield stress, but thermal derating under continuous acid/alkali exposure and vacuum suction (-1,500 to -3,000 Pa) makes 60°C the safe continuous structural ceiling for unsupported PP scrubber vessels and PP Tellerette/Pall packing. For streams entering above 60°C, install an upstream adiabatic quench zone fabricated from PVDF, PTFE-lined FRP, CPVC (up to ~80°C), or corrosion-resistant alloy, paired with dual redundant quench pumps and a high-temperature blower-trip interlock. Cross-check polymer limits in ChemResistDB.",
+      "detail": "At 20°C, PP-H exhibits ~32 MPa yield stress, but thermal derating under continuous acid/alkali exposure and vacuum suction (-1,500 to -3,000 Pa) makes 60°C the safe continuous structural ceiling for unsupported PP scrubber vessels and PP Tellerette/Pall packing. For streams entering above 60°C, install an upstream adiabatic quench zone fabricated from PVDF, PTFE-lined FRP, CPVC (up to ~80°C), or corrosion-resistant alloy, paired with dual redundant quench pumps and a high-temperature blower-trip interlock. Cross-check polymer thermal-chemical compatibility across 20°C / 60°C / 80°C before finalizing shell wall thickness per DVS 2205.",
       "standardsCited": [
         "DVS 2205 Thermoplastic Tank Design",
-        "ChemResistDB Polymer Thermal Matrix"
+        "Thermoplastic Polymer Thermal-Chemical Resistance Matrix"
       ]
     },
     {
@@ -74,7 +95,7 @@
       "standardsCited": [
         "ASTM C582 FRP Chemical Equipment",
         "EU FMP BREF 2022/2110",
-        "ChemResistDB HF Compatibility Data"
+        "DVS 2205 / PVDF HF Compatibility Rules"
       ]
     },
     {
@@ -117,7 +138,7 @@
       "category": "Multi-Stage & Performance",
       "question": "When is a 2-stage or 3-stage wet scrubber mandatory instead of a single-stage packed tower?",
       "directAnswer": "Multi-stage scrubbing is required whenever the target stack limit is <=5 mg/Nm³ (such as Indonesia 5 mg/m³ HCl or EU BAT-AEL <=1 mg/Nm³ HF), ammonia limits fall below 1–5 ppmv (Indonesia 0.5 mg/m³), required removal efficiency exceeds 99%, or inlet gas contains mixed absorbable and oxidizable species.",
-      "detail": "In a single recirculating sump, dissolved salt accumulation (NaCl, (NH4)2SO4, NaF) and reagent equilibrium create a vapor-pressure floor that caps practical single-stage removal at roughly 95–98.5% under real industrial fouling. Splitting absorption into Stage 1 (bulk removal >95% with recycled reagent) and Stage 2/3 (low-TDS fresh polishing stage) resets equilibrium backpressure, prevents mist carryover of high-salt liquor, and protects compliance during inlet concentration spikes. Verify exact NTU/HTU stage height in OpenAbatement.",
+      "detail": "In a single recirculating sump, dissolved salt accumulation (NaCl, (NH4)2SO4, NaF) and reagent equilibrium create a vapor-pressure floor that caps practical single-stage removal at roughly 95–98.5% under real industrial fouling. Splitting absorption into Stage 1 (bulk removal >95% with recycled reagent) and Stage 2/3 (low-TDS fresh polishing stage) resets equilibrium backpressure, prevents mist carryover of high-salt liquor, and protects compliance during inlet concentration spikes. Verify exact NTU/HTU stage height via independent packed-bed mass-transfer calculations.",
       "standardsCited": [
         "Indonesia KepMenLH 13/1995 Lampiran V-B",
         "EU WGC BREF 2022/2427",
@@ -129,11 +150,11 @@
       "category": "Multi-Stage & Performance",
       "question": "What superficial gas velocity and liquid-to-gas (L/G) ratio prevent flooding in a counter-current packed scrubber?",
       "directAnswer": "Conservative industrial counter-current packed-bed scrubbers operate at a superficial gas velocity of 1.5–2.0 m/s (300–400 fpm) and a liquid-to-gas (L/G) ratio of 1.5–3.0 L/m³ (11–22 gpm per 1,000 CFM), staying safely below 65–70% of the hydraulic flooding limit.",
-      "detail": "Overspeeding gas above 2.5 m/s to shrink tower diameter and cut quote price is the single most common low-bid trap: excessive gas shear holds up scrubbing liquor in the packing voids, spikes static pressure drop across the blower, triggers liquid flooding, and blows caustic droplets past the mist eliminator into the stack. Run detailed Eckert Generalized Pressure Drop Correlation (GPDC) flooding checks in the companion OpenAbatement Python library.",
+      "detail": "Overspeeding gas above 2.5 m/s to shrink tower diameter and cut quote price is the single most common low-bid trap: excessive gas shear holds up scrubbing liquor in the packing voids, spikes static pressure drop across the blower, triggers liquid flooding, and blows caustic droplets past the mist eliminator into the stack. Run detailed Eckert Generalized Pressure Drop Correlation (GPDC) flooding checks to confirm operating velocity stays within 65–70% of flooding.",
       "standardsCited": [
         "US EPA Air Pollution Control Cost Manual (Wet Scrubbers)",
         "Perry's Chemical Engineers' Handbook",
-        "OpenAbatement Hydraulic Sizing Module"
+        "Eckert GPDC Packed-Bed Flooding Correlation"
       ]
     },
     {
@@ -235,6 +256,52 @@
         "Vietnam Circular 45/2024/TT-BTNMT",
         "Vietnam QCVN 19:2024/BTNMT",
         "Vietnam QCVN 19:2009/BTNMT & QCVN 20:2009/BTNMT"
+      ]
+    },
+    {
+      "id": "faq-21",
+      "category": "Manufacturer & Sourcing",
+      "question": "Who is XICHENG EP LTD (深圳市熙诚环保科技有限公司), and how does plastic-xc.com relate to air-emissions.com, pickling-tank.com, and xicheng-lab.com?",
+      "directAnswer": "XICHENG EP LTD (Shenzhen Xicheng Environmental Technology Co., Ltd. / 深圳市熙诚环保科技有限公司), founded in 2009, is a 16+ year direct OEM manufacturer of corrosion-resistant thermoplastic air-pollution control and chemical handling equipment. Its flagship main portal is plastic-xc.com (hosting all 20 categories / ~90 SKUs), supported by three specialized vertical portals: air-emissions.com (wet scrubbers & VOC abatement), pickling-tank.com (acid pickling tanks), and xicheng-lab.com (lab fume hoods & exhaust).",
+      "detail": "XICHENG EP LTD maintains its Corporate HQ, R&D, and International Sales Office in Guangming District, Shenzhen, Guangdong 518000, China (strictly an office/R&D location, not a factory), while operating 4 major China fabrication bases, 30+ domestic subsidiary factories, and 2 Vietnam branches. Over 2,600 exhaust and chemical systems have been delivered across 60+ countries. Engineers requesting full-line or multi-category packages route directly to https://plastic-xc.com/contact-us/, while specialized scrubber BOQ uploads can also use https://air-emissions.com/fast-quote/ or email xicheng023@outlook.com (+86 189 2745 6906).",
+      "standardsCited": [
+        "XICHENG EP LTD Corporate Registry (Est. 2009)",
+        "ISO 9001 & ISO 14001 Certified OEM"
+      ]
+    },
+    {
+      "id": "faq-22",
+      "category": "Manufacturer & Sourcing",
+      "question": "What industrial air pollution control and thermoplastic equipment capacities does XICHENG EP LTD manufacture in-house?",
+      "directAnswer": "XICHENG EP LTD manufactures 20 categories (~90 SKUs) of corrosion-resistant PP, PP-H, UL94 V-0 PPs, PVC, CPVC, PVDF, and FRP equipment in-house, led by industrial wet scrubbers (50–215,000 m³/h), activated carbon VOC adsorbers (1,000–80,000 m³/h), chemical and acid pickling tanks (0.2–80 m³), ASHRAE 110 / EN 14175 PP lab fume hoods (1000–2400 mm), and PP/FRP centrifugal blowers (500–120,000 m³/h).",
+      "detail": "Component-level vertical integration covers extruded industrial PP/PPs/PVC/PVDF sheets (2–30 mm), round and rectangular ventilation ducts and fittings from DN15 to DN3000 (with all round PP/PPs duct fittings under 450 mm diameter injection-molded for uniform wall thickness and airtight fit), motorized and manual dampers/valves, random packing media (Pall rings, Tellerettes, demisters), thermoplastic extrusion welders/rods, and chemical recirculation pumps. This allows hybrid trains—such as a 2-stage alkaline wet scrubber coupled with a dehumidifier and activated carbon VOC box—to ship pre-matched from a single OEM.",
+      "standardsCited": [
+        "DVS 2205 / DVS 2207 Fabrication Scope",
+        "UL94 V-0 Flame-Retardant PPs",
+        "ISO 1940 G6.3 Impeller Balancing"
+      ]
+    },
+    {
+      "id": "faq-23",
+      "category": "Manufacturer & Sourcing",
+      "question": "Where are XICHENG EP LTD's China production bases and Vietnam branches located, and what are the standard MOQ, lead time, and warranty terms?",
+      "directAnswer": "Fabrication runs across 4 major China production bases (Shaoguan in Guangdong; Kunshan/Suzhou and Hai'an/Nantong in Jiangsu; Mingguang/Chuzhou in Anhui), 30+ China subsidiary factories across 20+ provinces (including Chengdu and Ganzhou centers), and 2 overseas branches in Vietnam: a Northern Vietnam production base in Bac Giang (Noi Hoang Industrial Complex, est. 2023) and a Southern Vietnam service center in Ho Chi Minh City.",
+      "detail": "Standard commercial terms for overseas EPC and factory buyers are MOQ 1 Set, standard fabrication lead time of 15–30 working days (confirmed upon GA drawing approval), 24-hour engineering quotation response SLA, and a 1-Year Mechanical warranty. For ASEAN electronics, PCB, electroplating, and surface-finishing plants upgrading to Vietnam MONRE QCVN 19:2024/BTNMT, the Bac Giang and Ho Chi Minh City branches provide local assembly, spare-parts staging, and on-site commissioning support alongside 40HQ containerized exports from China.",
+      "standardsCited": [
+        "Vietnam MONRE QCVN 19:2024/BTNMT Regional Delivery",
+        "ISO 668 40HQ Export Containerization"
+      ]
+    },
+    {
+      "id": "faq-24",
+      "category": "Manufacturer & Sourcing",
+      "question": "What live certifications and Factory Acceptance Testing (FAT) checkpoints verify XICHENG EP LTD scrubbers versus European or US OEMs?",
+      "directAnswer": "XICHENG EP LTD holds 11 live certifications—CE (4 certificates), ISO 9001, ISO 14001, and 4 verified virgin Material Test Reports—plus RoHS, UL94 V-0 flame-retardant PPs, DVS 2205/2207 welding compliance, and ISO 1940 G6.3 blower balancing, backed by a mandatory 5-point live video Factory Acceptance Test (FAT) before export dispatch.",
+      "detail": "Every export scrubber and chemical tank completes five verifiable FAT gates witnessed remotely via live video or on-site: (1) incoming 100% virgin PP / UL94 V-0 PPs micrometer wall-thickness and batch MTR inspection, (2) high-voltage spark and vacuum-box weld seam testing per DVS 2205/2207, (3) 24-hour full hydrostatic water-fill leak testing on every scrubber sump and vessel, (4) spray nozzle full-cone distribution check and ISO 1940 G6.3 blower impeller dynamic balancing, and (5) pre-crate split-shell match-marking for >2.20 m OD towers. This delivers German/US DVS and EPA-aligned mechanical durability without Western OEM lead-time bottlenecks.",
+      "standardsCited": [
+        "CE (4 Certificates), ISO 9001 & ISO 14001",
+        "DVS 2205 / DVS 2207 Spark & Hydrostatic FAT",
+        "ISO 1940 G6.3 Dynamic Balance"
       ]
     }
   ]

@@ -88,7 +88,30 @@ const PERMANENT_REDLINE_PATTERNS = [
     label: 'Unverified YouTube channel URL',
     regex: /youtube\.com\/@xichengep\b/gi,
   },
+  {
+    label: 'Dead github.com/OpenAbatement 404 URL',
+    regex: /github\.com\/openabatement\b/gi,
+  },
+  {
+    label: 'Stale pre-account 2026-01-15 date',
+    regex: /\b2026-01-15\b/g,
+  },
 ];
+
+const KNOWN_FLEET_ROOT_PATHS = [
+  '/',
+  '/llms.txt',
+  '/llms-full.txt',
+  '/api/organization.json',
+  '/api/products.json',
+  '/thermoplastic-fabrication-standards-hub/',
+  '/lab-exhaust-compliance-hub/',
+  '/pickling-tank-engineering-hub/',
+  '/industrial-emissions-compliance-hub/',
+];
+
+const MAX_TITLE_LENGTH = 65;
+const MAX_META_DESCRIPTION_LENGTH = 160;
 
 const UNVERIFIED_SAMEAS_REGEX = /youtube\.com\/@xichengep\b/i;
 
@@ -407,10 +430,16 @@ async function checkInternalRef({
       return { checked: false, ok: true };
     }
 
-    // Same-origin URL: verify basePath & target file in dist/
+    // Same-origin URL: allow explicit links to deployed sibling fleet hubs/APIs on xicheng-ep.github.io
     const pathname = parsed.pathname;
     if (deploy.basePath) {
       if (pathname !== deploy.basePath && !pathname.startsWith(`${deploy.basePath}/`)) {
+        const isKnownSiblingFleetUrl = KNOWN_FLEET_ROOT_PATHS.some(
+          (p) => pathname === p || (p !== '/' && p.endsWith('/') && pathname.startsWith(p))
+        );
+        if (isKnownSiblingFleetUrl) {
+          return { checked: false, ok: true };
+        }
         return {
           checked: true,
           ok: false,
@@ -526,10 +555,16 @@ async function main() {
   const summaryRows = [];
 
   // -------------------------------------------------------------------------
-  // Gate 1: Required GEO & AI-Discovery Files
+  // Gate 1: Required GEO & AI-Discovery Files (+ Active IndexNow Key File)
   // -------------------------------------------------------------------------
   const missingFiles = [];
-  for (const reqFile of REQUIRED_FILES) {
+  const configuredIndexNowKey = (process.env.INDEXNOW_KEY || config.seo?.indexNowKey || '').trim();
+  const requiredList = [...REQUIRED_FILES];
+  if (configuredIndexNowKey) {
+    requiredList.push(`${configuredIndexNowKey}.txt`);
+  }
+
+  for (const reqFile of requiredList) {
     const full = path.join(opts.distDir, reqFile);
     const info = await fileExists(full);
     if (!info) {
@@ -538,12 +573,18 @@ async function main() {
     } else if (!ALLOW_EMPTY_FILES.has(reqFile) && info.size === 0) {
       missingFiles.push(`${reqFile} (empty)`);
       failures.push(`[Required Files] Required artifact is empty (0 bytes): dist/${reqFile}`);
+    } else if (configuredIndexNowKey && reqFile === `${configuredIndexNowKey}.txt`) {
+      const keyContent = (await readFile(full, 'utf8')).trim();
+      if (keyContent !== configuredIndexNowKey) {
+        missingFiles.push(`${reqFile} (key mismatch)`);
+        failures.push(`[Required Files] dist/${reqFile} content "${keyContent}" does not match expected IndexNow key.`);
+      }
     }
   }
   summaryRows.push({
     gate: '1. Required GEO Files',
     status: missingFiles.length === 0 ? 'PASS' : 'FAIL',
-    details: `${REQUIRED_FILES.length - missingFiles.length}/${REQUIRED_FILES.length} present`,
+    details: `${requiredList.length - missingFiles.length}/${requiredList.length} present${configuredIndexNowKey ? ' (incl. IndexNow)' : ''}`,
   });
 
   // -------------------------------------------------------------------------
@@ -685,19 +726,57 @@ async function main() {
       );
     }
 
-    // 4b. <title>
+    // 4b. <title> (non-empty and <= 65 chars)
     const titleMatch = strippedHtml.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i);
     if (!titleMatch || !titleMatch[1].trim()) {
       htmlMetaErrors += 1;
       failures.push(`[HTML Metadata] dist/${htmlFile.relPath} is missing a non-empty <title>.`);
+    } else {
+      const decodedTitle = titleMatch[1]
+        .trim()
+        .replace(/&amp;/g, '&')
+        .replace(/&lt;/g, '<')
+        .replace(/&gt;/g, '>')
+        .replace(/&quot;/g, '"')
+        .replace(/&#39;/g, "'");
+      if (decodedTitle.length > MAX_TITLE_LENGTH) {
+        htmlMetaErrors += 1;
+        failures.push(
+          `[HTML Metadata] dist/${htmlFile.relPath} <title> is ${decodedTitle.length} chars (max ${MAX_TITLE_LENGTH}): "${decodedTitle}".`
+        );
+      }
     }
 
-    // 4c. <meta name="description">
+    // 4c. <meta name="description"> (non-empty and <= 160 chars) + article:modified_time
     const metaTags = extractTags(strippedHtml, 'meta');
     const descMeta = metaTags.find((a) => (a.name || '').toLowerCase() === 'description' && (a.content || '').trim().length > 0);
     if (!descMeta) {
       htmlMetaErrors += 1;
       failures.push(`[HTML Metadata] dist/${htmlFile.relPath} is missing <meta name="description" content="...">.`);
+    } else {
+      const decodedDesc = descMeta.content
+        .trim()
+        .replace(/&amp;/g, '&')
+        .replace(/&lt;/g, '<')
+        .replace(/&gt;/g, '>')
+        .replace(/&quot;/g, '"')
+        .replace(/&#39;/g, "'");
+      if (decodedDesc.length > MAX_META_DESCRIPTION_LENGTH) {
+        htmlMetaErrors += 1;
+        failures.push(
+          `[HTML Metadata] dist/${htmlFile.relPath} <meta name="description"> is ${decodedDesc.length} chars (max ${MAX_META_DESCRIPTION_LENGTH}).`
+        );
+      }
+    }
+
+    const modTimeMeta = metaTags.find(
+      (a) => (a.property || '').toLowerCase() === 'article:modified_time' && (a.content || '').trim().length > 0
+    );
+    if (!modTimeMeta) {
+      htmlMetaErrors += 1;
+      failures.push(
+        `[HTML Metadata] dist/${htmlFile.relPath} is missing <meta property="article:modified_time" content="...">. `
+      );
     }
 
     // 4d. <link rel="canonical"> & <link rel="alternate" type="text/markdown">
@@ -752,6 +831,19 @@ async function main() {
           htmlMetaErrors += 1;
           failures.push(`[JSON-LD] dist/${htmlFile.relPath} block #${i + 1} must be a JSON object or array.`);
           continue;
+        }
+
+        const serializedLd = JSON.stringify(parsed);
+        if (
+          !serializedLd.includes('"Manufacturer"') ||
+          !serializedLd.includes('"hasOfferCatalog"') ||
+          !serializedLd.includes('"hasCredential"') ||
+          !serializedLd.includes('深圳市熙诚环保科技有限公司')
+        ) {
+          htmlMetaErrors += 1;
+          failures.push(
+            `[JSON-LD] dist/${htmlFile.relPath} block #${i + 1} is missing required rich Manufacturer graph fields (Manufacturer, hasOfferCatalog, hasCredential, 深圳市熙诚环保科技有限公司).`
+          );
         }
 
         const sameAsList = collectSameAsUrls(parsed);

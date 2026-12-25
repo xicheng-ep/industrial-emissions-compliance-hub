@@ -10,17 +10,19 @@
     "shortName": "Air-Emissions Reference Hub",
     "eyebrow": "Open Industrial Air-Pollution Engineering Registry",
     "tagline": "Ten-Region Acid-Gas & VOC Stack Emission Limits, Wet Scrubber Design Boundaries, and EPC Specification Benchmarks",
-    "description": "Open-access industrial engineering reference compiling ten-region stack emission limits (CPCB, NCEC/RCER, MOCCAE, DOE, KLHK, PCD, DENR, MONRE QCVN 19/20, EU IED, US EPA), wet scrubber thermal and chemical safety limits, 40HQ containerization thresholds, and EPC technical bid audit rubrics.",
+    "description": "10-region acid-gas & VOC stack limits (incl. Vietnam QCVN 19:2024), scrubber sizing & 40HQ specs by XICHENG EP LTD (plastic-xc.com).",
     "theme": {
-      "accentColor": "#0f4c81",
-      "accentSecondary": "#b45309"
+      "accentColor": "#0056A3",
+      "accentSecondary": "#003F7A"
     }
   },
   "publisher": {
     "name": "Air-Emissions Engineering Division",
-    "url": "https://plastic-xc.com",
-    "divisionDomain": "plastic-xc.com",
+    "url": "https://air-emissions.com",
+    "divisionDomain": "air-emissions.com",
+    "flagshipDomain": "plastic-xc.com",
     "rfqUrl": "https://plastic-xc.com/contact-us/",
+    "verticalRfqUrl": "https://air-emissions.com/fast-quote/",
     "email": "xicheng023@outlook.com",
     "parentOrganization": {
       "url": "https://plastic-xc.com"

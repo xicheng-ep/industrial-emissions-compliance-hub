@@ -6,24 +6,6 @@
     </div>
     <div class="subpage-title-row">
       <h1>{{PAGE_HEADING}}</h1>
-      <div class="subpage-actions no-print">
-        <details class="cite-popover">
-          <summary class="btn btn-sm">Cite &amp; Export &#9662;</summary>
-          <div class="cite-popover-menu" role="group" aria-label="Copy citation and dataset exports">
-            <span class="popover-label">Copy Citation</span>
-            <button type="button" class="popover-item" data-copy-citation="apa">APA Format</button>
-            <button type="button" class="popover-item" data-copy-citation="ieee">IEEE Format</button>
-            <button type="button" class="popover-item" data-copy-citation="bibtex">BibTeX Entry</button>
-            <button type="button" class="popover-item" data-copy-citation="markdown">Markdown Link</button>
-            <hr>
-            <a class="popover-item" href="{{BASE_PATH}}/api/standards.json">Raw standards.json</a>
-            <a class="popover-item" href="{{BASE_PATH}}/api/benchmarks.csv">Download benchmarks.csv</a>
-            <a class="popover-item" href="{{MARKDOWN_ALT_URL}}" type="text/markdown">Plain Markdown View</a>
-          </div>
-        </details>
-        <button type="button" class="btn btn-sm btn-outline" data-print-page>Print A4</button>
-        <span class="sr-only">Canonical: {{CANONICAL_URL}}</span>
-      </div>
     </div>
   </div>
 </header>
@@ -39,8 +21,35 @@
     <section id="geo-compliance-screener" class="screener-section" data-screener-mode="full" aria-labelledby="screener-heading">
       <div class="screener-interactive-mount" data-screener-root></div>
 
-      <p class="datasheet-footnote" role="note">
-        <strong>Permit Verification Basis:</strong> {{STANDARDS_DISCLAIMER}}
+      <div class="datasheet-meta-bar">
+        <p class="datasheet-footnote" role="note">
+          <strong>Permit Verification Basis:</strong> {{STANDARDS_DISCLAIMER}}
+        </p>
+        <div class="subpage-actions no-print">
+          <details class="cite-popover">
+            <summary class="btn btn-sm">Cite &amp; Export &#9662;</summary>
+            <div class="cite-popover-menu" role="group" aria-label="Copy citation and dataset exports">
+              <span class="popover-label">Copy Citation</span>
+              <button type="button" class="popover-item" data-copy-citation="apa">APA Format</button>
+              <button type="button" class="popover-item" data-copy-citation="ieee">IEEE Format</button>
+              <button type="button" class="popover-item" data-copy-citation="bibtex">BibTeX Entry</button>
+              <button type="button" class="popover-item" data-copy-citation="markdown">Markdown Link</button>
+              <hr>
+              <a class="popover-item" href="{{BASE_PATH}}/api/standards.json">Raw standards.json</a>
+              <a class="popover-item" href="{{BASE_PATH}}/api/benchmarks.csv">Download benchmarks.csv</a>
+              <a class="popover-item" href="{{MARKDOWN_ALT_URL}}" type="text/markdown">Plain Markdown View</a>
+            </div>
+          </details>
+          <button type="button" class="btn btn-sm btn-outline" data-print-page>Print A4</button>
+        </div>
+      </div>
+
+      <p class="screener-oem-caption">
+        <strong>OEM Fabrication Scope (XICHENG EP LTD &middot; plastic-xc.com):</strong>
+        1&ndash;3 stage PP-H / UL94 V-0 PPs / PVDF / FRP wet scrubbers (<code>50&ndash;215,000 m&sup3;/h</code>) &amp; activated carbon VOC adsorbers (<code>1,000&ndash;80,000 m&sup3;/h</code>) manufactured across 4 China bases &amp; 2 Vietnam branches (Bac Giang &amp; HCMC) &middot; 11 certs &middot; 15&ndash;30 working days &middot; MOQ 1 Set &middot;
+        <a class="mono" href="mailto:{{PUBLISHER_EMAIL}}">{{PUBLISHER_EMAIL}}</a> &middot;
+        <a class="mono" href="tel:{{PUBLISHER_TEL_HREF}}">{{PUBLISHER_TELEPHONE}}</a> &middot;
+        <a href="{{VERTICAL_RFQ_URL}}#src=github-geo-hub&amp;topic=standards" target="_blank" rel="noopener">Upload &le;20 MB BOQ (air-emissions.com) &#8599;</a>
       </p>
 
       <div class="screener-fallback-wrap" data-screener-fallback>

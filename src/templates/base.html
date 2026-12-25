@@ -22,6 +22,7 @@
   <meta property="og:description" content="{{META_DESCRIPTION}}">
   <meta property="og:url" content="{{CANONICAL_URL}}">
   <meta property="og:image" content="{{OG_IMAGE_URL}}">
+  <meta property="article:modified_time" content="{{ARTICLE_MODIFIED_TIME}}">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{{PAGE_TITLE}}">
@@ -97,7 +98,9 @@
           </div>
           <p class="footer-desc">
             <strong>{{SITE_NAME}}</strong> &mdash; Maintained by <strong>{{PUBLISHER_NAME}}</strong>
-            (a technical division of <strong>{{PARENT_ORG_NAME}}</strong>).
+            (a technical division of <strong>{{PARENT_ORG_NAME}}</strong> &middot; 深圳市熙诚环保科技有限公司).
+            Engineering Desk: <a class="mono" href="mailto:{{PUBLISHER_EMAIL}}">{{PUBLISHER_EMAIL}}</a> &middot;
+            <a class="mono" href="tel:{{PUBLISHER_TEL_HREF}}">{{PUBLISHER_TELEPHONE}}</a>.
             Published as an open-access engineering standard under
             <a href="{{LICENSE_URL}}" rel="license noopener">{{LICENSE_NAME}}</a>.
           </p>
@@ -122,7 +125,7 @@
         </div>
 
         <div>
-          <p class="footer-heading">Companion Open Tools</p>
+          <p class="footer-heading">Standards &amp; Fleet Links</p>
           <ul class="footer-list">
             {{COMPANION_TOOLS_HTML}}
           </ul>

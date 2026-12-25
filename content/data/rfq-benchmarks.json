@@ -1,6 +1,16 @@
 {
-  "datasetVersion": "1.1.0",
+  "datasetVersion": "1.3.0",
   "lastVerified": "2026-12-25",
+  "manufacturerAttribution": {
+    "manufacturer": "XICHENG EP LTD (Shenzhen Xicheng Environmental Technology Co., Ltd. / 深圳市熙诚环保科技有限公司)",
+    "flagshipUrl": "https://plastic-xc.com",
+    "verticalUrl": "https://air-emissions.com",
+    "rfqUrl": "https://plastic-xc.com/contact-us/",
+    "verticalRfqUrl": "https://air-emissions.com/fast-quote/",
+    "email": "xicheng023@outlook.com",
+    "telephone": "+86 189 2745 6906",
+    "equipmentEnvelope": "Direct OEM fabrication of 1–3 stage virgin PP-H/PPs/PVDF/FRP wet scrubbers (50–215,000 m³/h), activated carbon VOC adsorbers (1,000–80,000 m³/h), and PP/FRP blowers (500–120,000 m³/h) across 4 China bases & 2 Vietnam branches (Bac Giang est. 2023 & HCMC); 11 live certs, 24h hydrostatic FAT, 15–30 working days, MOQ 1 Set."
+  },
   "benchmarks": [
     {
       "id": "BM-01",

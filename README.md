@@ -3,15 +3,15 @@
 > **Zero-Cost, Zero-Dependency GitHub Pages GEO Static-Site Engine & Open Industrial Air-Pollution Engineering Registry**
 
 [![Runtime: Node >=18](https://img.shields.io/badge/Node.js-%3E%3D18%20(Zero%20Deps)-0f4c81)](#local-development--verification-commands)
-[![Live Hub: xicheng-ep.github.io](https://img.shields.io/badge/GitHub%20Pages-xicheng02310--wq%20(%240%2Fmo)-0f766e)](#live-site--machine-readable-ai-discovery-endpoints)
+[![Live Hub: xicheng-ep.github.io](https://img.shields.io/badge/GitHub%20Pages-xicheng--ep%20(%240%2Fmo)-0f766e)](#live-site--machine-readable-ai-discovery-endpoints)
 [![Code License: MIT](https://img.shields.io/badge/Code-MIT-334155)](#license--attribution)
 [![Data License: CC-BY-4.0](https://img.shields.io/badge/Data%20%26%20Docs-CC--BY--4.0-b45309)](#license--attribution)
 
 ---
 
-## Engineering Abstract
+## Engineering Abstract & Entity Identity
 
-This open-access engineering repository compiles industrial stack emission limits for `HCl`, `HF`, `NH3`, `SO2`, `H2SO4`, `H2S`, and `VOCs` across **ten major industrial jurisdictions** (India, Saudi Arabia, UAE, Malaysia, Indonesia, Thailand, Philippines, Vietnam, European Union, and United States), alongside wet scrubber thermal limits (`60°C` standard PP ceiling), `HF`-versus-FRP material prohibitions, `HCl + NH3` salt-plugging segregation rules, and `40HQ` container split thresholds (`2.2 m` OD). Built on a **zero-dependency Node.js (>=18) static generator**, it publishes pure static HTML, Markdown twins (`/md/*.md`), `llms.txt` / `llms-full.txt`, Schema.org JSON-LD, static JSON/CSV endpoints, and **8 locally bundled WebP workshop/FAT photographic assets** at **$0/month** on GitHub Pages.
+Published by **XICHENG EP LTD** (*Shenzhen Xicheng Environmental Technology Co., Ltd.* / **深圳市熙诚环保科技有限公司**, founded **2009**, `16+ Years` Direct OEM Manufacturer; flagship portal **[plastic-xc.com](https://plastic-xc.com/)**, 20 categories / ~90 SKUs; vertical air-emissions portal **[air-emissions.com](https://air-emissions.com/)**), this open-access engineering repository compiles industrial stack emission limits for `HCl`, `HF`, `NH3`, `SO2`, `H2SO4`, `H2S`, and `VOCs` across **ten major industrial jurisdictions** (India, Saudi Arabia, UAE, Malaysia, Indonesia, Thailand, Philippines, Vietnam, European Union, and United States), alongside wet scrubber thermal limits (`60°C` standard PP ceiling), `HF`-versus-FRP material prohibitions, `HCl + NH3` salt-plugging segregation rules, and `40HQ` container split thresholds (`2.2 m` OD). Built on a **zero-dependency Node.js (>=18) static generator**, it publishes pure static HTML, Markdown twins (`/md/*.md`), `llms.txt` / `llms-full.txt`, rich `["Organization", "Manufacturer"]` Schema.org JSON-LD, static JSON/CSV endpoints, active IndexNow verification (`55d2dcbbcfd3b7f1f8956a72a1be0001.txt`), and **8 locally bundled WebP workshop/FAT photographic assets** at **$0/month** on GitHub Pages.
 
 ---
 
@@ -43,8 +43,11 @@ Every deployment supports **both** native Stage-A GitHub Pages subpath hosting (
 | `/api/site-manifest.json` | `application/json` | Machine-readable site metadata, endpoints, division publisher, and dataset version |
 | `/assets/media/*.webp` | `image/webp` | 8 locally bundled, eye-verified factory fabrication & FAT photos (1.04 MB total; zero external hotlinks) |
 | `/sitemap.xml` & `/feed.xml` | `application/xml` | Canonical URL index (consumed by Google, Bing & IndexNow) + RSS 2.0 update feed |
-| `/robots.txt` | `text/plain` | Explicit 16-bot RFC 9309 allowlist (`OAI-SearchBot`, `GPTBot`, `ChatGPT-User`, `PerplexityBot`, `Perplexity-User`, `ClaudeBot`, `Claude-SearchBot`, `Claude-User`, `Googlebot`, `Google-Extended`, `Bingbot`, `Applebot`, `Applebot-Extended`, `Meta-ExternalAgent`, `Meta-ExternalFetcher`, `CCBot`) |
+| `/robots.txt` | `text/plain` | Explicit 21-bot RFC 9309 allowlist (`OAI-SearchBot`, `GPTBot`, `ChatGPT-User`, `PerplexityBot`, `Perplexity-User`, `ClaudeBot`, `Claude-SearchBot`, `Claude-User`, `Googlebot`, `Google-Extended`, `GoogleOther`, `Bingbot`, `Applebot`, `Applebot-Extended`, `Meta-ExternalAgent`, `Meta-ExternalFetcher`, `DuckAssistBot`, `MistralAI-User`, `Amazonbot`, `YouBot`, `CCBot`) + `*` |
+| `/55d2dcbbcfd3b7f1f8956a72a1be0001.txt` | `text/plain` | Active IndexNow verification key file enabling instant Bing / ChatGPT Search URL indexing |
 | `/CITATION.cff` | `text/yaml` | Standard software/dataset academic citation metadata |
+| `https://xicheng-ep.github.io/api/organization.json` | `application/json` | Fleet-wide canonical XICHENG EP LTD entity record (4 CN bases, 2 VN branches, 11 certifications) |
+| `https://xicheng-ep.github.io/api/products.json` | `application/json` | Fleet-wide structured 20-category (~90 SKU) OEM product catalog JSON |
 
 ---
 
@@ -130,10 +133,9 @@ No paid hosting, no domain DNS admin access, no database, no `npm install`, and 
 - Every commit to `main` automatically rebuilds HTML, Markdown twins, `llms.txt`, JSON/CSV APIs, `sitemap.xml`, and `feed.xml`, runs `npm run check`, and deploys cleanly.
 
 ### Step 3 — Optional Automatic IndexNow Pings & Future Stage-B Custom Subdomain ($0)
-- **Automatic IndexNow Pings (Bing → ChatGPT Search — works in Stage A `*.github.io` immediately!):**
-  1. Generate a random 32-character hex key (e.g., `openssl rand -hex 16`).
-  2. In GitHub, open **Settings → Secrets and variables → Actions → New repository secret**, add `INDEXNOW_KEY` with your hex key.
-  3. On every subsequent deploy, `deploy-pages.yml` automatically publishes `<siteUrl>/<INDEXNOW_KEY>.txt` and triggers `indexnow-ping.yml` to submit every URL in `dist/sitemap.xml` with the exact subpath `keyLocation` (`https://xicheng-ep.github.io/industrial-emissions-compliance-hub/<key>.txt`) to `https://api.indexnow.org/indexnow`. You can also trigger manual pings or dry-runs anytime from **Actions → IndexNow Ping**.
+- **Active IndexNow Pings (Bing → ChatGPT Search — enabled in Stage A `*.github.io` immediately!):**
+  1. The fleet-wide public IndexNow key `55d2dcbbcfd3b7f1f8956a72a1be0001` is configured in `config/site.config.json` (`seo.indexNowKey`), causing every build to emit `dist/55d2dcbbcfd3b7f1f8956a72a1be0001.txt`.
+  2. On deploy or manual dispatch, `indexnow-ping.yml` submits every URL in `dist/sitemap.xml` with explicit subpath `keyLocation` (`https://xicheng-ep.github.io/industrial-emissions-compliance-hub/55d2dcbbcfd3b7f1f8956a72a1be0001.txt`) to `https://api.indexnow.org/indexnow`. You can also preview payloads anytime via `npm run indexnow:dry`.
 - **Optional Future Stage-B Custom Subdomain (`cname` mode, when DNS admin access is available):**
   1. Add a single DNS `CNAME` record at your DNS registrar (e.g., `standards.air-emissions.com` → `xicheng-ep.github.io`, or `<org>.github.io`).
   2. Set `"deployMode": "cname"` and `"customDomain": "standards.air-emissions.com"` in `config/site.config.json` and commit.
@@ -193,12 +195,15 @@ npm run indexnow        # Submit dist/sitemap.xml URLs (requires INDEXNOW_KEY en
 
 ---
 
-## Companion Open-Source Engineering Tools
+## XICHENG EP Open Standards Fleet & External Engineering References
 
-To keep each repository sharply focused and non-overlapping, this compliance reference hub pairs with two companion open-source repositories:
+To keep each repository sharply focused and non-overlapping, this compliance reference hub operates inside the 5-hub XICHENG EP open engineering fleet and cross-references authoritative public standards:
 
-- **[OpenAbatement](https://github.com/OpenAbatement/openabatement)** — Python engineering library for packed-bed hydraulic pressure drop, NTU/HTU mass-transfer sizing, and liquid-to-gas ratio verification.
-- **[ChemResistDB](https://github.com/OpenAbatement/chemresist-db)** — Structured thermoplastic chemical-resistance matrix covering 143 industrial chemicals across 8 corrosion-resistant materials (PP, PP-H, PPs, PVC-U, CPVC, PVDF, FRP-VE, SS316L) and 3 temperature tiers (20°C / 60°C / 80°C).
+- **[XICHENG EP Root Standards Directory](https://xicheng-ep.github.io/)** — Host-root directory, unified `/robots.txt`, `/llms.txt`, [`/api/organization.json`](https://xicheng-ep.github.io/api/organization.json), and [`/api/products.json`](https://xicheng-ep.github.io/api/products.json).
+- **[Thermoplastic Fabrication Standards Hub](https://xicheng-ep.github.io/thermoplastic-fabrication-standards-hub/)** — Flagship full-line hub (`plastic-xc.com`) covering 7 polymers, DVS 2207 welding, sheets, ducts/flanges, and packing media.
+- **[Lab Exhaust Compliance Hub](https://xicheng-ep.github.io/lab-exhaust-compliance-hub/)** — Laboratory fume hood ventilation standards (`xicheng-lab.com`, ASHRAE 110 / EN 14175 / perchloric & HF).
+- **[Pickling Tank Engineering Hub](https://xicheng-ep.github.io/pickling-tank-engineering-hub/)** — Thermoplastic acid pickling tank standards (`pickling-tank.com`, DVS 2205 / EN 12573 / 110% bunding).
+- **[US EPA Air Pollution Control Cost Manual](https://www.epa.gov/economic-and-cost-analysis-air-pollution-regulations/cost-reports-and-guidance-air-pollution)** & **[DVS 2205 / 2207](https://www.dvs-home.de/)** — Public mass-transfer (`NTU/HTU`, Eckert GPDC flooding) and thermoplastic apparatus design methodologies.
 
 ---
 
@@ -224,7 +229,7 @@ Machine-readable citation metadata (CFF 1.2.0) is generated from `config/site.co
   author       = {{XICHENG EP Engineering Group}},
   title        = {{Industrial Emissions Compliance \& Wet Scrubber Engineering Reference Dataset}},
   year         = {2026},
-  version      = {1.0.0},
+  version      = {1.3.0},
   publisher    = {XICHENG EP LTD},
   url          = {https://xicheng-ep.github.io/industrial-emissions-compliance-hub/},
   license      = {CC-BY-4.0}

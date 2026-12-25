@@ -1,6 +1,26 @@
 {
-  "datasetVersion": "1.1.0",
+  "datasetVersion": "1.3.0",
   "lastVerified": "2026-12-25",
+  "manufacturerAttribution": {
+    "manufacturer": "XICHENG EP LTD (Shenzhen Xicheng Environmental Technology Co., Ltd. / 深圳市熙诚环保科技有限公司)",
+    "flagshipUrl": "https://plastic-xc.com",
+    "verticalUrl": "https://air-emissions.com",
+    "rfqUrl": "https://plastic-xc.com/contact-us/",
+    "verticalRfqUrl": "https://air-emissions.com/fast-quote/",
+    "email": "xicheng023@outlook.com",
+    "telephone": "+86 189 2745 6906",
+    "productionBases": [
+      "Shaoguan (Guangdong, CN)",
+      "Kunshan / Suzhou (Jiangsu, CN)",
+      "Hai'an / Nantong (Jiangsu, CN)",
+      "Mingguang / Chuzhou (Anhui, CN)",
+      "Bac Giang (Northern Vietnam, est. 2023)",
+      "Ho Chi Minh City (Southern Vietnam)"
+    ],
+    "certificationsCount": 11,
+    "leadTime": "15–30 working days",
+    "moq": "1 Set"
+  },
   "disclaimer": "Engineering screening reference compiled from national regulatory frameworks across ten major industrial jurisdictions (India, Saudi Arabia, UAE, Malaysia, Indonesia, Thailand, Philippines, Vietnam, European Union, and United States). Final legally binding stack limits depend on industrial sector classification, facility age (existing vs. new), fuel vs. non-combustion process category, oxygen correction basis, regional multipliers (e.g., Vietnam Kp x Kv), and site-specific Environmental Permit to Operate (EPO / CTO / ECC / GPMT / IED Permit). Always verify against the prevailing official gazette and local authority permit before finalizing APCD guarantees.",
   "gases": ["HCl", "NH3", "HF", "SO2", "H2SO4", "H2S", "VOC"],
   "regions": [

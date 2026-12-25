@@ -201,8 +201,10 @@
       publisher: {
         name: publisher.name || "Air-Emissions Engineering Division",
         parentOrganization: parentOrg,
-        divisionDomain: publisher.divisionDomain || "https://air-emissions.com",
-        rfqUrl: publisher.rfqUrl || "https://air-emissions.com/contact/",
+        divisionDomain: publisher.divisionDomain || "air-emissions.com",
+        flagshipDomain: publisher.flagshipDomain || "plastic-xc.com",
+        rfqUrl: publisher.rfqUrl || "https://plastic-xc.com/contact-us/",
+        verticalRfqUrl: publisher.verticalRfqUrl || "https://air-emissions.com/fast-quote/",
       },
       screenerDefaults: Object.assign(
         {
@@ -832,7 +834,10 @@
       : siteConfig.pageUrl || "";
     const shareableUrl = `${basePageUrl}#${stateHash}`;
 
-    const rfqBase = String(siteConfig.publisher.rfqUrl || "https://air-emissions.com/contact/")
+    const rfqBase = String(siteConfig.publisher.rfqUrl || "https://plastic-xc.com/contact-us/")
+      .split("#")[0]
+      .split("?")[0];
+    const verticalRfqBase = String(siteConfig.publisher.verticalRfqUrl || "https://air-emissions.com/fast-quote/")
       .split("#")[0]
       .split("?")[0];
 
@@ -848,6 +853,7 @@
       `src=github-geo-hub`,
     ];
     const rfqHandoffUrl = `${rfqBase}#${rfqHashParts.join("&")}`;
+    const verticalRfqHandoffUrl = `${verticalRfqBase}#${rfqHashParts.join("&")}`;
 
     return {
       state,
@@ -874,6 +880,7 @@
       stateHash,
       shareableUrl,
       rfqHandoffUrl,
+      verticalRfqHandoffUrl,
       timestamp: new Date().toISOString(),
     };
   }
@@ -951,8 +958,8 @@
       ``,
       `## 4. Next Engineering Verification`,
       `- Permit verification note: ${regionObj.permitNote || limitInfo.note || "Confirm site-specific permit conditions with the local authority."}`,
-      `- Detailed mass-transfer / pressure-drop validation: verify NTU/HTU & L/G ratio in OpenAbatement and polymer compatibility in ChemResistDB.`,
-      `- Optional stamped sizing & P&ID review handoff: ${rfqHandoffUrl}`
+      `- Detailed mass-transfer / pressure-drop validation: verify NTU/HTU & L/G ratio per US EPA Air Pollution Control Cost Manual / Eckert GPDC methodology and resin compatibility per DVS 2205/2207.`,
+      `- Flagship OEM quotation handoff (plastic-xc.com): ${rfqHandoffUrl}`
     );
 
     return lines.join("\n");
@@ -1216,7 +1223,7 @@
             </fieldset>
 
             <p class="screener-rail-footnote">
-              Conservative anti-flooding velocity <code>v<sub>s</sub> = 1.5&ndash;2.0 m/s</code>. Verify detailed NTU/HTU hydraulics in OpenAbatement.
+              Conservative anti-flooding velocity <code>v<sub>s</sub> = 1.5&ndash;2.0 m/s</code>. Verify detailed NTU/HTU &amp; Eckert GPDC hydraulics before final GA sign-off.
             </p>
           </form>
 
@@ -1416,7 +1423,7 @@
             <tr>
               <th scope="row">Shell Material Screening</th>
               <td>${escapeHtml(recommendedMaterial)}</td>
-              <td>Verify resin vs. concentration in ChemResistDB</td>
+              <td>Verify resin vs. concentration &amp; temp per DVS 2205/2207</td>
             </tr>
             <tr>
               <th scope="row">Scrubbing Reagent</th>
@@ -1485,7 +1492,7 @@
     }
 
     if (handoffBox) {
-      const domainLabel = String(siteConfig.publisher.divisionDomain || "plastic-xc.com").replace(
+      const flagshipLabel = String(siteConfig.publisher.flagshipDomain || "plastic-xc.com").replace(
         /^https?:\/\//i,
         ""
       );
@@ -1494,16 +1501,18 @@
           ? ` <a class="handoff-inline-link" href="${escapeHtml(
               `${siteConfig.basePath}/standards/#${stateHash}`
             )}">Open Full 10-Region Workbench &rarr;</a>`
-          : "";
+          : ` <a class="handoff-inline-link" href="${escapeHtml(
+              result.verticalRfqHandoffUrl
+            )}" target="_blank" rel="noopener">or Upload &le;20 MB BOQ (air-emissions.com) &#8599;</a>`;
 
       if (handoffCopy) {
-        handoffCopy.innerHTML = `<p><strong>Need stamped GA drawings &amp; mass-transfer sizing?</strong> Transfers your calculated parameters into the <code>${escapeHtml(
-          domainLabel
-        )}</code> engineering RFQ desk.${compactFullLink}</p>`;
+        handoffCopy.innerHTML = `<p><strong>Need stamped GA drawings &amp; mass-transfer sizing?</strong> Transfers your calculated parameters into the XICHENG EP (<code>${escapeHtml(
+          flagshipLabel
+        )}</code>) engineering RFQ desk.${compactFullLink}</p>`;
       }
       if (rfqCta) {
         rfqCta.setAttribute("href", rfqHandoffUrl);
-        rfqCta.textContent = `Request Flagship Quote \u2192 ${domainLabel}`;
+        rfqCta.textContent = `Request Flagship Quote \u2192 ${flagshipLabel}`;
       }
     }
   }

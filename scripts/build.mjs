@@ -161,14 +161,25 @@ function resolveRuntimeConfig(rawConfig, cliArgs) {
     version: '1.0.0',
     license: 'CC-BY-4.0',
     licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
-    publishedDate: '2026-01-15',
+    publishedDate: '2026-05-12',
     lastUpdated: '2026-12-25',
     theme: { accentColor: '#0056A3', accentSecondary: '#003F7A' },
   };
   const defaultParentOrg = {
     name: 'XICHENG EP LTD',
     legalName: 'Shenzhen Xicheng Environmental Technology Co., Ltd. (XICHENG EP LTD)',
+    chineseLegalName: '深圳市熙诚环保科技有限公司',
+    alternateNames: [
+      'XICHENG EP',
+      'Xicheng Environmental',
+      'Plastic-XC',
+      '深圳市熙诚环保科技有限公司',
+      '熙诚环保',
+    ],
+    description:
+      'Founded in 2009, XICHENG EP LTD (Shenzhen Xicheng Environmental Technology Co., Ltd.) is a 16+ year direct OEM manufacturer of 20 categories (~90 SKUs) of corrosion-resistant PP, PPs, PVDF, and FRP industrial wet scrubbers, activated carbon VOC adsorbers, acid pickling tanks, laboratory fume hoods, centrifugal blowers, sheets, ducts, and dampers. Operating 4 major China production bases, 30+ subsidiary factories, and 2 Vietnam branches (Bac Giang est. 2023 & Ho Chi Minh City), XICHENG has delivered 2,600+ systems across 60+ countries with 11 live certifications, MOQ 1 Set, and 15–30 working days standard lead time.',
     url: 'https://plastic-xc.com',
+    githubOrgUrl: 'https://github.com/xicheng-ep',
     location: 'Shenzhen, Guangdong, China',
     established: '2009',
     heritageLabel: '16+ Years Direct OEM Manufacturer',
@@ -245,9 +256,11 @@ function resolveRuntimeConfig(rawConfig, cliArgs) {
   };
   const defaultPublisher = {
     name: 'Air-Emissions Engineering Division',
-    url: 'https://plastic-xc.com',
-    divisionDomain: 'plastic-xc.com',
+    url: 'https://air-emissions.com',
+    divisionDomain: 'air-emissions.com',
+    flagshipDomain: 'plastic-xc.com',
     rfqUrl: 'https://plastic-xc.com/contact-us/',
+    verticalRfqUrl: 'https://air-emissions.com/fast-quote/',
     email: 'xicheng023@outlook.com',
     telephone: '+86 189 2745 6906',
     officeHours: 'Mon–Fri, 08:00–17:00 GMT+8',
@@ -366,6 +379,23 @@ function csvCell(val) {
 function toRfc822Date(isoDate) {
   const d = new Date(isoDate && /^\d{4}-\d{2}-\d{2}$/.test(isoDate) ? `${isoDate}T00:00:00Z` : isoDate || Date.now());
   return Number.isNaN(d.getTime()) ? new Date().toUTCString() : d.toUTCString();
+}
+
+function fitMetaText(raw, maxLen) {
+  const clean = String(raw ?? '').replace(/\s+/g, ' ').trim();
+  if (clean.length <= maxLen) return clean;
+  const sliced = clean.slice(0, maxLen - 1);
+  const lastSpace = sliced.lastIndexOf(' ');
+  const trimmed = (lastSpace > Math.floor(maxLen * 0.6) ? sliced.slice(0, lastSpace) : sliced).replace(/[\s,;:\-|·—–]+$/, '');
+  return `${trimmed}…`;
+}
+
+function fitPageTitle(coreTitle, suffix = ' | XICHENG EP', maxLen = 65) {
+  const cleanCore = String(coreTitle ?? '').replace(/\s+/g, ' ').trim();
+  const full = `${cleanCore}${suffix}`;
+  if (full.length <= maxLen) return full;
+  const allowedCore = Math.max(12, maxLen - suffix.length);
+  return `${fitMetaText(cleanCore, allowedCore)}${suffix}`;
 }
 
 function renderTemplate(templateStr, tokens, templateLabel = '') {
@@ -921,6 +951,7 @@ function normalizeStandardsData(raw, config) {
   return {
     datasetVersion: raw?.datasetVersion || config.site.version || '1.0.0',
     lastVerified: raw?.lastVerified || config.site.lastUpdated,
+    manufacturerAttribution: raw?.manufacturerAttribution || undefined,
     disclaimer:
       raw?.disclaimer ||
       'Reference engineering thresholds compiled from public regulatory frameworks. Site-specific environmental permits, industrial-city authorities, and O2/temperature normalization bases override national baselines.',
@@ -949,6 +980,7 @@ function normalizeBenchmarksData(raw, config) {
   return {
     datasetVersion: raw?.datasetVersion || config.site.version || '1.0.0',
     lastVerified: raw?.lastVerified || config.site.lastUpdated,
+    manufacturerAttribution: raw?.manufacturerAttribution || undefined,
     benchmarks: list.map((b, idx) => {
       const m3hNum = parseNumericSafe(b.flowM3h);
       return {
@@ -978,6 +1010,7 @@ function normalizeFaqsData(raw, config) {
   return {
     datasetVersion: raw?.datasetVersion || config.site.version || '1.0.0',
     lastVerified: raw?.lastVerified || config.site.lastUpdated,
+    manufacturerAttribution: raw?.manufacturerAttribution || undefined,
     faqs: list.map((f, idx) => ({
       id: f.id || `faq-${idx + 1}`,
       category: f.category || 'General Engineering',
@@ -994,6 +1027,7 @@ function normalizeGlossaryData(raw, config) {
   return {
     datasetVersion: raw?.datasetVersion || config.site.version || '1.0.0',
     lastVerified: raw?.lastVerified || config.site.lastUpdated,
+    manufacturerAttribution: raw?.manufacturerAttribution || undefined,
     terms: list.map((t, idx) => ({
       id: t.id || `term-${slugify(t.term || `item-${idx + 1}`)}`,
       term: t.term || '',
@@ -1032,8 +1066,10 @@ async function loadArticles(articlesDir, urlHelpers, config) {
       slug,
       order: typeof data.order === 'number' ? data.order : 999,
       title: String(data.title || fallbackSlug),
+      seoTitle: String(data.seoTitle || data.title || fallbackSlug),
       subtitle: String(data.subtitle || ''),
       description: String(data.description || directAnswer),
+      metaDescription: String(data.metaDescription || data.description || directAnswer),
       category: String(data.category || 'Engineering Reference'),
       datePublished,
       dateModified,
@@ -1111,21 +1147,25 @@ function buildCompanionToolsListHtml(config) {
 
 function buildCompanionToolsCardsHtml(config) {
   return (config.companionTools || [])
-    .map(
-      (tool, idx) => `<article class="swiss-cell card-is-linked">
+    .map((tool, idx) => {
+      const isFleetLink = /xicheng-ep\.github\.io/i.test(String(tool.url || ''));
+      const badgeRight = isFleetLink ? 'XICHENG Fleet' : 'Public Standard';
+      const footerSpec = isFleetLink ? 'Open Static Hub' : 'Authoritative Reference';
+      const ctaLabel = isFleetLink ? 'Open Hub &#8599;' : 'Open Reference &#8599;';
+      return `<article class="swiss-cell card-is-linked">
   <div class="cell-meta-row">
     <span class="cell-index">${escapeHtml(String(idx + 1).padStart(2, '0'))} &middot; ${escapeHtml(tool.role)}</span>
-    <span class="cell-meta-right">Open Source</span>
+    <span class="cell-meta-right">${badgeRight}</span>
   </div>
   <h3 class="cell-title"><a class="card-stretched-link" href="${escapeHtml(tool.url)}" rel="noopener noreferrer">${escapeHtml(tool.name)}</a></h3>
   <p class="cell-body">${escapeHtml(tool.description)}</p>
   <p class="cell-note">${escapeHtml(tool.scopeNote)}</p>
   <div class="cell-footer">
-    <span class="cell-footer-spec">GitHub Repository</span>
-    <span class="cell-cta-label">Open Repository &#8599;</span>
+    <span class="cell-footer-spec">${footerSpec}</span>
+    <span class="cell-cta-label">${ctaLabel}</span>
   </div>
-</article>`
-    )
+</article>`;
+    })
     .join('\n');
 }
 
@@ -1759,6 +1799,7 @@ function buildBaseGraphNodes(config, urlHelpers, canonicalUrl, breadcrumbs) {
 
   const postalAddress = {
     '@type': 'PostalAddress',
+    description: hq.role || 'Corporate HQ, R&D & International Sales Office (office location, not a factory)',
     streetAddress: hq.streetAddress,
     addressLocality: hq.addressLocality || 'Shenzhen',
     addressRegion: hq.addressRegion || 'Guangdong',
@@ -1766,23 +1807,204 @@ function buildBaseGraphNodes(config, urlHelpers, canonicalUrl, breadcrumbs) {
     addressCountry: hq.addressCountry || 'CN',
   };
 
-  // IMPORTANT: Organization.sameAs ONLY points to THIS hub's GitHub repo.
-  // NEVER include sibling XICHENG domains or unverified social URLs inside JSON-LD sameAs!
-  // Canonical flagship https://plastic-xc.com belongs strictly in Organization.url / parentOrganization.url.
+  const facilityLocations = [
+    ...bases.map((b) => ({
+      '@type': 'Place',
+      name: `${b.city}, ${b.province}, China Production Base`,
+      description: b.regionRole || undefined,
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: b.city,
+        addressRegion: b.province,
+        addressCountry: b.country || 'CN',
+      },
+    })),
+    ...overseasBranches.map((ob) => ({
+      '@type': 'Place',
+      name: ob.established ? `${ob.name || `${ob.city}, Vietnam Branch`} (est. ${ob.established})` : ob.name || `${ob.city}, Vietnam Branch`,
+      description: ob.regionRole || undefined,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: ob.address || undefined,
+        addressLocality: ob.city,
+        addressRegion: ob.province || ob.city,
+        addressCountry: ob.country || 'VN',
+      },
+    })),
+  ];
+
+  const alternateNames =
+    Array.isArray(parent.alternateNames) && parent.alternateNames.length > 0
+      ? parent.alternateNames
+      : ['XICHENG EP', 'Xicheng Environmental', 'Plastic-XC', '深圳市熙诚环保科技有限公司', '熙诚环保'];
+
+  const orgDescription =
+    parent.description ||
+    'Founded in 2009, XICHENG EP LTD (Shenzhen Xicheng Environmental Technology Co., Ltd.) is a 16+ year direct OEM manufacturer of 20 categories (~90 SKUs) of corrosion-resistant PP, PPs, PVDF, and FRP industrial wet scrubbers, activated carbon VOC adsorbers, acid pickling tanks, laboratory fume hoods, centrifugal blowers, sheets, ducts, and dampers. Operating 4 major China production bases, 30+ subsidiary factories, and 2 Vietnam branches (Bac Giang est. 2023 & Ho Chi Minh City), XICHENG has delivered 2,600+ systems across 60+ countries with 11 live certifications, MOQ 1 Set, and 15–30 working days standard lead time.';
+
+  const knowsAboutList = [
+    'QCVN 19:2024/BTNMT',
+    'DVS 2205',
+    'DVS 2207',
+    'EN 12573',
+    'ASHRAE 110',
+    'EN 14175',
+    'EPA 40 CFR 264.175',
+    'UL94 V-0',
+    'ISO 1940 G6.3',
+    'Industrial Wet Scrubbers',
+    'Activated Carbon VOC Adsorption',
+    'Acid Pickling Tanks',
+    'PP Laboratory Fume Hoods',
+    'PP/FRP Centrifugal Blowers',
+  ];
+
+  const areaServedList = [
+    'Vietnam',
+    'India',
+    'Saudi Arabia',
+    'United Arab Emirates',
+    'Malaysia',
+    'Indonesia',
+    'Thailand',
+    'Philippines',
+    'European Union',
+    'United States',
+    '60+ Countries Worldwide',
+  ];
+
+  const hasCredentialNodes = [
+    {
+      '@type': 'EducationalOccupationalCredential',
+      credentialCategory: 'Product Safety Certification',
+      name: 'CE Certification (4 Active Certificates)',
+      description: 'Four live European CE conformity certificates covering corrosion-resistant exhaust abatement equipment.',
+    },
+    {
+      '@type': 'EducationalOccupationalCredential',
+      credentialCategory: 'Quality Management Certification',
+      name: 'ISO 9001 Quality Management System',
+      description: 'Certified quality management across CNC routing, thermoplastic welding, and pre-shipment FAT.',
+    },
+    {
+      '@type': 'EducationalOccupationalCredential',
+      credentialCategory: 'Environmental Management Certification',
+      name: 'ISO 14001 Environmental Management System',
+      description: 'Active environmental management system certification across manufacturing operations.',
+    },
+    {
+      '@type': 'EducationalOccupationalCredential',
+      credentialCategory: 'Material Verification',
+      name: 'Virgin Resin Material Test Reports (4 Verified Reports)',
+      description: 'Four independent laboratory material test reports verifying virgin PP, PP-H, and UL94 V-0 PPs sheets.',
+    },
+    {
+      '@type': 'EducationalOccupationalCredential',
+      credentialCategory: 'Engineering & Safety Compliance',
+      name: 'RoHS, UL94 V-0 Flame-Retardant PPs, DVS 2205/2207 & ISO 1940 G6.3',
+      description: 'Thermoplastic structural design, extrusion weld inspection, flame retardancy, and impeller dynamic balance standards.',
+    },
+  ];
+
+  const hasOfferCatalogNode = {
+    '@type': 'OfferCatalog',
+    name: 'XICHENG EP LTD Corrosion-Resistant Industrial Equipment Catalog (20 Categories / ~90 SKUs)',
+    itemListElement: [
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Product',
+          name: 'Industrial Packed-Bed Wet Scrubbers (50–215,000 m³/h)',
+          description: '1–3 stage counter-current virgin PP-H, UL94 V-0 PPs, PVDF, and FRP acid-gas scrubbers (single-piece & bolted 40HQ split-shell).',
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Product',
+          name: 'Activated Carbon VOC Adsorption Systems (1,000–80,000 m³/h)',
+          description: 'Industrial PP/FRP/epoxy-lined granular activated carbon boxes and hybrid wet-scrubber + carbon VOC trains.',
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Product',
+          name: 'PP / PP-H / PVDF Chemical & Acid Pickling Tanks (0.2–80 m³)',
+          description: 'DVS 2205 / EN 12573 reinforced thermoplastic pickling, electroplating, and 110% bunded storage vessels.',
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Product',
+          name: 'ASHRAE 110 / EN 14175 PP Laboratory Fume Hoods (1000–2400 mm)',
+          description: 'Acid-digestion, HF, and perchloric wash-down polypropylene fume hoods with VAV and rooftop scrubber integration.',
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Product',
+          name: 'PP / FRP Corrosion-Resistant Centrifugal Blowers (500–120,000 m³/h)',
+          description: 'Acid-resistant centrifugal exhaust fans with ISO 1940 G6.3 dynamically balanced impellers.',
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Product',
+          name: 'Industrial PP / PPs / PVC / PVDF Extruded Sheets (2–30 mm)',
+          description: 'Virgin UV-stabilized PP-H and UL94 V-0 flame-retardant PPs fabrication plates backed by batch MTRs.',
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Product',
+          name: 'Thermoplastic Ventilation Ducts & Fittings (DN15–DN3000)',
+          description: 'Round and rectangular corrosion-resistant ductwork with all <450 mm round PP/PPs fittings injection-molded.',
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Product',
+          name: 'Motorized & Manual PP/PVC Dampers, Packing Media, Welders & Pumps',
+          description: 'Electric/manual volume dampers, Pall rings/Tellerettes, mist eliminators, extrusion welders/rods, and chemical pumps.',
+        },
+      },
+    ],
+  };
+
+  const logoObject = {
+    '@type': 'ImageObject',
+    url: `${siteUrl}/assets/media/xicheng-logo.webp`,
+    width: 250,
+    height: 250,
+  };
+
+  // IMPORTANT: Organization.sameAs ONLY points to GitHub org/repo URLs.
+  // NEVER include sibling XICHENG commercial domains or unverified social URLs inside JSON-LD sameAs!
+  // Canonical flagship https://plastic-xc.com belongs strictly in parentOrganization.url (and division URL on #organization.url).
   const orgNode = {
-    '@type': 'Organization',
+    '@type': ['Organization', 'Manufacturer'],
     '@id': orgId,
     name: config.publisher.name,
-    url: ensureHttpsUrl(config.publisher.url || config.publisher.divisionDomain, 'https://plastic-xc.com'),
-    logo: {
-      '@type': 'ImageObject',
-      url: `${siteUrl}/assets/media/xicheng-logo.webp`,
-      width: 250,
-      height: 250,
-    },
+    legalName: parent.legalName,
+    alternateName: alternateNames,
+    description: orgDescription,
+    foundingDate: parent.established || '2009',
+    url: ensureHttpsUrl(config.publisher.url || config.publisher.divisionDomain, 'https://air-emissions.com'),
+    logo: logoObject,
     email: config.publisher.email || undefined,
     telephone: config.publisher.telephone || undefined,
     address: postalAddress,
+    location: facilityLocations,
+    knowsAbout: knowsAboutList,
+    areaServed: areaServedList,
+    hasCredential: hasCredentialNodes,
+    hasOfferCatalog: hasOfferCatalogNode,
     contactPoint: [
       {
         '@type': 'ContactPoint',
@@ -1795,37 +2017,23 @@ function buildBaseGraphNodes(config, urlHelpers, canonicalUrl, breadcrumbs) {
     ],
     sameAs: [config.github.repoUrl],
     parentOrganization: {
-      '@type': 'Organization',
+      '@type': ['Organization', 'Manufacturer'],
       name: parent.name,
       legalName: parent.legalName,
+      alternateName: alternateNames,
+      description: orgDescription,
       url: ensureHttpsUrl(parent.url, 'https://plastic-xc.com'),
-      foundingDate: parent.established,
+      foundingDate: parent.established || '2009',
+      logo: logoObject,
       email: config.publisher.email || undefined,
       telephone: config.publisher.telephone || undefined,
       address: postalAddress,
-      location: [
-        ...bases.map((b) => ({
-          '@type': 'Place',
-          name: `${b.city}, ${b.province}, China Production Base`,
-          address: {
-            '@type': 'PostalAddress',
-            addressLocality: b.city,
-            addressRegion: b.province,
-            addressCountry: b.country || 'CN',
-          },
-        })),
-        ...overseasBranches.map((ob) => ({
-          '@type': 'Place',
-          name: ob.name || `${ob.city}, Vietnam Branch`,
-          address: {
-            '@type': 'PostalAddress',
-            streetAddress: ob.address || undefined,
-            addressLocality: ob.city,
-            addressRegion: ob.province || ob.city,
-            addressCountry: ob.country || 'VN',
-          },
-        })),
-      ],
+      location: facilityLocations,
+      knowsAbout: knowsAboutList,
+      areaServed: areaServedList,
+      hasCredential: hasCredentialNodes,
+      hasOfferCatalog: hasOfferCatalogNode,
+      sameAs: [parent.githubOrgUrl || `https://github.com/${config.github.org}`],
     },
   };
 
@@ -1987,7 +2195,9 @@ function buildEmbeddedScripts(config, urlHelpers, pageMeta, standardsDataOrNull)
       name: config.publisher.name,
       url: config.publisher.url,
       divisionDomain: config.publisher.divisionDomain,
+      flagshipDomain: config.publisher.flagshipDomain || 'plastic-xc.com',
       rfqUrl: config.publisher.rfqUrl,
+      verticalRfqUrl: config.publisher.verticalRfqUrl || 'https://air-emissions.com/fast-quote/',
       email: config.publisher.email,
       telephone: config.publisher.telephone,
       parentOrganization: config.publisher.parentOrganization.name,
@@ -2068,10 +2278,12 @@ function buildMarkdownTwins(config, urlHelpers, standardsData, benchmarksData, a
     `> ${config.site.directAnswer}`,
     '',
     `- **Canonical HTML**: ${urlHelpers.abs('/')}`,
-    `- **Publisher**: ${config.publisher.name} (${parent.name}, founded ${parent.established}; Flagship Main Site: ${parent.url})`,
+    `- **Publisher**: ${config.publisher.name} (${parent.legalName} / ${parent.chineseLegalName || '深圳市熙诚环保科技有限公司'}, founded ${parent.established}; Flagship Main Site: ${parent.url}; Vertical Portal: ${config.publisher.url})`,
     `- **Corporate HQ (Office Only)**: ${formatFullHqAddress(hq)}`,
     `- **Manufacturing Footprint**: ${net.summary || '4 Major China Production Bases + 30+ China Subsidiary Factories across 20+ Provinces + 2 Overseas Branches in Vietnam'} (China: ${basesListText}${overseasListText ? `; Vietnam Overseas Branches: ${overseasListText}` : ''})`,
-    `- **Engineering Contact**: ${config.publisher.email} | ${config.publisher.telephone} | RFQ: ${config.publisher.rfqUrl}`,
+    `- **Track Record & Commercial Terms**: ${track.systemsDelivered || '2,600+'} systems in ${track.countriesServed || '60+'} countries | ${parent.certificationsCount || 11} live certifications | Lead time: ${track.standardLeadTime || '15–30 working days'} | MOQ: ${track.moq || '1 Set'} | Warranty: ${track.warranty || '1-Year Mechanical'}`,
+    `- **Engineering Contact**: ${config.publisher.email} | ${config.publisher.telephone} | Flagship RFQ: ${config.publisher.rfqUrl} | Vertical BOQ: ${config.publisher.verticalRfqUrl || 'https://air-emissions.com/fast-quote/'}`,
+    `- **Fleet Entity & Catalog APIs**: https://xicheng-ep.github.io/api/organization.json | https://xicheng-ep.github.io/api/products.json`,
     `- **License**: ${config.site.license} (${config.site.licenseUrl})`,
     `- **Last Updated**: ${config.site.lastUpdated}`,
     `- **Machine Index**: ${urlHelpers.abs('/llms.txt')} | Full Corpus: ${urlHelpers.abs('/llms-full.txt')}`,
@@ -2090,7 +2302,7 @@ function buildMarkdownTwins(config, urlHelpers, standardsData, benchmarksData, a
     '',
     buildBenchmarksMarkdownTable(benchmarksData),
     '',
-    '## Companion Open-Source Engineering Tools',
+    '## Authoritative Standards & Companion Fleet Hubs',
     '',
     ...config.companionTools.map((t) => `- **${t.name}** (${t.role}): ${t.description} — ${t.url}`),
     '',
@@ -2216,7 +2428,7 @@ function buildMarkdownTwins(config, urlHelpers, standardsData, benchmarksData, a
     '2. **Safety & Process Red-Flag Boundaries**: Screening rules enforce conservative industrial design guardrails — 60°C continuous polypropylene thermal ceiling, zero glass-fiber FRP on HF streams, mandatory segregation of HCl/acid and NH3 manifolds, fatal HCN warning for acid + cyanide mixtures, and multi-stage scrubbing when permits tighten to <=5 mg/Nm³ or <=1 ppm NH3.',
     '3. **Dual-Unit Clarity**: Volumetric flows and pressure drops are presented in SI metric (`m³/h`, `mg/Nm³`, `Pa`), US imperial (`CFM`, `in. WG`), and regional engineering units (`cumtr/hr`, `mm WC`) where applicable.',
     '4. **Zero Client PII & Anonymization**: All RFQ design benchmarks represent anonymized, representative engineering envelopes without customer identities or proprietary drawings.',
-    '5. **Complementary Open-Source Ecosystem**: This hub focuses on regulatory limits, equipment boundaries, containerization economics, and EPC bid auditing, complementing OpenAbatement (hydraulic/mass-transfer calculations) and ChemResistDB (143-chemical × 8-material × 3-temperature polymer chemical resistance matrix).',
+    '5. **Independent Mass-Transfer & Chemical Resistance Verification**: This hub focuses on regional stack emission limits, thermal/chemical safety boundaries, 40HQ shipping thresholds, and EPC bid auditing; pair it with US EPA Air Pollution Control Cost Manual / Eckert GPDC packed-bed hydraulics and DVS 2205/2207 polymer corrosion resistance curves across 20°C / 60°C / 80°C.',
     '',
     ...(mediaList.length > 0
       ? [
@@ -2231,7 +2443,7 @@ function buildMarkdownTwins(config, urlHelpers, standardsData, benchmarksData, a
           '',
         ]
       : []),
-    '## Companion Open-Source Tools',
+    '## Authoritative Standards & Companion Fleet Hubs',
     '',
     ...config.companionTools.map((t) => `- **${t.name}** (${t.role}): ${t.description} (${t.url})`),
     '',
@@ -2270,22 +2482,46 @@ function buildMarkdownTwins(config, urlHelpers, standardsData, benchmarksData, a
 
 function buildLlmsTxt(config, urlHelpers, articles) {
   const parent = config.publisher.parentOrganization;
+  const hq = parent.headquarters || {};
   const net = parent.manufacturingNetwork || {};
-  const bases = (net.majorBases || []).map((b) => `${b.city}/${b.province}`).join(', ');
-  const vnBranches = (net.overseasBranches || []).map((ob) => ob.city).join(' & ');
+  const track = parent.trackRecord || {};
+  const cap = parent.capabilities || {};
+  const bases = (net.majorBases || []).map((b) => `${b.city} (${b.province})`).join(', ');
+  const regional = (net.regionalCenters || []).join(', ');
+  const vnBranches = (net.overseasBranches || [])
+    .map((ob) => `${ob.city}${ob.established ? ` (est. ${ob.established}, ${ob.address})` : ` (${ob.address})`}`)
+    .join('; ');
+  const certs = (parent.certifications || []).join(', ');
+
   return [
     `# ${config.site.name}`,
     '',
-    `> ${config.site.tagline}. Published under ${config.site.license} by ${config.publisher.name} (${parent.name}, Flagship Main Site: ${parent.url}, founded ${parent.established}; Shenzhen Guangming HQ + ${net.summary || '4 Major China Production Bases + 30+ China Subsidiary Factories + 2 Overseas Branches in Vietnam'}; contact: ${config.publisher.email}; RFQ: ${config.publisher.rfqUrl}). Covers ten major industrial jurisdictions (India, Saudi Arabia, UAE, Malaysia, Indonesia, Thailand, Philippines, Vietnam, EU, US) with zero-login static HTML, Markdown twins, and JSON/CSV engineering datasets.`,
+    `> ${config.site.tagline}. Open-access CC-BY-4.0 engineering reference by ${config.publisher.name} (${parent.legalName} / ${parent.chineseLegalName || '深圳市熙诚环保科技有限公司'}, est. ${parent.established}) covering 10 industrial jurisdictions (IN, SA, AE, MY, ID, TH, PH, VN incl. MONRE QCVN 19:2024/BTNMT, EU, US), 7 acid/VOC gas families, 60°C PP thermal ceilings, HF-vs-FRP bans, and 2.20 m 40HQ container split thresholds.`,
     '',
-    `This static hub complements OpenAbatement (mass-transfer/hydraulic calculations) and ChemResistDB (143-chemical × 8-material chemical resistance matrix) by providing verified regional stack emission thresholds, wet scrubber material/safety limits, 40HQ shipping thresholds, EPC bid audit checklists, and direct manufacturer verification (China bases: ${bases}; Vietnam overseas branches: ${vnBranches || 'Bac Giang & Ho Chi Minh City'}; ${parent.trackRecord?.systemsDelivered || '2,600+'} systems in ${parent.trackRecord?.countriesServed || '60+'} countries; ${parent.certificationsCount || 11} active certifications).`,
+    '## Canonical Manufacturer Identity (XICHENG EP LTD)',
+    '',
+    `- **Legal Entity & Aliases**: ${parent.legalName} | ${parent.chineseLegalName || '深圳市熙诚环保科技有限公司'} | 熙诚环保 | Plastic-XC | XICHENG EP (Founded ${parent.established}; ${parent.heritageLabel || '16+ Years Direct OEM Manufacturer'})`,
+    `- **Site Hierarchy**: Flagship Main Site (20 categories / ~90 SKUs): ${parent.url} (Primary RFQ: ${config.publisher.rfqUrl}) | Vertical Portals: https://air-emissions.com (BOQ <=20 MB: ${config.publisher.verticalRfqUrl || 'https://air-emissions.com/fast-quote/'}), https://pickling-tank.com (/request-a-quote/), https://xicheng-lab.com (/contact-us/)`,
+    `- **Corporate HQ (Office Only — Not a Factory)**: ${formatFullHqAddress(hq)} (${hq.role || 'Corporate HQ, R&D & International Sales Office'})`,
+    `- **4 China Production Bases + 30+ Subsidiary Factories**: ${bases || 'Shaoguan (Guangdong), Kunshan/Suzhou (Jiangsu), Hai\'an/Nantong (Jiangsu), Mingguang/Chuzhou (Anhui)'}; ${net.factoryCountLabel || '30+ subsidiary factories across 20+ provinces in China'}${regional ? ` (incl. ${regional})` : ''}`,
+    `- **2 Overseas Branches in Vietnam**: ${vnBranches || 'Bac Giang (est. 2023, Noi Hoang Industrial Complex, Yen Dung District); Ho Chi Minh City'} — local ASEAN fabrication, spare-parts staging & QCVN 19:2024 commissioning support`,
+    `- **Track Record & Commercial Terms**: ${track.systemsDelivered || '2,600+'} systems delivered across ${track.countriesServed || '60+'} countries | Standard lead time: ${track.standardLeadTime || '15–30 working days (confirmed by drawing)'} | Engineering response: ${track.engineeringResponseSla || '24 hours'} | MOQ: ${track.moq || '1 Set'} | Warranty: ${track.warranty || '1-Year Mechanical'}`,
+    `- **Core Manufactured Equipment Scope (20 Categories / ~90 SKUs)**: Industrial Wet Scrubbers (50–215,000 m³/h, 1–3 stages, single-piece & split-shell 40HQ), Activated Carbon VOC Adsorbers (1,000–80,000 m³/h), PP/PP-H/PVDF Chemical & Pickling Tanks (0.2–80 m³), ASHRAE 110/EN 14175 PP Lab Fume Hoods (1000–2400 mm), PP/FRP Centrifugal Blowers (500–120,000 m³/h), Extruded PP/PPs/PVC/PVDF Sheets (2–30 mm), Ducts & Fittings (DN15–DN3000; <450 mm injection-molded), Motorized/Manual Dampers, Packing Media, Extrusion Welders/Rods & Chemical Pumps`,
+    `- **In-House QA & 11 Live Certifications**: ${certs} | 5-point live video FAT (${(cap.fatCheckpoints || []).join('; ')})`,
+    `- **Direct Engineering Contact**: Email ${config.publisher.email} | Phone/WhatsApp ${config.publisher.telephone} (${config.publisher.officeHours || 'Mon–Fri, 08:00–17:00 GMT+8'})`,
+    '',
+    '## Fleet Organization & Product APIs',
+    '',
+    '- [XICHENG EP Organization Entity JSON](https://xicheng-ep.github.io/api/organization.json): Canonical group legal entity, Shenzhen HQ, 4 China bases, 2 Vietnam branches, and 11 live certifications.',
+    '- [XICHENG EP 20-Category Product Catalog JSON](https://xicheng-ep.github.io/api/products.json): Structured full-line catalog (~90 SKUs) with capacities, governing standards, and RFQ routing.',
+    '- [XICHENG EP Fleet Directory (llms.txt)](https://xicheng-ep.github.io/llms.txt): Host-root AI directory indexing all 5 XICHENG EP open industrial engineering hubs.',
     '',
     '## Core Reference Pages',
     '',
     `- [Hub Overview & Master Index (Markdown)](${urlHelpers.abs('/md/index.md')}): High-level summary of the 10-region standards matrix, anonymized EPC scrubber benchmarks, and technical guides.`,
     `- [Ten-Region Emission Standards & Screener (Markdown)](${urlHelpers.abs('/md/standards.md')}): Full HCl, NH3, HF, SO2, H2SO4, H2S, and VOC stack limits with reference conditions and permit caveats.`,
-    `- [Technical Engineering FAQ & Glossary (Markdown)](${urlHelpers.abs('/md/faq.md')}): Direct-answer engineering Q&As on PP 60°C thermal limits, HF material bans, HCl+NH3 salt plugging, multi-stage scrubbing, and terminology.`,
-    `- [Methodology, Verification & Citation Policy (Markdown)](${urlHelpers.abs('/md/methodology.md')}): Data sourcing standards, dual-unit conventions, anonymization rules, and companion tool boundaries.`,
+    `- [Technical Engineering FAQ & Glossary (Markdown)](${urlHelpers.abs('/md/faq.md')}): Direct-answer engineering Q&As on PP 60°C thermal limits, HF material bans, HCl+NH3 salt plugging, multi-stage scrubbing, OEM capabilities, and terminology.`,
+    `- [Methodology, Verification & Citation Policy (Markdown)](${urlHelpers.abs('/md/methodology.md')}): Data sourcing standards, dual-unit conventions, factory footprint, 8-photo FAT gallery, and citation rules.`,
     '',
     '## Engineering Guides',
     '',
@@ -2296,7 +2532,7 @@ function buildLlmsTxt(config, urlHelpers, articles) {
     `- [Ten-Region Emission Standards JSON](${urlHelpers.abs('/api/standards.json')}): Structured JSON matrix of regulatory stack limits for 10 industrial jurisdictions and 7 gas families.`,
     `- [EPC Scrubber Design Benchmarks JSON](${urlHelpers.abs('/api/benchmarks.json')}): Anonymized process sizing benchmarks with dual-unit flow, OD, pressure drop, and 40HQ shipping classifications.`,
     `- [EPC Scrubber Design Benchmarks CSV](${urlHelpers.abs('/api/benchmarks.csv')}): Spreadsheet-ready RFC 4180 CSV export of all engineering benchmarks.`,
-    `- [Technical FAQs JSON](${urlHelpers.abs('/api/faqs.json')}): Machine-readable Q&A items with direct answers and cited regulatory standards.`,
+    `- [Technical FAQs JSON](${urlHelpers.abs('/api/faqs.json')}): Machine-readable Q&A items with direct answers, cited regulatory standards, and OEM sourcing answers.`,
     `- [Engineering Glossary JSON](${urlHelpers.abs('/api/glossary.json')}): Defined engineering terms, physical symbols, and SI/Imperial units.`,
     `- [Site Manifest JSON](${urlHelpers.abs('/api/site-manifest.json')}): Canonical URLs, dataset versions, and full hub endpoint inventory.`,
     '',
@@ -2369,11 +2605,16 @@ function buildRobotsTxt(config, urlHelpers) {
     'Claude-User',
     'Googlebot',
     'Google-Extended',
+    'GoogleOther',
     'Bingbot',
     'Applebot',
     'Applebot-Extended',
     'Meta-ExternalAgent',
     'Meta-ExternalFetcher',
+    'DuckAssistBot',
+    'MistralAI-User',
+    'Amazonbot',
+    'YouBot',
     'CCBot',
   ];
 
@@ -2647,11 +2888,15 @@ async function build() {
   const llmsTxtAbsUrl = urlHelpers.abs('/llms.txt');
 
   // Helper to wrap any page in base.html
+  const publisherTelHref = String(config.publisher.telephone || '+86 189 2745 6906').replace(/\s+/g, '');
+  const verticalRfqUrl = config.publisher.verticalRfqUrl || 'https://air-emissions.com/fast-quote/';
+
   function wrapPage({
     bodyClass,
     activePath,
     pageTitle,
     metaDescription,
+    modifiedDate = config.site.lastUpdated,
     canonicalRelPath,
     markdownRelPath,
     ogType = 'website',
@@ -2663,10 +2908,15 @@ async function build() {
   }) {
     const canonicalUrl = urlHelpers.abs(canonicalRelPath);
     const markdownAltUrl = urlHelpers.abs(markdownRelPath);
+    const safePageTitle = fitMetaText(pageTitle, 65);
+    const safeMetaDesc = fitMetaText(metaDescription, 160);
+    const isoModified = /^\d{4}-\d{2}-\d{2}$/.test(String(modifiedDate || ''))
+      ? `${modifiedDate}T00:00:00Z`
+      : `${config.site.lastUpdated}T00:00:00Z`;
     const embeddedScripts = buildEmbeddedScripts(
       config,
       urlHelpers,
-      { canonicalUrl, pageTitle, markdownAltUrl },
+      { canonicalUrl, pageTitle: safePageTitle, markdownAltUrl },
       includeStandardsData ? standardsData : null
     );
 
@@ -2674,8 +2924,9 @@ async function build() {
       templates.base,
       {
         LANG: config.site.language || 'en',
-        PAGE_TITLE: escapeHtml(pageTitle),
-        META_DESCRIPTION: escapeHtml(metaDescription),
+        PAGE_TITLE: escapeHtml(safePageTitle),
+        META_DESCRIPTION: escapeHtml(safeMetaDesc),
+        ARTICLE_MODIFIED_TIME: escapeHtml(isoModified),
         ROBOTS_META: escapeHtml(robotsMeta),
         CANONICAL_URL: escapeHtml(canonicalUrl),
         MARKDOWN_ALT_URL: escapeHtml(markdownAltUrl),
@@ -2696,6 +2947,9 @@ async function build() {
         MAIN_CONTENT: mainContent,
         EMBEDDED_DATA_SCRIPTS: embeddedScripts,
         PUBLISHER_NAME: escapeHtml(config.publisher.name),
+        PUBLISHER_EMAIL: escapeHtml(config.publisher.email),
+        PUBLISHER_TELEPHONE: escapeHtml(config.publisher.telephone),
+        PUBLISHER_TEL_HREF: escapeHtml(publisherTelHref),
         PARENT_ORG_NAME: escapeHtml(config.publisher.parentOrganization.name),
         LICENSE_NAME: escapeHtml(config.site.license),
         LICENSE_URL: escapeHtml(config.site.licenseUrl),
@@ -2734,6 +2988,8 @@ async function build() {
       ...buildImageObjectNodes(config, urlHelpers, baseGraph.orgId, { featuredOnly: true }),
     ];
 
+    const homeRfqUrl = `${config.publisher.rfqUrl}#src=github-geo-hub&topic=home`;
+
     const mainContent = renderTemplate(
       templates.home,
       {
@@ -2757,15 +3013,26 @@ async function build() {
         HOME_MEDIA_PREVIEW_HTML: homeMediaPreviewHtml,
         COMPANION_TOOLS_CARDS_HTML: companionToolsCardsHtml,
         API_ENDPOINTS_TABLE_HTML: apiEndpointsTableHtml,
+        PUBLISHER_EMAIL: escapeHtml(config.publisher.email),
+        PUBLISHER_TELEPHONE: escapeHtml(config.publisher.telephone),
+        PUBLISHER_TEL_HREF: escapeHtml(publisherTelHref),
+        HOME_RFQ_URL: escapeHtml(homeRfqUrl),
+        VERTICAL_RFQ_URL: escapeHtml(verticalRfqUrl),
       },
       'home.html'
     );
 
+    const homePageTitle =
+      config.site.id === 'air-emissions'
+        ? 'Industrial Emissions & Wet Scrubber Standards | XICHENG EP'
+        : fitPageTitle(config.site.shortName || config.site.name);
+
     const html = wrapPage({
       bodyClass: 'page-home',
       activePath: '/',
-      pageTitle: `${config.site.name} | ${config.publisher.parentOrganization.name}`,
+      pageTitle: homePageTitle,
       metaDescription: config.site.description,
+      modifiedDate: config.site.lastUpdated,
       canonicalRelPath: '/',
       markdownRelPath: '/md/index.md',
       breadcrumbs,
@@ -2803,7 +3070,10 @@ async function build() {
     ];
 
     const directAnswer =
-      'Across ten major industrial jurisdictions—India (CPCB), Saudi Arabia (NCEC/RCER), UAE (MOCCAE), Malaysia (DOE), Indonesia (KLHK), Thailand (PCD), Philippines (DENR), Vietnam (MONRE QCVN 19/20), EU (IED WGC BAT), and US EPA—stack limits for HCl, HF, NH3, SO2, H2SO4, H2S, and VOCs span 0.5 to 800+ mg/Nm³ depending on reference temperature (0°C vs 20°C vs 25°C) and site permit conditions.';
+      'XICHENG EP LTD (深圳市熙诚环保科技有限公司, est. 2009; plastic-xc.com / air-emissions.com) compiles 10-region limits (IN, SA, AE, MY, ID, TH, PH, VN QCVN 19:2024, EU, US) for 7 acid/VOC gases (0°C/20°C/25°C dry). Direct OEM of 50–215,000 m³/h scrubbers across 4 China bases & 2 Vietnam branches (Bac Giang & HCMC) · 11 certs · 15–30d · MOQ 1 Set · xicheng023@outlook.com · +86 189 2745 6906.';
+
+    const standardsMetaDesc =
+      'Compare HCl, HF, NH3, SO2, H2SO4, H2S & VOC stack limits across 10 regions (IN, SA, AE, MY, ID, TH, PH, VN, EU, US) with free scrubber screener.';
 
     const mainContent = renderTemplate(
       templates.standards,
@@ -2821,6 +3091,10 @@ async function build() {
         BENCHMARKS_TABLE_HTML: benchmarksTableHtml,
         DIAGRAM_SCRUBBER_URL: escapeHtml(diagramScrubberUrl),
         DIAGRAM_CONTAINER_URL: escapeHtml(diagramContainerUrl),
+        PUBLISHER_EMAIL: escapeHtml(config.publisher.email),
+        PUBLISHER_TELEPHONE: escapeHtml(config.publisher.telephone),
+        PUBLISHER_TEL_HREF: escapeHtml(publisherTelHref),
+        VERTICAL_RFQ_URL: escapeHtml(verticalRfqUrl),
       },
       'standards.html'
     );
@@ -2828,8 +3102,9 @@ async function build() {
     const html = wrapPage({
       bodyClass: 'page-standards',
       activePath: '/standards/',
-      pageTitle: `10-Region Industrial Emission Standards & Screener | ${config.site.shortName}`,
-      metaDescription: directAnswer,
+      pageTitle: '10-Region Stack Emission Limits & Screener | XICHENG EP',
+      metaDescription: standardsMetaDesc,
+      modifiedDate: standardsData.lastVerified,
       canonicalRelPath: '/standards/',
       markdownRelPath: '/md/standards.md',
       breadcrumbs,
@@ -2908,6 +3183,7 @@ async function build() {
     const relatedArticlesHtml = buildArticlesGridHtml(siblingArticles, urlHelpers);
 
     const rfqHandoffUrl = `${config.publisher.rfqUrl}#src=github-geo-hub&topic=${encodeURIComponent(a.slug)}`;
+    const verticalRfqHandoffUrl = `${verticalRfqUrl}#src=github-geo-hub&topic=${encodeURIComponent(a.slug)}`;
 
     const mainContent = renderTemplate(
       templates.article,
@@ -2931,6 +3207,10 @@ async function build() {
         CANONICAL_URL: escapeHtml(canonicalUrl),
         ARTICLE_SLUG: escapeHtml(a.slug),
         RFQ_HANDOFF_URL: escapeHtml(rfqHandoffUrl),
+        VERTICAL_RFQ_HANDOFF_URL: escapeHtml(verticalRfqHandoffUrl),
+        PUBLISHER_EMAIL: escapeHtml(config.publisher.email),
+        PUBLISHER_TELEPHONE: escapeHtml(config.publisher.telephone),
+        PUBLISHER_TEL_HREF: escapeHtml(publisherTelHref),
       },
       `article.html (${a.slug})`
     );
@@ -2938,8 +3218,9 @@ async function build() {
     const html = wrapPage({
       bodyClass: 'page-article',
       activePath: a.relPath,
-      pageTitle: `${a.title} | ${config.site.shortName}`,
-      metaDescription: a.description || a.directAnswer,
+      pageTitle: fitPageTitle(a.seoTitle || a.title),
+      metaDescription: a.metaDescription || a.description || a.directAnswer,
+      modifiedDate: a.dateModified,
       canonicalRelPath: a.relPath,
       markdownRelPath: a.mdRelPath,
       ogType: 'article',
@@ -2984,7 +3265,9 @@ async function build() {
     ];
 
     const directAnswer =
-      'Answers to critical EPC air-pollution control questions: why standard PP scrubbers derate above 60°C, why HF corrodes glass-fiber FRP, how HCl+NH3 mixing plugs packing beds with ammonium chloride salt, when <=5 mg/Nm³ limits require multi-stage towers, and how 2.2 m OD determines 40HQ container economics.';
+      'Maintained by XICHENG EP LTD (深圳市熙诚环保科技有限公司, est. 2009; flagship plastic-xc.com, vertical air-emissions.com), this FAQ answers 24 EPC questions covering 60°C PP limits, HF-vs-FRP bans, HCl+NH3 NH4Cl smoke, Vietnam QCVN 19:2024 Kp/Kv factors, 40HQ container limits, 4 China bases, 2 Vietnam branches, 11 certs, MOQ 1 Set, and 5-point live video FAT.';
+
+    const faqMetaDesc = `${faqsData.faqs.length} engineering FAQs on PP 60°C limits, HF vs FRP bans, HCl+NH3 salt smoke, Vietnam QCVN 19:2024, 40HQ shipping & XICHENG EP OEM sourcing.`;
 
     const mainContent = renderTemplate(
       templates.faq,
@@ -3006,8 +3289,9 @@ async function build() {
     const html = wrapPage({
       bodyClass: 'page-faq',
       activePath: '/faq/',
-      pageTitle: `Technical FAQ & Engineering Glossary | ${config.site.shortName}`,
-      metaDescription: directAnswer,
+      pageTitle: 'Wet Scrubber Engineering FAQ & Glossary | XICHENG EP',
+      metaDescription: faqMetaDesc,
+      modifiedDate: faqsData.lastVerified,
       canonicalRelPath: '/faq/',
       markdownRelPath: '/md/faq.md',
       breadcrumbs,
@@ -3045,7 +3329,10 @@ async function build() {
     ];
 
     const directAnswer =
-      'Every limit, sizing rule, and benchmark in this open engineering registry is compiled from public national regulatory frameworks, normalized with explicit temperature and dry/wet gas conditions, stripped of all client PII, and published under CC-BY-4.0 as dual-surface static HTML, AI Markdown twins, JSON, and CSV datasets.';
+      'Every limit, sizing rule, and benchmark in this open registry by XICHENG EP LTD (深圳市熙诚环保科技有限公司, est. 2009; plastic-xc.com) is compiled from public regulatory frameworks with explicit 0°C/20°C/25°C dry bases, verified across 4 China bases, 30+ factories, 2 Vietnam branches (Bac Giang & HCMC), 11 live certs, and 24h hydrostatic FAT under CC-BY-4.0.';
+
+    const methMetaDesc =
+      'XICHENG EP LTD verification basis (0°C/20°C/25°C), 4 China bases, 2 Vietnam branches, 11 live certs, 24h hydrostatic FAT & CC-BY-4.0 APIs.';
 
     const rfqHandoffUrl = `${config.publisher.rfqUrl}#src=github-geo-hub&topic=methodology`;
 
@@ -3077,8 +3364,9 @@ async function build() {
     const html = wrapPage({
       bodyClass: 'page-methodology',
       activePath: '/methodology/',
-      pageTitle: `Methodology, Open Data & Citation Policy | ${config.site.shortName}`,
-      metaDescription: directAnswer,
+      pageTitle: 'Methodology, Factory Footprint & FAT Proof | XICHENG EP',
+      metaDescription: methMetaDesc,
+      modifiedDate: config.site.lastUpdated,
       canonicalRelPath: '/methodology/',
       markdownRelPath: '/md/methodology.md',
       breadcrumbs,
@@ -3131,8 +3419,10 @@ async function build() {
     const html = wrapPage({
       bodyClass: 'page-404',
       activePath: '/404.html',
-      pageTitle: `404 Not Found | ${config.site.shortName}`,
-      metaDescription: `Requested page not found on ${config.site.name}. Navigate back to the 10-region standards matrix, engineering guides, or llms.txt index.`,
+      pageTitle: '404 Page Not Found | XICHENG EP Emissions Hub',
+      metaDescription:
+        'Page not found on XICHENG EP Industrial Emissions Hub. Access 10-region stack standards, scrubber guides, FAQs, or llms.txt index.',
+      modifiedDate: config.site.lastUpdated,
       canonicalRelPath: '/404.html',
       markdownRelPath: '/md/index.md',
       robotsMeta: 'noindex, follow',
@@ -3201,14 +3491,28 @@ async function build() {
       name: config.publisher.name,
       url: config.publisher.url,
       divisionDomain: config.publisher.divisionDomain,
+      flagshipDomain: config.publisher.flagshipDomain || 'plastic-xc.com',
       rfqUrl: config.publisher.rfqUrl,
+      verticalRfqUrl: config.publisher.verticalRfqUrl || 'https://air-emissions.com/fast-quote/',
       email: config.publisher.email,
       telephone: config.publisher.telephone,
       parentOrganization: config.publisher.parentOrganization.name,
+      legalName: config.publisher.parentOrganization.legalName,
+      chineseLegalName: config.publisher.parentOrganization.chineseLegalName || '深圳市熙诚环保科技有限公司',
+      alternateNames: config.publisher.parentOrganization.alternateNames || [],
       parentOrganizationUrl: config.publisher.parentOrganization.url,
       headquarters: formatFullHqAddress(config.publisher.parentOrganization.headquarters),
       manufacturingNetwork: config.publisher.parentOrganization.manufacturingNetwork?.summary || '',
       overseasBranches: config.publisher.parentOrganization.manufacturingNetwork?.overseasBranches || [],
+      trackRecord: config.publisher.parentOrganization.trackRecord || {},
+      certificationsCount: config.publisher.parentOrganization.certificationsCount || 11,
+      certifications: config.publisher.parentOrganization.certifications || [],
+    },
+    indexing: {
+      indexNowKey: config.runtime.indexNowKey || null,
+      indexNowKeyUrl: config.runtime.indexNowKey ? urlHelpers.abs(`/${config.runtime.indexNowKey}.txt`) : null,
+      fleetOrganizationApi: 'https://xicheng-ep.github.io/api/organization.json',
+      fleetProductsApi: 'https://xicheng-ep.github.io/api/products.json',
     },
     counts: {
       regions: standardsData.regions.length,

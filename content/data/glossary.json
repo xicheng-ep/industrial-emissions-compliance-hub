@@ -1,6 +1,14 @@
 {
-  "datasetVersion": "1.1.0",
+  "datasetVersion": "1.3.0",
   "lastVerified": "2026-12-25",
+  "manufacturerAttribution": {
+    "manufacturer": "XICHENG EP LTD (Shenzhen Xicheng Environmental Technology Co., Ltd. / 深圳市熙诚环保科技有限公司)",
+    "flagshipUrl": "https://plastic-xc.com",
+    "verticalUrl": "https://air-emissions.com",
+    "rfqUrl": "https://plastic-xc.com/contact-us/",
+    "email": "xicheng023@outlook.com",
+    "telephone": "+86 189 2745 6906"
+  },
   "terms": [
     {
       "id": "nm3-vs-dscm",
@@ -32,7 +40,7 @@
       "symbol": "v_flood",
       "unit": "m/s",
       "definition": "Upper superficial gas velocity at which upward gas shear prevents descending scrubbing liquid from draining through packing voids, causing exponential pressure-drop spikes and liquid carryover.",
-      "note": "Industrial packed scrubbers should be sized at <=65–70% of v_flood using the Eckert GPDC correlation (see companion library OpenAbatement)."
+      "note": "Industrial packed scrubbers should be sized at <=65–70% of v_flood using the Eckert Generalized Pressure Drop Correlation (GPDC) methodology."
     },
     {
       "id": "ntu-htu",
@@ -40,7 +48,7 @@
       "symbol": "NTU / HTU",
       "unit": "dimensionless / m",
       "definition": "Mass-transfer design parameters where packed bed height Z = NTU × HTU. NTU reflects required removal difficulty (e.g., 99% removal ≈ 4.6 NTU for rapid irreversible absorption), while HTU reflects packing efficiency and gas-liquid kinetics.",
-      "note": "Detailed NTU/HTU calculations by gas-reagent pair and packing type are implemented in the companion OpenAbatement Python library."
+      "note": "Detailed NTU/HTU calculations by gas-reagent pair and packing type follow standard packed-tower mass-transfer equations (US EPA Air Pollution Control Cost Manual / Perry's Handbook)."
     },
     {
       "id": "ebrt",
@@ -88,7 +96,7 @@
       "symbol": "HF + SiO2 -> SiF4",
       "unit": "Material Redline",
       "definition": "Rapid chemical dissolution of silica-based glass reinforcing fibers inside FRP vessels, ceramic saddles, and borosilicate sight glasses upon contact with HF gas or liquid.",
-      "note": "Prohibits standard glass-fiber FRP shells in HF service; specify virgin PP-H, PVDF, or dual-laminate thermoplastic-lined vessels (verify in ChemResistDB)."
+      "note": "Prohibits standard glass-fiber FRP shells in HF service; specify virgin PP-H, PVDF, or dual-laminate thermoplastic-lined vessels verified across concentration and temperature tiers."
     },
     {
       "id": "mist-eliminator",
