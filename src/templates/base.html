@@ -10,6 +10,7 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
 
   <link rel="canonical" href="{{CANONICAL_URL}}">
+  <link rel="preload" href="{{BASE_PATH}}/assets/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" type="image/webp" href="{{BASE_PATH}}/assets/media/xicheng-logo.webp">
   <link rel="alternate" type="text/markdown" title="Markdown version for engineering tools and AI agents" href="{{MARKDOWN_ALT_URL}}">
   <link rel="describedby" type="text/markdown" title="Machine-readable AI directory (llms.txt)" href="{{LLMS_TXT_URL}}">
@@ -28,7 +29,7 @@
   <meta name="twitter:image" content="{{OG_IMAGE_URL}}">
 
   <link rel="stylesheet" href="{{BASE_PATH}}/assets/styles.css">
-  <style>:root { --accent-primary: {{ACCENT_COLOR}}; --accent-emerald: {{ACCENT_SECONDARY}}; }</style>
+  <style>:root { --brand-primary: {{ACCENT_COLOR}}; --brand-hover: {{ACCENT_SECONDARY}}; }</style>
   {{JSON_LD_SCRIPTS}}
 </head>
 <body class="{{BODY_CLASS}}" data-deploy-mode="{{DEPLOY_MODE}}" data-base-path="{{BASE_PATH}}">
@@ -37,7 +38,8 @@
   <header class="site-header" role="banner">
     <div class="container header-inner">
       <a class="site-brand" href="{{BASE_PATH}}/" aria-label="{{SITE_NAME}} — Home">
-        <span class="brand-mark brand-mark-logo"><img src="{{BASE_PATH}}/assets/media/xicheng-logo.webp" alt="XICHENG EP LTD logo" width="34" height="34" decoding="async" fetchpriority="high"></span>
+        <span class="brand-logo"><img src="{{BASE_PATH}}/assets/media/xicheng-logo.webp" alt="XICHENG EP LTD logo" width="36" height="36" decoding="async" fetchpriority="high"></span>
+        <span class="brand-divider" aria-hidden="true"></span>
         <span class="brand-text">
           <span class="brand-name">XICHENG EP</span>
           <span class="brand-sub">Emissions Compliance</span>
@@ -86,10 +88,13 @@
       <div class="footer-grid">
         <div class="footer-brand-col">
           <div class="footer-brand-lockup">
-            <span class="footer-logo-badge"><img src="{{BASE_PATH}}/assets/media/xicheng-logo.webp" alt="XICHENG EP LTD logo" width="30" height="30" decoding="async"></span>
-            <strong class="footer-brand-name">XICHENG EP LTD</strong>
+            <span class="footer-logo"><img src="{{BASE_PATH}}/assets/media/xicheng-logo.webp" alt="XICHENG EP LTD logo" width="36" height="36" decoding="async"></span>
+            <span class="brand-divider" aria-hidden="true"></span>
+            <div class="footer-brand-titles">
+              <strong class="footer-brand-name">XICHENG EP LTD</strong>
+              <span class="footer-brand-sub">Air-Emissions Reference Registry</span>
+            </div>
           </div>
-          <p class="footer-heading">Engineering Registry &amp; Attribution</p>
           <p class="footer-desc">
             <strong>{{SITE_NAME}}</strong> &mdash; Maintained by <strong>{{PUBLISHER_NAME}}</strong>
             (a technical division of <strong>{{PARENT_ORG_NAME}}</strong>).
@@ -136,7 +141,7 @@
 
       <div class="footer-bottom">
         <span>Maintained by {{PUBLISHER_NAME}} &middot; {{PARENT_ORG_NAME}} &middot; License: <a href="{{LICENSE_URL}}" rel="license noopener">{{LICENSE_NAME}}</a></span>
-        <span>Updated <time datetime="{{LAST_UPDATED}}">{{LAST_UPDATED}}</time> &middot; Mode: {{DEPLOY_MODE}}</span>
+        <span class="mono">Updated <time datetime="{{LAST_UPDATED}}">{{LAST_UPDATED}}</time> &middot; Mode: {{DEPLOY_MODE}}</span>
       </div>
     </div>
   </footer>

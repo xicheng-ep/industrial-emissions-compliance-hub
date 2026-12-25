@@ -163,7 +163,7 @@ function resolveRuntimeConfig(rawConfig, cliArgs) {
     licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
     publishedDate: '2026-01-15',
     lastUpdated: '2026-12-25',
-    theme: { accentColor: '#0d6e5b', accentSecondary: '#10b981' },
+    theme: { accentColor: '#0056A3', accentSecondary: '#003F7A' },
   };
   const defaultParentOrg = {
     name: 'XICHENG EP LTD',
@@ -1112,13 +1112,17 @@ function buildCompanionToolsListHtml(config) {
 function buildCompanionToolsCardsHtml(config) {
   return (config.companionTools || [])
     .map(
-      (tool) => `<article class="card">
-  <div class="card-meta"><span class="badge badge-info">${escapeHtml(tool.role)}</span><span>Open Source</span></div>
-  <h3 class="card-title"><a href="${escapeHtml(tool.url)}" rel="noopener noreferrer">${escapeHtml(tool.name)}</a></h3>
-  <p class="card-excerpt">${escapeHtml(tool.description)}</p>
-  <p style="font-size:0.84rem;color:var(--ink-muted);margin:0;">${escapeHtml(tool.scopeNote)}</p>
-  <div class="card-footer">
-    <a href="${escapeHtml(tool.url)}" rel="noopener noreferrer">Open Repository &rarr;</a>
+      (tool, idx) => `<article class="swiss-cell card-is-linked">
+  <div class="cell-meta-row">
+    <span class="cell-index">${escapeHtml(String(idx + 1).padStart(2, '0'))} &middot; ${escapeHtml(tool.role)}</span>
+    <span class="cell-meta-right">Open Source</span>
+  </div>
+  <h3 class="cell-title"><a class="card-stretched-link" href="${escapeHtml(tool.url)}" rel="noopener noreferrer">${escapeHtml(tool.name)}</a></h3>
+  <p class="cell-body">${escapeHtml(tool.description)}</p>
+  <p class="cell-note">${escapeHtml(tool.scopeNote)}</p>
+  <div class="cell-footer">
+    <span class="cell-footer-spec">GitHub Repository</span>
+    <span class="cell-cta-label">Open Repository &#8599;</span>
   </div>
 </article>`
     )
@@ -1130,7 +1134,7 @@ function buildStatsSummaryHtml(standardsData, benchmarksData, articles, faqsData
     { value: String(standardsData.regions.length), label: 'Industrial Jurisdictions' },
     { value: String(standardsData.gases.length), label: 'Regulated Acid & VOC Gases' },
     { value: String(benchmarksData.benchmarks.length), label: 'EPC Design Benchmarks' },
-    { value: `${articles.length} Guides · ${faqsData.faqs.length} FAQs`, label: 'Engineering Knowledge Base' },
+    { value: `${articles.length} Guides / ${faqsData.faqs.length} FAQs`, label: 'Engineering Knowledge Base' },
   ];
   return `<div class="kpi-strip">${stats
     .map(
@@ -1142,33 +1146,125 @@ function buildStatsSummaryHtml(standardsData, benchmarksData, articles, faqsData
     .join('')}</div>`;
 }
 
+const SHORT_AUTHORITY_MAP = {
+  IN: 'CPCB / SPCB',
+  SA: 'NCEC / RCER',
+  AE: 'MOCCAE / EAD',
+  MY: 'DOE CAR 2014',
+  ID: 'KLHK Lamp. V-B',
+  TH: 'DIW / PCD',
+  PH: 'DENR-EMB',
+  VN: 'MONRE QCVN 19:2024',
+  EU: 'EU IED WGC/FMP',
+  US: 'US EPA 40 CFR',
+};
+
+function extractRefTempTier(refConditions) {
+  const s = String(refConditions || '');
+  if (/\b0\s*°C\b/i.test(s) && !/\b25\s*°C\b/i.test(s)) return '0°C dry';
+  if (/\b20\s*°C\b/i.test(s) && !/\b25\s*°C\b/i.test(s)) return '20°C dscm';
+  if (/\b25\s*°C\b/i.test(s)) return '25°C dry';
+  return 'Dry std';
+}
+
+function formatCompactLimitCell(lim, regionCode) {
+  const raw = String(lim?.display || 'Permit-specific').trim();
+  // Extract primary compact numeric expression (e.g. "35 mg/Nm³", "0.5 mg/m³", "<=1 mg/Nm³", "6 ppmv", "3–5 mg/Nm³")
+  const primaryMatch = raw.match(
+    /^((?:<=|>=|<|>|~)?\s*\d[\d,.–\-]*(?:\s*\/\s*\d[\d,.–\-]*)?\s*(?:mg\/(?:Nm³|m³|dscm|Ncm)|ppmv?|ng\/J|kg\/metric ton))/i
+  );
+  let main = '';
+  let sub = '';
+
+  if (primaryMatch) {
+    main = primaryMatch[1].replace(/\s+/g, ' ').trim();
+    const rest = raw.slice(primaryMatch[0].length).trim();
+    if (regionCode === 'VN' && /QCVN\s*19:2024/i.test(raw)) {
+      sub = 'QCVN 19:2024';
+    } else if (/QCVN\s*19:2009/i.test(raw)) {
+      sub = 'QCVN 19:2009';
+    } else if (/WGC BAT/i.test(raw)) {
+      sub = 'WGC BAT';
+    } else if (/FMP/i.test(raw)) {
+      sub = 'FMP BAT';
+    } else if (/Lampiran V-B/i.test(raw)) {
+      sub = 'Lamp. V-B';
+    } else if (/40 CFR|NSPS/i.test(raw)) {
+      sub = '40 CFR';
+    } else if (/Annex 1/i.test(raw)) {
+      sub = 'Annex 1';
+    } else if (/RCER/i.test(raw)) {
+      sub = 'RCER 2B';
+    } else if (/Non-combustion/i.test(raw)) {
+      sub = 'Non-comb.';
+    } else if (/NESSAP|Table 2/i.test(raw)) {
+      sub = 'NESSAP';
+    } else if (rest) {
+      const cleaned = rest.replace(/^[\(\s;\/|,-]+/, '').replace(/\).*$/, '').trim();
+      sub = cleaned.length > 20 ? `${cleaned.slice(0, 18).trim()}…` : cleaned;
+    }
+  } else if (/Stack-height/i.test(raw)) {
+    main = 'H=14Q^0.3';
+    sub = lim?.numericMgNm3 ? `~${lim.numericMgNm3} sector` : 'General';
+  } else if (/Production-rate/i.test(raw)) {
+    main = lim?.numericMgNm3 ? `<=${lim.numericMgNm3} mg/Nm³` : 'Prod.-rate';
+    sub = 'Rate / EPO';
+  } else if (/Benzene/i.test(raw)) {
+    main = '5 mg/Nm³';
+    sub = 'Benzene / VOC';
+  } else if (lim?.numericPpm !== null && lim?.numericPpm !== undefined && /ppmv?/i.test(raw)) {
+    main = `<=${lim.numericPpm} ppmv`;
+    sub = /permit|BACT|ECC|EIA|NESHAP/i.test(raw) ? 'Sector permit' : 'Benchmark';
+  } else if (lim?.numericMgNm3 !== null && lim?.numericMgNm3 !== undefined) {
+    main = `~${lim.numericMgNm3} mg/Nm³`;
+    sub = /Emirate/i.test(raw)
+      ? 'Emirate permit'
+      : /AMDAL/i.test(raw)
+        ? 'AMDAL permit'
+        : /ECC|PTO/i.test(raw)
+          ? 'ECC / PTO'
+          : /EIA/i.test(raw)
+            ? 'Sector EIA'
+            : 'Sector permit';
+  } else {
+    main = raw.length > 18 ? `${raw.slice(0, 16).trim()}…` : raw;
+  }
+
+  return { main, sub };
+}
+
 function buildHomeStandardsPreviewTableHtml(standardsData, tableId = 'standards-preview-table') {
   const previewGases = ['HCl', 'HF', 'NH3', 'SO2'];
   const headerCols = [
     '<th scope="col">Jurisdiction</th>',
-    '<th scope="col">Authority</th>',
-    ...previewGases.map((g) => `<th scope="col">${escapeHtml(g)}</th>`),
-    '<th scope="col">Ref. Basis</th>',
+    '<th scope="col">Ref. Temp</th>',
+    ...previewGases.map((g) => `<th scope="col" class="th-num">${escapeHtml(g)}</th>`),
   ].join('');
 
   const rows = standardsData.regions
     .map((r) => {
+      const shortAuth = SHORT_AUTHORITY_MAP[r.code] || r.authority;
+      const refTier = extractRefTempTier(r.referenceConditions);
       const gasCells = previewGases
         .map((g) => {
           const lim = r.limits[g] || { display: 'Permit-specific', strictFlag: false, note: '' };
-          const strictDot = lim.strictFlag ? ' <span class="badge badge-strict">Strict</span>' : '';
-          return `<td><span class="limit-val">${escapeHtml(lim.display)}</span>${strictDot}</td>`;
+          const fmt = formatCompactLimitCell(lim, r.code);
+          const strictDot = lim.strictFlag
+            ? '<span class="status-dot status-dot-danger" title="Strict threshold — multi-stage scrubbing recommended"></span>'
+            : '';
+          return `<td data-num title="${escapeHtml(lim.display)}"><span class="limit-main">${strictDot}${escapeHtml(
+            fmt.main
+          )}</span>${fmt.sub ? `<span class="limit-sub">${escapeHtml(fmt.sub)}</span>` : ''}</td>`;
         })
         .join('');
-      const shortBasis = r.referenceConditions.length > 48
-        ? `${r.referenceConditions.slice(0, 46).trim()}…`
-        : r.referenceConditions;
 
       return `<tr data-region="${escapeHtml(r.code)}">
-  <th scope="row"><strong>${escapeHtml(r.region)}</strong> <span class="badge badge-neutral">${escapeHtml(r.code)}</span></th>
-  <td>${escapeHtml(r.authority)}</td>
+  <th scope="row">
+    <span class="row-primary">${escapeHtml(r.region)} <span class="code-tag">${escapeHtml(r.code)}</span></span>
+    <span class="row-sub">${escapeHtml(shortAuth)}</span>
+  </th>
+  <td><span class="mono ref-temp-tag">${escapeHtml(refTier)}</span></td>
   ${gasCells}
-  <td><span class="cell-basis" title="${escapeHtml(r.referenceConditions)}">${escapeHtml(shortBasis)}</span></td>
 </tr>`;
     })
     .join('\n');
@@ -1187,32 +1283,32 @@ function buildCompactFootprintStripHtml(config) {
   const track = parent.trackRecord || {};
   const cards = [
     {
-      kicker: 'CORPORATE HQ',
+      kicker: '01 · Corporate HQ',
       value: `Shenzhen · Est. ${parent.established}`,
       detail: 'Guangming District R&D & Export Desk (Office Only)',
     },
     {
-      kicker: 'PRODUCTION BASES',
+      kicker: '02 · Production Bases',
       value: `${net.baseCount || 4} CN Bases · 30+ Factories`,
       detail: 'Shaoguan, Kunshan, Hai’an, Mingguang + 20+ Provinces',
     },
     {
-      kicker: 'ASEAN BRANCHES',
+      kicker: '03 · ASEAN Branches',
       value: `${(net.overseasBranches || []).length || 2} Vietnam Branches`,
       detail: 'Bac Giang (Est. 2023) & Ho Chi Minh City Service Hub',
     },
     {
-      kicker: 'QUALITY & EXPORT',
+      kicker: '04 · Quality & Export',
       value: `${track.systemsDelivered || '2,600+'} Systems · ${parent.certificationsCount || 11} Certs`,
       detail: `60+ Countries · ${track.standardLeadTime || '15–30 Working Days'} · 24h Hydro FAT`,
     },
   ];
-  return `<div class="cinema-footprint-strip">${cards
+  return `<div class="swiss-grid swiss-grid-4 footprint-compact-strip">${cards
     .map(
-      (c) => `<div class="cinema-footprint-item">
-  <span class="cinema-fp-kicker">${escapeHtml(c.kicker)}</span>
-  <strong class="cinema-fp-val">${escapeHtml(c.value)}</strong>
-  <span class="cinema-fp-detail">${escapeHtml(c.detail)}</span>
+      (c) => `<div class="swiss-cell footprint-compact-cell">
+  <span class="cell-index">${escapeHtml(c.kicker)}</span>
+  <strong class="footprint-compact-val">${escapeHtml(c.value)}</strong>
+  <span class="footprint-compact-detail">${escapeHtml(c.detail)}</span>
 </div>`
     )
     .join('\n')}</div>`;
@@ -1221,30 +1317,42 @@ function buildCompactFootprintStripHtml(config) {
 function buildStandardsMatrixTableHtml(standardsData, tableId = 'standards-matrix-table') {
   const gases = standardsData.gases;
   const headerCols = [
-    '<th scope="col">Region &amp; Authority</th>',
-    '<th scope="col">Reference Basis</th>',
-    ...gases.map((g) => `<th scope="col">${escapeHtml(g)}</th>`),
+    '<th scope="col">Jurisdiction &amp; Basis</th>',
+    ...gases.map((g) => `<th scope="col" class="th-num">${escapeHtml(g)}</th>`),
   ].join('');
 
   const rows = standardsData.regions
     .map((r) => {
+      const shortAuth = SHORT_AUTHORITY_MAP[r.code] || r.authority;
+      const refTier = extractRefTempTier(r.referenceConditions);
+      const searchText = [
+        r.code,
+        r.region,
+        r.authority,
+        r.framework,
+        r.referenceConditions,
+        ...gases.map((g) => `${g} ${r.limits[g]?.display || ''}`),
+      ].join(' ');
+
       const gasCells = gases
         .map((g) => {
           const lim = r.limits[g] || { display: 'Permit-specific', strictFlag: false, note: '' };
-          const strictBadge = lim.strictFlag
-            ? ' <span class="badge badge-strict" title="Stringent threshold — multi-stage scrubbing typically required">Strict</span>'
+          const fmt = formatCompactLimitCell(lim, r.code);
+          const strictDot = lim.strictFlag
+            ? '<span class="status-dot status-dot-danger" title="Strict threshold — multi-stage scrubbing recommended"></span>'
             : '';
-          const noteAttr = lim.note ? ` title="${escapeHtml(lim.note)}"` : '';
-          return `<td${noteAttr}><span class="limit-val">${escapeHtml(lim.display)}</span>${strictBadge}</td>`;
+          const fullTitle = lim.note ? `${lim.display} — ${lim.note}` : lim.display;
+          return `<td data-num title="${escapeHtml(fullTitle)}"><span class="limit-main">${strictDot}${escapeHtml(
+            fmt.main
+          )}</span>${fmt.sub ? `<span class="limit-sub">${escapeHtml(fmt.sub)}</span>` : ''}</td>`;
         })
         .join('');
 
-      return `<tr data-region="${escapeHtml(r.code)}">
+      return `<tr data-region="${escapeHtml(r.code)}" data-search="${escapeHtml(searchText)}">
   <th scope="row">
-    <strong>${escapeHtml(r.region)}</strong> <span class="badge badge-neutral">${escapeHtml(r.code)}</span>
-    <div style="font-weight:400;font-size:0.78rem;color:var(--ink-muted);margin-top:0.2rem;">${escapeHtml(r.authority)}</div>
+    <span class="row-primary">${escapeHtml(r.region)} <span class="code-tag">${escapeHtml(r.code)}</span></span>
+    <span class="row-sub">${escapeHtml(shortAuth)} &middot; <span class="mono">${escapeHtml(refTier)}</span></span>
   </th>
-  <td><span class="cell-basis">${escapeHtml(r.referenceConditions)}</span></td>
   ${gasCells}
 </tr>`;
     })
@@ -1260,24 +1368,24 @@ ${rows}
 
 function buildRegionsDetailCardsHtml(standardsData) {
   return standardsData.regions
-    .map((r) => {
+    .map((r, idx) => {
       const sourceLink = r.sourceUrl
         ? `<a href="${escapeHtml(r.sourceUrl)}" rel="noopener noreferrer">${escapeHtml(r.sourceTitle || r.authority)}</a>`
         : escapeHtml(r.sourceTitle || r.authority);
 
-      return `<article class="card" id="region-${escapeHtml(r.code.toLowerCase())}">
-  <div class="card-meta">
-    <span class="badge badge-info">${escapeHtml(r.code)}</span>
-    <span>${escapeHtml(r.commonFlowUnit)}</span>
+      return `<article class="swiss-cell region-cell" id="region-${escapeHtml(r.code.toLowerCase())}">
+  <div class="cell-meta-row">
+    <span class="cell-index">${escapeHtml(String(idx + 1).padStart(2, '0'))} &middot; ${escapeHtml(r.code)}</span>
+    <span class="cell-meta-right mono">${escapeHtml(r.commonFlowUnit)}</span>
   </div>
-  <h3 class="card-title">${escapeHtml(r.region)}</h3>
-  <p style="font-size:0.86rem;color:var(--ink-muted);margin:0;">${escapeHtml(r.authority)}</p>
-  <dl class="geo-meta-dl" style="grid-template-columns:1fr;margin-top:0.4rem;">
-    <div><dt>Regulatory Framework</dt><dd style="font-family:var(--font-sans);font-weight:500;">${escapeHtml(r.framework)}</dd></div>
-    <div><dt>Reference Conditions</dt><dd style="font-family:var(--font-sans);font-weight:500;">${escapeHtml(r.referenceConditions)}</dd></div>
-    <div><dt>Primary Source</dt><dd style="font-family:var(--font-sans);font-weight:500;">${sourceLink}</dd></div>
+  <h3 class="cell-title">${escapeHtml(r.region)}</h3>
+  <p class="cell-subline">${escapeHtml(r.authority)}</p>
+  <dl class="region-dl">
+    <div><dt>Framework</dt><dd>${escapeHtml(r.framework)}</dd></div>
+    <div><dt>Reference Basis</dt><dd>${escapeHtml(r.referenceConditions)}</dd></div>
+    <div><dt>Primary Source</dt><dd>${sourceLink}</dd></div>
   </dl>
-  ${r.permitNote ? `<p style="font-size:0.84rem;color:var(--ink-secondary);margin:0;padding-top:0.5rem;border-top:1px solid var(--border-subtle);"><strong>Permit Note:</strong> ${escapeHtml(r.permitNote)}</p>` : ''}
+  ${r.permitNote ? `<p class="region-permit-note"><strong>Permit Note:</strong> ${escapeHtml(r.permitNote)}</p>` : ''}
 </article>`;
     })
     .join('\n');
@@ -1287,30 +1395,50 @@ function buildBenchmarksTableHtml(benchmarksData, tableId = 'benchmarks-table', 
   const list = limit > 0 ? benchmarksData.benchmarks.slice(0, limit) : benchmarksData.benchmarks;
   const rows = list
     .map((b) => {
-      const flowDisplay =
-        b.flowM3h !== ''
-          ? `${formatNumberDisplay(b.flowM3h)} m³/h${b.flowCfm !== '' ? ` (${formatNumberDisplay(b.flowCfm)} CFM)` : ''}`
-          : '';
-      const diamDisplay = b.estimatedDiameterMm !== '' ? `${formatNumberDisplay(b.estimatedDiameterMm)} mm` : '';
+      const flowM3hDisplay = b.flowM3h !== '' ? `${formatNumberDisplay(b.flowM3h)} m³/h` : '';
+      const flowCfmDisplay = b.flowCfm !== '' ? `${formatNumberDisplay(b.flowCfm)} CFM` : '';
+      const diamDisplay = b.estimatedDiameterMm !== '' ? `Ø ${formatNumberDisplay(b.estimatedDiameterMm)} mm` : '';
       const dpNum = parseNumericSafe(b.pressureDropPa);
       const dpDisplay =
         dpNum !== null
           ? `${dpNum.toLocaleString('en-US')} Pa (${(dpNum / 248.84).toFixed(1)} in. WG)`
           : String(b.pressureDropPa || '');
+      const isSplit = /split|twin|parallel/i.test(String(b.shippingClass || ''));
+      const shipShort = isSplit ? '40HQ Split / Twin' : 'Single-Piece 40HQ';
+      const shipDot = isSplit ? 'status-dot-warn' : 'status-dot-ok';
+      const searchText = [
+        b.id,
+        b.title,
+        b.industry,
+        b.regionCode,
+        b.gasStream,
+        b.shellMaterial,
+        b.shippingClass,
+        b.keyRiskFlag,
+      ].join(' ');
 
-      return `<tr id="${escapeHtml(b.id)}">
+      return `<tr id="${escapeHtml(b.id)}" data-search="${escapeHtml(searchText)}">
   <th scope="row">
-    <strong>${escapeHtml(b.title)}</strong>
-    <div style="font-weight:400;font-size:0.78rem;color:var(--ink-muted);margin-top:0.2rem;">${escapeHtml(b.industry)} · ${escapeHtml(b.regionCode)}</div>
+    <span class="row-primary">${escapeHtml(b.title)}</span>
+    <span class="row-sub">${escapeHtml(b.industry)} &middot; <span class="code-tag">${escapeHtml(b.regionCode)}</span></span>
   </th>
-  <td>${escapeHtml(b.gasStream)}</td>
-  <td data-num>${escapeHtml(flowDisplay)}</td>
-  <td data-num>${escapeHtml(b.tempC !== '' ? `${b.tempC} °C` : '')}</td>
-  <td>${escapeHtml(b.inletConc)} &rarr; <strong>${escapeHtml(b.targetOutlet)}</strong></td>
-  <td>${escapeHtml(b.recommendedStages)}</td>
-  <td>${escapeHtml(b.shellMaterial)}</td>
-  <td data-num>${escapeHtml(diamDisplay)}<div style="font-size:0.78rem;color:var(--ink-muted);">${escapeHtml(dpDisplay)}</div></td>
-  <td>${escapeHtml(b.shippingClass)}</td>
+  <td data-num>
+    <span class="limit-main">${escapeHtml(b.gasStream)} &middot; ${escapeHtml(flowM3hDisplay)}</span>
+    <span class="limit-sub">${escapeHtml(flowCfmDisplay)}${b.tempC !== '' ? ` · ${escapeHtml(String(b.tempC))}°C` : ''}</span>
+  </td>
+  <td>
+    <span class="cell-primary-line">${escapeHtml(b.inletConc)}</span>
+    <span class="row-sub">&rarr; <strong>${escapeHtml(b.targetOutlet)}</strong></span>
+  </td>
+  <td>
+    <span class="cell-primary-line">${escapeHtml(b.recommendedStages)}</span>
+    <span class="row-sub">${escapeHtml(b.shellMaterial)}</span>
+  </td>
+  <td data-num title="${escapeHtml(b.shippingClass)}">
+    <span class="limit-main">${escapeHtml(diamDisplay)}</span>
+    <span class="limit-sub">${escapeHtml(dpDisplay)}</span>
+    <span class="ship-status"><span class="status-dot ${shipDot}" aria-hidden="true"></span>${escapeHtml(shipShort)}</span>
+  </td>
   <td class="cell-risk">${escapeHtml(b.keyRiskFlag)}</td>
 </tr>`;
     })
@@ -1320,15 +1448,11 @@ function buildBenchmarksTableHtml(benchmarksData, tableId = 'benchmarks-table', 
   <thead>
     <tr>
       <th scope="col">Application &amp; Region</th>
-      <th scope="col">Gas Stream</th>
-      <th scope="col">Design Flow</th>
-      <th scope="col">Temp</th>
-      <th scope="col">Inlet &rarr; Outlet</th>
-      <th scope="col">Stages</th>
-      <th scope="col">Shell Material</th>
-      <th scope="col">Est. OD / &Delta;P</th>
-      <th scope="col">40HQ Logistics</th>
-      <th scope="col">Critical Risk Flag</th>
+      <th scope="col" class="th-num">Gas, Flow &amp; Temp</th>
+      <th scope="col">Inlet &rarr; Target</th>
+      <th scope="col">Stages &amp; Shell Material</th>
+      <th scope="col" class="th-num">Est. OD / &Delta;P &amp; 40HQ</th>
+      <th scope="col">Critical Risk Gate</th>
     </tr>
   </thead>
   <tbody>
@@ -1339,29 +1463,34 @@ ${rows}
 
 function buildArticlesGridHtml(articles, urlHelpers, { includeFaqCompanion = false, faqCount = 0, glossaryCount = 0 } = {}) {
   const cards = articles.map(
-    (a) => `<article class="card card-is-linked">
-  <div class="card-meta"><span class="badge badge-info">${escapeHtml(a.category)}</span><span><time datetime="${escapeHtml(
-      a.dateModified
-    )}">${escapeHtml(a.dateModified)}</time> &middot; ${escapeHtml(a.readingTime)}</span></div>
-  <h3 class="card-title"><a class="card-stretched-link" href="${escapeHtml(urlHelpers.rel(a.relPath))}">${escapeHtml(a.title)}</a></h3>
-  <p class="card-excerpt">${escapeHtml(a.description || a.directAnswer)}</p>
-  <div class="card-footer">
-    <span class="card-cta-label">Read Engineering Guide &rarr;</span>
+    (a, idx) => `<article class="swiss-cell card-is-linked">
+  <div class="cell-meta-row">
+    <span class="cell-index">${escapeHtml(String(idx + 1).padStart(2, '0'))} &middot; ${escapeHtml(a.category)}</span>
+    <span class="cell-meta-right mono"><time datetime="${escapeHtml(a.dateModified)}">${escapeHtml(a.dateModified)}</time></span>
+  </div>
+  <h3 class="cell-title"><a class="card-stretched-link" href="${escapeHtml(urlHelpers.rel(a.relPath))}">${escapeHtml(a.title)}</a></h3>
+  <p class="cell-body">${escapeHtml(a.description || a.directAnswer)}</p>
+  <div class="cell-footer">
+    <span class="cell-footer-spec">${escapeHtml(a.readingTime)}</span>
+    <span class="cell-cta-label">Read Guide &rarr;</span>
   </div>
 </article>`
   );
 
   if (includeFaqCompanion) {
-    cards.push(`<article class="card card-is-linked card-companion-faq">
-  <div class="card-meta"><span class="badge badge-ok">FAQ &amp; GLOSSARY</span><span>${escapeHtml(
-      String(faqCount)
-    )} Q&amp;As &middot; ${escapeHtml(String(glossaryCount))} Terms</span></div>
-  <h3 class="card-title"><a class="card-stretched-link" href="${escapeHtml(
+    const idxStr = String(articles.length + 1).padStart(2, '0');
+    cards.push(`<article class="swiss-cell card-is-linked">
+  <div class="cell-meta-row">
+    <span class="cell-index">${escapeHtml(idxStr)} &middot; Technical FAQ &amp; Glossary</span>
+    <span class="cell-meta-right mono">${escapeHtml(String(faqCount))} Q&amp;As</span>
+  </div>
+  <h3 class="cell-title"><a class="card-stretched-link" href="${escapeHtml(
       urlHelpers.rel('/faq/')
     )}">Technical FAQ &amp; Engineering Glossary</a></h3>
-  <p class="card-excerpt">Direct-answer engineering guidance on PP 60&deg;C thermal ceilings, HF-vs-FRP bans, HCl+NH&#8323; salt plugging, QCVN 19:2024 Kp/Kv factors, 40HQ limits, and dual-unit terminology.</p>
-  <div class="card-footer">
-    <span class="card-cta-label">Explore Technical FAQ &rarr;</span>
+  <p class="cell-body">Direct-answer engineering guidance on PP 60&deg;C thermal ceilings, HF-vs-FRP bans, HCl+NH&#8323; salt plugging, QCVN 19:2024 Kp/Kv factors, 40HQ limits, and dual-unit terminology.</p>
+  <div class="cell-footer">
+    <span class="cell-footer-spec">${escapeHtml(String(glossaryCount))} Defined Terms</span>
+    <span class="cell-cta-label">Explore FAQ &rarr;</span>
   </div>
 </article>`);
   }
@@ -1386,21 +1515,24 @@ function buildFaqHtml(faqsData) {
   ].join('\n');
 
   const faqItems = faqsData.faqs
-    .map((f) => {
+    .map((f, idx) => {
       const searchCorpus = `${f.category} ${f.question} ${f.directAnswer} ${f.detail} ${f.standardsCited.join(' ')}`.toLowerCase();
-      const badges = f.standardsCited.map((s) => `<span class="badge badge-neutral">${escapeHtml(s)}</span>`).join(' ');
+      const citations = f.standardsCited.map((s) => `<code class="std-ref">${escapeHtml(s)}</code>`).join(' ');
       return `<article class="faq-item" id="${escapeHtml(f.id)}" data-faq-item data-category="${escapeHtml(
         f.category
       )}" data-search-text="${escapeHtml(searchCorpus)}">
   <header class="faq-item-header">
-    <h3 class="faq-question">${escapeHtml(f.question)}</h3>
-    <span class="badge badge-info">${escapeHtml(f.category)}</span>
+    <div class="faq-title-group">
+      <span class="faq-index mono">Q${escapeHtml(String(idx + 1).padStart(2, '0'))}</span>
+      <h3 class="faq-question">${escapeHtml(f.question)}</h3>
+    </div>
+    <span class="faq-cat-label">${escapeHtml(f.category)}</span>
   </header>
   <div class="faq-direct-answer">
-    <p style="margin:0;"><strong>Direct Answer:</strong> ${escapeHtml(f.directAnswer)}</p>
+    <p><strong>Direct Answer:</strong> ${escapeHtml(f.directAnswer)}</p>
   </div>
-  ${f.detail ? `<div class="faq-detail"><p style="margin:0;">${escapeHtml(f.detail)}</p></div>` : ''}
-  ${badges ? `<footer class="faq-standards"><span style="color:var(--ink-muted);">Standards Cited:</span> ${badges}</footer>` : ''}
+  ${f.detail ? `<div class="faq-detail"><p>${escapeHtml(f.detail)}</p></div>` : ''}
+  ${citations ? `<footer class="faq-standards"><span class="faq-standards-label">Standards Cited:</span> <span class="std-ref-list">${citations}</span></footer>` : ''}
 </article>`;
     })
     .join('\n');
@@ -1414,19 +1546,19 @@ function buildGlossaryDlHtml(glossaryData) {
   }
   const entries = glossaryData.terms
     .map(
-      (t) => `<div class="glossary-entry" id="${escapeHtml(t.id)}">
-  <dt>
+      (t) => `<div class="swiss-cell glossary-entry" id="${escapeHtml(t.id)}">
+  <dt class="glossary-dt">
     <span class="glossary-term">${escapeHtml(t.term)}</span>
-    <span>${t.symbol ? `<code>${escapeHtml(t.symbol)}</code> ` : ''}${t.unit ? `<span class="badge badge-neutral">${escapeHtml(t.unit)}</span>` : ''}</span>
+    <span class="glossary-meta mono">${t.symbol ? `<code>${escapeHtml(t.symbol)}</code>` : ''}${t.symbol && t.unit ? ' · ' : ''}${t.unit ? `<span class="glossary-unit">${escapeHtml(t.unit)}</span>` : ''}</span>
   </dt>
-  <dd>
-    <p style="margin:0;">${escapeHtml(t.definition)}</p>
+  <dd class="glossary-dd">
+    <p>${escapeHtml(t.definition)}</p>
     ${t.note ? `<p class="glossary-note">${escapeHtml(t.note)}</p>` : ''}
   </dd>
 </div>`
     )
     .join('\n');
-  return `<dl class="glossary-grid">\n${entries}\n</dl>`;
+  return `<dl class="swiss-grid swiss-grid-2 glossary-grid">\n${entries}\n</dl>`;
 }
 
 function buildApiEndpointsTableHtml(urlHelpers) {
@@ -1449,7 +1581,7 @@ function buildApiEndpointsTableHtml(urlHelpers) {
     .map(
       (e) => `<tr>
   <th scope="row"><code><a href="${escapeHtml(urlHelpers.rel(e.path))}">${escapeHtml(e.path)}</a></code></th>
-  <td><span class="badge badge-neutral">${escapeHtml(e.format)}</span></td>
+  <td class="mono cell-format">${escapeHtml(e.format)}</td>
   <td>${escapeHtml(e.purpose)}</td>
 </tr>`
     )
@@ -1484,7 +1616,7 @@ function buildManufacturingFootprintHtml(config) {
     .map(
       (b) =>
         `<li><strong>${escapeHtml(b.city)}, ${escapeHtml(b.province)}</strong>${
-          b.regionRole ? ` <span class="muted">— ${escapeHtml(b.regionRole)}</span>` : ''
+          b.regionRole ? ` <span class="muted">&mdash; ${escapeHtml(b.regionRole)}</span>` : ''
         }</li>`
     )
     .join('\n');
@@ -1493,70 +1625,70 @@ function buildManufacturingFootprintHtml(config) {
     .map(
       (ob) =>
         `<li><strong>${escapeHtml(ob.name || `${ob.city}, Vietnam`)}</strong> (${escapeHtml(ob.address || ob.city)})${
-          ob.regionRole ? ` <span class="muted">— ${escapeHtml(ob.regionRole)}</span>` : ''
+          ob.regionRole ? ` <span class="muted">&mdash; ${escapeHtml(ob.regionRole)}</span>` : ''
         }</li>`
     )
     .join('\n');
 
   const fatItemsHtml = fatCheckpoints.map((step) => `<li>${escapeHtml(step)}</li>`).join('\n');
-  const certBadgesHtml = certs.map((c) => `<span class="badge badge-neutral">${escapeHtml(c)}</span>`).join('\n');
+  const certRowsHtml = certs.map((c) => `<li>${escapeHtml(c)}</li>`).join('\n');
 
-  return `<div class="footprint-grid">
-  <article class="footprint-card">
-    <div class="footprint-card-header card-meta">
-      <span class="badge badge-info">CORPORATE HQ</span>
-      <span>Founded ${escapeHtml(parent.established)} · ${escapeHtml(parent.heritageLabel || '16+ Years Direct OEM')}</span>
+  return `<div class="swiss-grid swiss-grid-2 footprint-grid">
+  <article class="swiss-cell footprint-card">
+    <div class="cell-meta-row">
+      <span class="cell-index">01 &middot; Corporate HQ</span>
+      <span class="cell-meta-right">Founded ${escapeHtml(parent.established)} &middot; ${escapeHtml(parent.heritageLabel || '16+ Years Direct OEM')}</span>
     </div>
-    <h3 class="footprint-card-title">${escapeHtml(parent.name)} — Head Office &amp; Engineering</h3>
+    <h3 class="cell-title">${escapeHtml(parent.name)} &mdash; Head Office &amp; Engineering</h3>
     <p class="footprint-office-note"><strong>${escapeHtml(hq.role || 'Corporate HQ, R&D & International Sales Office (office location, not a factory)')}</strong></p>
-    <dl class="footprint-dl geo-meta-dl">
+    <dl class="region-dl">
       <div>
         <dt>Office Address</dt>
-        <dd style="font-family:var(--font-sans);font-weight:500;">${escapeHtml(formatFullHqAddress(hq))}</dd>
+        <dd>${escapeHtml(formatFullHqAddress(hq))}</dd>
       </div>
       <div>
-        <dt>Engineering Desk Email</dt>
-        <dd><a href="mailto:${escapeHtml(pub.email)}">${escapeHtml(pub.email)}</a></dd>
+        <dt>Engineering Desk</dt>
+        <dd class="mono"><a href="mailto:${escapeHtml(pub.email)}">${escapeHtml(pub.email)}</a></dd>
       </div>
       <div>
         <dt>Phone / WhatsApp</dt>
-        <dd><a href="tel:${escapeHtml(String(pub.telephone || '').replace(/\s+/g, ''))}">${escapeHtml(pub.telephone)}</a> <span style="font-weight:400;color:var(--ink-muted);">(${escapeHtml(pub.officeHours || 'Mon–Fri, 08:00–17:00 GMT+8')})</span></dd>
+        <dd><a class="mono" href="tel:${escapeHtml(String(pub.telephone || '').replace(/\s+/g, ''))}">${escapeHtml(pub.telephone)}</a> <span class="muted">(${escapeHtml(pub.officeHours || 'Mon–Fri, 08:00–17:00 GMT+8')})</span></dd>
       </div>
     </dl>
   </article>
 
-  <article class="footprint-card">
-    <div class="footprint-card-header card-meta">
-      <span class="badge badge-ok">GLOBAL PRODUCTION NETWORK</span>
-      <span>${escapeHtml(String(net.baseCount || 4))} China Bases · 30+ Factories · ${escapeHtml(String(overseasBranches.length || net.overseasBranchesCount || 2))} Vietnam Branches</span>
+  <article class="swiss-cell footprint-card">
+    <div class="cell-meta-row">
+      <span class="cell-index">02 &middot; Global Production Network</span>
+      <span class="cell-meta-right">${escapeHtml(String(net.baseCount || 4))} CN Bases &middot; 30+ Factories &middot; ${escapeHtml(String(overseasBranches.length || net.overseasBranchesCount || 2))} VN</span>
     </div>
-    <h3 class="footprint-card-title">${escapeHtml(net.summary || '4 Major China Production Bases + 30+ China Subsidiary Factories across 20+ Provinces + 2 Overseas Branches in Vietnam')}</h3>
-    <ul class="footprint-bases-list footprint-list">
+    <h3 class="cell-title">${escapeHtml(net.summary || '4 Major China Production Bases + 30+ China Subsidiary Factories across 20+ Provinces + 2 Overseas Branches in Vietnam')}</h3>
+    <ul class="footprint-list">
       ${basesItemsHtml}
     </ul>
     ${
       regionalCenters.length > 0
-        ? `<p style="font-size:0.86rem;margin-bottom:0.65rem;color:var(--ink-secondary);"><strong>Domestic Subsidiary Network:</strong> ${escapeHtml(
+        ? `<p class="cell-note"><strong>Domestic Subsidiary Network:</strong> ${escapeHtml(
             net.factoryCountLabel || '30+ subsidiary factories across 20+ provinces in China'
           )}, including regional support centers in ${escapeHtml(regionalCenters.join(' and '))}.</p>`
         : ''
     }
     ${
       overseasBranches.length > 0
-        ? `<p style="font-size:0.82rem;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:0.04em;color:var(--accent-primary);font-weight:700;margin:0.5rem 0 0.35rem;">Overseas Branches in Vietnam (ASEAN Supply Chain &amp; Service)</p>
-    <ul class="footprint-bases-list footprint-list">
+        ? `<p class="footprint-subhead">Overseas Branches in Vietnam (ASEAN Supply Chain &amp; Service)</p>
+    <ul class="footprint-list">
       ${overseasItemsHtml}
     </ul>`
         : ''
     }
   </article>
 
-  <article class="footprint-card">
-    <div class="footprint-card-header card-meta">
-      <span class="badge badge-info">IN-HOUSE FABRICATION &amp; FAT</span>
-      <span>DVS 2205 / 2207 · ISO 1940 G6.3</span>
+  <article class="swiss-cell footprint-card">
+    <div class="cell-meta-row">
+      <span class="cell-index">03 &middot; In-House Fabrication &amp; FAT</span>
+      <span class="cell-meta-right mono">DVS 2205 / 2207 &middot; ISO 1940 G6.3</span>
     </div>
-    <h3 class="footprint-card-title">Precision Molding, DN3000 CNC Welding &amp; Pre-Shipment FAT</h3>
+    <h3 class="cell-title">Precision Molding, DN3000 CNC Welding &amp; Pre-Shipment FAT</h3>
     <ul class="footprint-list">
       ${cap.injectionMolding ? `<li><strong>Injection Molding (&lt;450 mm):</strong> ${escapeHtml(cap.injectionMolding)}</li>` : ''}
       ${cap.cncAndWelding ? `<li><strong>Large Vessel Fabrication:</strong> ${escapeHtml(cap.cncAndWelding)}</li>` : ''}
@@ -1564,21 +1696,21 @@ function buildManufacturingFootprintHtml(config) {
     </ul>
   </article>
 
-  <article class="footprint-card">
-    <div class="footprint-card-header card-meta">
-      <span class="badge badge-ok">DELIVERY &amp; CREDENTIALS</span>
-      <span>${escapeHtml(String(parent.certificationsCount || 11))} Live Certifications</span>
+  <article class="swiss-cell footprint-card">
+    <div class="cell-meta-row">
+      <span class="cell-index">04 &middot; Delivery &amp; Credentials</span>
+      <span class="cell-meta-right mono">${escapeHtml(String(parent.certificationsCount || 11))} Live Certifications</span>
     </div>
-    <h3 class="footprint-card-title">Verified Export Track Record &amp; Quality Standards</h3>
-    <dl class="footprint-dl geo-meta-dl">
-      <div><dt>Systems Delivered</dt><dd>${escapeHtml(track.systemsDelivered || '2,600+')} (${escapeHtml(track.countriesServed || '60+')} countries)</dd></div>
+    <h3 class="cell-title">Verified Export Track Record &amp; Quality Standards</h3>
+    <dl class="region-dl">
+      <div><dt>Systems Delivered</dt><dd class="mono">${escapeHtml(track.systemsDelivered || '2,600+')} (${escapeHtml(track.countriesServed || '60+')} countries)</dd></div>
       <div><dt>Standard Lead Time</dt><dd>${escapeHtml(track.standardLeadTime || '15–30 working days (confirmed by drawing)')}</dd></div>
-      <div><dt>Engineering Response</dt><dd>${escapeHtml(track.engineeringResponseSla || '24 hours')} · MOQ ${escapeHtml(track.moq || '1 Set')}</dd></div>
+      <div><dt>Response / MOQ</dt><dd>${escapeHtml(track.engineeringResponseSla || '24 hours')} &middot; MOQ ${escapeHtml(track.moq || '1 Set')}</dd></div>
       <div><dt>Mechanical Warranty</dt><dd>${escapeHtml(track.warranty || '1-Year Mechanical')}</dd></div>
     </dl>
-    <div class="footprint-certs badge-list" style="margin-top:0.75rem;">
-      ${certBadgesHtml}
-    </div>
+    <ul class="cert-ledger-list">
+      ${certRowsHtml}
+    </ul>
   </article>
 </div>`;
 }
@@ -1588,17 +1720,19 @@ function buildMediaGalleryHtml(config, urlHelpers, { featuredOnly = false } = {}
   const items = featuredOnly ? allMedia.filter((m) => m.featuredOnHome) : allMedia;
   if (items.length === 0) return '';
 
-  const gridClass = featuredOnly ? 'cinema-grid cinema-grid-3' : 'cinema-grid cinema-grid-4';
+  const gridClass = featuredOnly ? 'photo-grid photo-grid-3' : 'photo-grid photo-grid-4';
   const cards = items
     .map((m, idx) => {
       const imgSrc = urlHelpers.rel(`/assets/media/${m.filename}`);
       const indexTag = String(idx + 1).padStart(2, '0');
-      return `<figure class="cinema-card" id="${escapeHtml(m.id || slugify(m.filename))}">
-  <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(m.alt)}" width="${escapeHtml(m.width)}" height="${escapeHtml(m.height)}" decoding="async">
-  <span class="cinema-tag">${escapeHtml(indexTag)} &middot; ${escapeHtml(m.categoryLabel || m.category)}</span>
-  <figcaption class="cinema-scrim">
-    <strong class="cinema-title">${escapeHtml(m.title)}</strong>
-    <p class="cinema-desc">${escapeHtml(m.caption)}</p>
+      return `<figure class="photo-figure" id="${escapeHtml(m.id || slugify(m.filename))}">
+  <div class="photo-frame">
+    <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(m.alt)}" width="${escapeHtml(m.width)}" height="${escapeHtml(m.height)}" decoding="async">
+  </div>
+  <figcaption class="photo-caption">
+    <span class="photo-fig-id">Fig. ${escapeHtml(indexTag)} &middot; ${escapeHtml(m.categoryLabel || m.category)}</span>
+    <strong class="photo-fig-title">${escapeHtml(m.title)}</strong>
+    <span class="photo-fig-text">${escapeHtml(m.caption)}</span>
   </figcaption>
 </figure>`;
     })
@@ -2550,8 +2684,8 @@ async function build() {
         SITE_NAME: escapeHtml(config.site.name),
         SITE_SHORT_NAME: escapeHtml(config.site.shortName),
         SITE_TAGLINE: escapeHtml(config.site.tagline),
-        ACCENT_COLOR: escapeHtml(config.site.theme?.accentColor || '#0d6e5b'),
-        ACCENT_SECONDARY: escapeHtml(config.site.theme?.accentSecondary || '#10b981'),
+        ACCENT_COLOR: escapeHtml(config.site.theme?.accentColor || '#0056A3'),
+        ACCENT_SECONDARY: escapeHtml(config.site.theme?.accentSecondary || '#003F7A'),
         OG_TYPE: escapeHtml(ogType),
         OG_IMAGE_URL: escapeHtml(ogImageUrl),
         JSON_LD_SCRIPTS: wrapJsonLdScript(jsonLdGraph),
@@ -2603,7 +2737,7 @@ async function build() {
     const mainContent = renderTemplate(
       templates.home,
       {
-        HERO_EYEBROW: escapeHtml('XICHENG EP · 10-REGION COMPLIANCE REGISTRY'),
+        HERO_EYEBROW: escapeHtml('XICHENG EP LTD · 10-Region Emissions Registry'),
         HERO_TITLE: escapeHtml(config.site.name),
         HERO_SUBTITLE: escapeHtml(config.site.tagline),
         DIRECT_ANSWER_TEXT: escapeHtml(config.site.directAnswer),
@@ -2744,7 +2878,7 @@ async function build() {
       : '';
 
     const standardsBadgesHtml = a.standardsCited
-      .map((s) => `<span class="badge badge-neutral">${escapeHtml(s)}</span>`)
+      .map((s) => `<code class="std-ref">${escapeHtml(s)}</code>`)
       .join(' ');
 
     const tocHtml = a.toc.length
@@ -2757,17 +2891,16 @@ async function build() {
       : '';
 
     const relatedDiagramHtml = a.relatedDiagram
-      ? `<figure class="figure-diagram figure-full">
-  <div class="figure-header">
-    <span>Reference Engineering Diagram</span>
-    <a href="${escapeHtml(urlHelpers.rel(a.relatedDiagram))}">Open Full SVG &rarr;</a>
-  </div>
-  <div class="figure-canvas">
+      ? `<figure class="figure-cad">
+  <div class="figure-cad-canvas">
     <img src="${escapeHtml(urlHelpers.rel(a.relatedDiagram))}" alt="${escapeHtml(
           a.relatedDiagramCaption || a.title
-        )}" width="960" height="580">
+        )}" width="960" height="580" decoding="async">
   </div>
-  ${a.relatedDiagramCaption ? `<figcaption class="figure-caption">${escapeHtml(a.relatedDiagramCaption)}</figcaption>` : ''}
+  <figcaption class="figure-cad-caption">
+    <div><strong>Fig. &mdash; Reference Engineering Schematic.</strong> ${escapeHtml(a.relatedDiagramCaption || a.title)}</div>
+    <a class="figure-open-link" href="${escapeHtml(urlHelpers.rel(a.relatedDiagram))}">Open SVG &#8599;</a>
+  </figcaption>
 </figure>`
       : '';
 

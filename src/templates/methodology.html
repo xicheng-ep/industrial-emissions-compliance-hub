@@ -1,25 +1,14 @@
-<header class="editorial-subhero">
+<header class="subpage-header">
   <div class="container">
-    <div class="subhero-row">
-      <div class="subhero-main">
-        <div class="subhero-top-row">
-          {{BREADCRUMB_HTML}}
-          <span class="subhero-sep" aria-hidden="true">&middot;</span>
-          <span class="hero-kicker">Methodology, Sources &amp; Open Data Governance</span>
-        </div>
-        <h1>{{PAGE_HEADING}}</h1>
-        <p class="subhero-brief">{{DIRECT_ANSWER_TEXT}}</p>
-        <div class="subhero-meta-strip">
-          <span>{{PUBLISHER_NAME}} &middot; {{PARENT_ORG_NAME}}</span>
-          <span>Reviewed <time datetime="{{LAST_UPDATED}}">{{LAST_UPDATED}}</time></span>
-          <span>License: <a href="{{LICENSE_URL}}" rel="license noopener">{{LICENSE_NAME}}</a></span>
-        </div>
-      </div>
-
-      <div class="subhero-actions no-print">
-        <a class="btn btn-sm btn-emerald" href="{{BASE_PATH}}/CITATION.cff">CITATION.cff</a>
+    <div class="subpage-top-meta">
+      {{BREADCRUMB_HTML}}
+      <span class="subpage-meta-inline">{{PUBLISHER_NAME}} &middot; Reviewed <time datetime="{{LAST_UPDATED}}">{{LAST_UPDATED}}</time> &middot; {{LICENSE_NAME}}</span>
+    </div>
+    <div class="subpage-title-row">
+      <h1>{{PAGE_HEADING}}</h1>
+      <div class="subpage-actions no-print">
         <details class="cite-popover">
-          <summary class="btn btn-sm btn-hero-ghost">Cite &amp; Export &#9662;</summary>
+          <summary class="btn btn-sm">Cite &amp; Export &#9662;</summary>
           <div class="cite-popover-menu" role="group" aria-label="Copy methodology citation and exports">
             <span class="popover-label">Copy Citation</span>
             <button type="button" class="popover-item" data-copy-citation="apa">APA Format</button>
@@ -27,68 +16,68 @@
             <button type="button" class="popover-item" data-copy-citation="bibtex">BibTeX Entry</button>
             <button type="button" class="popover-item" data-copy-citation="markdown">Markdown Link</button>
             <hr>
+            <a class="popover-item" href="{{BASE_PATH}}/CITATION.cff">CITATION.cff</a>
             <a class="popover-item" href="{{REPO_URL}}" rel="noopener">GitHub Source Repository</a>
             <a class="popover-item" href="{{MARKDOWN_ALT_URL}}" type="text/markdown">Plain Markdown View</a>
-            <button type="button" class="popover-item" data-print-page>Print A4 Datasheet</button>
           </div>
         </details>
+        <button type="button" class="btn btn-sm btn-outline" data-print-page>Print A4</button>
         <span class="sr-only">Canonical: {{CANONICAL_URL}}</span>
       </div>
     </div>
   </div>
 </header>
 
-<section class="section" aria-labelledby="sizing-basis-heading">
+<section class="section section-compact-top" aria-labelledby="sizing-basis-heading">
   <div class="container">
-    <span class="section-kicker">Deterministic Screening Equations</span>
-    <h2 id="sizing-basis-heading" style="margin-top:0;border:0;padding:0;">Hydraulic Sizing, Unit Conversion &amp; Safety Gate Basis</h2>
+    <div class="geo-answer-box" aria-label="Methodology summary">
+      <p class="geo-answer-text">{{DIRECT_ANSWER_TEXT}}</p>
+    </div>
 
-    <div class="card-grid-2" style="margin-top:1.25rem;">
-      <article class="card">
-        <div class="card-meta">
-          <span class="badge badge-info">HYDRAULICS</span>
-          <span>Anti-Flooding Conservative Basis</span>
-        </div>
-        <h3 class="card-title">Superficial Gas Velocity &amp; Tower Diameter</h3>
-        <p class="card-excerpt">
+    <div class="section-header">
+      <div>
+        <p class="section-eyebrow">Deterministic Screening Equations</p>
+        <h2 id="sizing-basis-heading">Hydraulic Sizing, Unit Conversion &amp; Safety Gate Basis</h2>
+      </div>
+    </div>
+
+    <div class="swiss-grid swiss-grid-2">
+      <article class="swiss-cell">
+        <p class="cell-index">01 &middot; Hydraulics &mdash; Anti-Flooding Conservative Basis</p>
+        <h3 class="cell-title">Superficial Gas Velocity &amp; Tower Diameter</h3>
+        <p class="cell-body">
           Preliminary tower cross-sectional sizing uses a conservative superficial gas velocity range of
           <code>V<sub>s</sub> = 1.5&ndash;2.0 m/s</code> (default screening baseline <code>1.75 m/s</code>) to stay safely below
           packed-bed liquid flooding limits:
         </p>
         <pre><code>Q_m3s = Q_m3h / 3600
 D_m   = sqrt( (4 * Q_m3s) / (pi * Vs) )</code></pre>
-        <p style="font-size:0.86rem;margin-bottom:0;">
+        <p class="cell-note">
           Airflow normalization accepts metric <code>m&sup3;/h</code>, imperial <code>CFM</code> (<code>1 CFM = 1.699 m&sup3;/h</code>),
           and Indian industrial <code>cumtr/hr</code> (<code>1 cumtr/hr = 1 m&sup3;/h</code>).
         </p>
       </article>
 
-      <article class="card">
-        <div class="card-meta">
-          <span class="badge badge-warn">NORMALIZATION</span>
-          <span>Dry Basis &middot; Reference Temp</span>
-        </div>
-        <h3 class="card-title">Regional Stack Limit Reference Basis</h3>
-        <p class="card-excerpt">
+      <article class="swiss-cell">
+        <p class="cell-index">02 &middot; Normalization &mdash; Dry Basis &amp; Reference Temperature</p>
+        <h3 class="cell-title">Regional Stack Limit Reference Basis</h3>
+        <p class="cell-body">
           Regulatory agencies define Normal/Standard cubic meters across three distinct temperature bases (dry gas, <code>101.325 kPa</code>):
           <code>0&deg;C (273.15 K)</code> in EU IED &amp; Malaysia DOE CAR 2014;
           <code>20&deg;C (293.15 K / 68&deg;F, dscm)</code> under US EPA 40 CFR 60/63; and
           <code>25&deg;C (298.15 K)</code> in India CPCB, Saudi NCEC/RCER, UAE MOCCAE, Indonesia KLHK, Thailand PCD/DIW, Philippines DENR, and Vietnam MONRE QCVN 19/20
           (a 9.15% volumetric concentration shift between 0&deg;C and 25&deg;C). All ten regional entries preserve their native agency authority, standard code, and reference basis explicitly.
         </p>
-        <p style="font-size:0.86rem;margin-bottom:0;">
+        <p class="cell-note">
           Where permits tighten to <code>&le;5 mg/Nm&sup3;</code> (or <code>&le;1 ppm</code> NH&#8323;), single-stage scrubbers are flagged
           for upgrade to 2-stage or 3-stage absorption with automated pH/ORP dosing.
         </p>
       </article>
 
-      <article class="card">
-        <div class="card-meta">
-          <span class="badge badge-danger">SAFETY GATES</span>
-          <span>5 Deterministic Interlocks</span>
-        </div>
-        <h3 class="card-title">Material, Thermal &amp; Stream Segregation Rules</h3>
-        <ul style="margin:0;padding-left:1.2rem;font-size:0.9rem;">
+      <article class="swiss-cell">
+        <p class="cell-index">03 &middot; Safety Gates &mdash; 5 Deterministic Interlocks</p>
+        <h3 class="cell-title">Material, Thermal &amp; Stream Segregation Rules</h3>
+        <ul class="cell-list">
           <li><strong>&gt;60&deg;C Gas Temp:</strong> Flags Virgin PP-H thermal softening; mandates upstream quench or PVDF/CPVC/FRP.</li>
           <li><strong>HF Gas Present:</strong> Prohibits glass-fiber FRP and ceramic media; mandates thermoplastic PP-H/PVDF.</li>
           <li><strong>HCl + NH&#8323; Mix:</strong> Prohibits common ducting due to sub-micron NH&#8324;Cl salt-fume plugging.</li>
@@ -96,13 +85,10 @@ D_m   = sqrt( (4 * Q_m3s) / (pi * Vs) )</code></pre>
         </ul>
       </article>
 
-      <article class="card">
-        <div class="card-meta">
-          <span class="badge badge-ok">EXPORT LOGISTICS</span>
-          <span>ISO 40HQ Geometry</span>
-        </div>
-        <h3 class="card-title">2.20 m Containerization Cutoff</h3>
-        <p class="card-excerpt">
+      <article class="swiss-cell">
+        <p class="cell-index">04 &middot; Export Logistics &mdash; ISO 40HQ Geometry</p>
+        <h3 class="cell-title">2.20 m Containerization Cutoff</h3>
+        <p class="cell-body">
           Standard ISO 40ft High-Cube containers provide a <code>2.34 m W &times; 2.58 m H</code> rear door opening. Allowing
           <code>~140 mm</code> for recessed flange/skid clearances sets the practical single-piece monolithic shell cutoff at
           <code>&Oslash; &le; 2.20 m</code>. Larger calculated diameters trigger bolted flanged split-shell or dual-tower recommendations.
@@ -112,13 +98,17 @@ D_m   = sqrt( (4 * Q_m3s) / (pi * Vs) )</code></pre>
   </div>
 </section>
 
-<section class="section section-surface" aria-labelledby="governance-heading">
+<section class="section section-stone" aria-labelledby="governance-heading">
   <div class="container">
-    <span class="section-kicker">Attribution, Licensing &amp; Scope Boundaries</span>
-    <h2 id="governance-heading" style="margin-top:0;border:0;padding:0;">Registry Governance &amp; Engineering Consultation</h2>
+    <div class="section-header">
+      <div>
+        <p class="section-eyebrow">Attribution, Licensing &amp; Scope Boundaries</p>
+        <h2 id="governance-heading">Registry Governance &amp; Engineering Consultation</h2>
+      </div>
+    </div>
 
-    <div class="card" style="margin-top:1.25rem;">
-      <dl class="geo-meta-dl" style="margin-top:0;padding-top:0;border-top:0;">
+    <div class="governance-panel">
+      <dl class="governance-dl">
         <div>
           <dt>Maintaining Division</dt>
           <dd>{{PUBLISHER_NAME}}</dd>
@@ -133,19 +123,21 @@ D_m   = sqrt( (4 * Q_m3s) / (pi * Vs) )</code></pre>
         </div>
         <div>
           <dt>Last Verification Date</dt>
-          <dd><time datetime="{{LAST_UPDATED}}">{{LAST_UPDATED}}</time></dd>
+          <dd class="mono"><time datetime="{{LAST_UPDATED}}">{{LAST_UPDATED}}</time></dd>
         </div>
         <div>
           <dt>Public Repository</dt>
-          <dd><a href="{{REPO_URL}}" rel="noopener">GitHub Source &amp; Issues</a></dd>
+          <dd><a href="{{REPO_URL}}" rel="noopener">GitHub Source &amp; Issues &#8599;</a></dd>
         </div>
       </dl>
 
-      <div class="screener-handoff" style="margin-top:1rem;">
-        <p>
-          <strong>Site-Specific Permit &amp; Tender Review:</strong> This public registry is intentionally non-commercial and vendor-neutral
-          for screening. For project-specific mass-transfer verification, CFD/hydraulic guarantees, or stamped GA drawings, contact the flagship engineering desk directly.
-        </p>
+      <div class="oem-handoff-bar oem-handoff-inline">
+        <div class="oem-handoff-copy">
+          <strong>Site-Specific Permit &amp; Tender Review:</strong>
+          <p>
+            This public registry is intentionally non-commercial and vendor-neutral for screening. For project-specific mass-transfer verification, CFD/hydraulic guarantees, or stamped GA drawings, contact the flagship engineering desk directly.
+          </p>
+        </div>
         <a class="btn btn-primary" href="{{RFQ_HANDOFF_URL}}" target="_blank" rel="noopener">
           Request Flagship Quote &rarr; plastic-xc.com
         </a>
@@ -154,47 +146,44 @@ D_m   = sqrt( (4 * Q_m3s) / (pi * Vs) )</code></pre>
   </div>
 </section>
 
-<section id="manufacturing-footprint" class="section section-cinema" aria-labelledby="footprint-heading">
+<section id="manufacturing-footprint" class="section" aria-labelledby="footprint-heading">
   <div class="container">
     <div class="section-header">
       <div>
-        <span class="cinema-kicker">Verified Publisher Provenance &amp; Factory Evidence</span>
+        <p class="section-eyebrow">Verified Publisher Provenance &amp; Factory Evidence</p>
         <h2 id="footprint-heading">Global Manufacturing Footprint &amp; Hydrostatic FAT Gallery</h2>
       </div>
-      <span class="cinema-pill-ok">Direct OEM &middot; Audited Scope</span>
+      <span class="status-inline"><span class="status-dot status-dot-ok" aria-hidden="true"></span> Direct OEM &middot; Audited Scope</span>
     </div>
-    <p class="cinema-lead">
+    <p class="section-lead">
       Factual corporate and production provenance distinguishing the Shenzhen Guangming R&amp;D and international sales headquarters
       from 4 major China production bases, 30+ domestic subsidiary factories, 2 Vietnam overseas branches (Bac Giang &amp; Ho Chi Minh City),
       11 verified certifications, and in-house 24-hour hydrostatic FAT inspection records.
     </p>
 
-    <div class="footprint-slot footprint-dark">
+    <div class="footprint-slot">
       {{MANUFACTURING_FOOTPRINT_HTML}}
     </div>
 
-    <div id="factory-evidence-gallery" class="cinema-gallery-block">
-      <div class="section-header" style="margin-bottom:1rem;">
-        <div>
-          <span class="cinema-kicker">In-House Workshop &amp; Dispatch Verification</span>
-          <h3 style="margin:0;">Fabrication, DVS Extrusion Welding &amp; 24h Hydrostatic FAT Gallery</h3>
-        </div>
-        <span class="cinema-swipe-hint" aria-hidden="true">&larr; Swipe photos &rarr;</span>
+    <div id="factory-evidence-gallery" class="gallery-subsection">
+      <div class="subsection-bar">
+        <h3>Fabrication, DVS Extrusion Welding &amp; 24h Hydrostatic FAT Gallery (8 Verified Photos)</h3>
+        <span class="table-swipe-hint" aria-hidden="true">&larr; Swipe photos &rarr;</span>
       </div>
       {{VERIFIED_MEDIA_GALLERY_HTML}}
     </div>
   </div>
 </section>
 
-<section class="section" aria-labelledby="meth-companion-heading">
+<section class="section section-stone" aria-labelledby="meth-companion-heading">
   <div class="container">
     <div class="section-header">
       <div>
-        <span class="section-kicker">Ecosystem Separation</span>
+        <p class="section-eyebrow">Ecosystem Separation</p>
         <h2 id="meth-companion-heading">Companion Open-Source Engineering Tools</h2>
       </div>
     </div>
-    <div class="card-grid-2">
+    <div class="swiss-grid swiss-grid-2">
       {{COMPANION_TOOLS_CARDS_HTML}}
     </div>
 
@@ -207,7 +196,7 @@ D_m   = sqrt( (4 * Q_m3s) / (pi * Vs) )</code></pre>
         <div class="machine-drawer-bar">
           <span>Zero-login open datasets licensed CC-BY-4.0.</span>
           <div class="machine-drawer-links">
-            <a class="btn btn-sm btn-emerald-subtle" href="{{BASE_PATH}}/llms.txt">Open llms.txt</a>
+            <a class="btn btn-sm" href="{{BASE_PATH}}/llms.txt">Open llms.txt</a>
             <a class="btn btn-sm" href="{{BASE_PATH}}/llms-full.txt">llms-full.txt</a>
           </div>
         </div>
@@ -219,11 +208,11 @@ D_m   = sqrt( (4 * Q_m3s) / (pi * Vs) )</code></pre>
   </div>
 </section>
 
-<section id="methodology-glossary" class="section section-surface" aria-labelledby="meth-glossary-heading">
+<section id="methodology-glossary" class="section" aria-labelledby="meth-glossary-heading">
   <div class="container">
     <div class="section-header">
       <div>
-        <span class="section-kicker">Reference Terminology</span>
+        <p class="section-eyebrow">Reference Terminology</p>
         <h2 id="meth-glossary-heading">Standard Symbols, Units &amp; Definitions</h2>
       </div>
     </div>

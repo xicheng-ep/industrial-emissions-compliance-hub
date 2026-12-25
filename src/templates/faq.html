@@ -1,24 +1,14 @@
-<header class="editorial-subhero">
+<header class="subpage-header">
   <div class="container">
-    <div class="subhero-row">
-      <div class="subhero-main">
-        <div class="subhero-top-row">
-          {{BREADCRUMB_HTML}}
-          <span class="subhero-sep" aria-hidden="true">&middot;</span>
-          <span class="hero-kicker">Technical Q&amp;A &amp; Terminology Registry</span>
-        </div>
-        <h1>{{PAGE_HEADING}}</h1>
-        <p class="subhero-brief">{{DIRECT_ANSWER_TEXT}}</p>
-        <div class="subhero-meta-strip">
-          <span>{{FAQ_COUNT}} Verified Engineering Q&amp;As</span>
-          <span>Direct-Answer Format + Cited Standards + Glossary</span>
-        </div>
-      </div>
-
-      <div class="subhero-actions no-print">
-        <a class="btn btn-sm btn-emerald" href="{{BASE_PATH}}/standards/#geo-compliance-screener">Open Screener</a>
+    <div class="subpage-top-meta">
+      {{BREADCRUMB_HTML}}
+      <span class="subpage-meta-inline">{{FAQ_COUNT}} Verified Engineering Q&amp;As &middot; Cited Standards &amp; Glossary</span>
+    </div>
+    <div class="subpage-title-row">
+      <h1>{{PAGE_HEADING}}</h1>
+      <div class="subpage-actions no-print">
         <details class="cite-popover">
-          <summary class="btn btn-sm btn-hero-ghost">Cite &amp; Export &#9662;</summary>
+          <summary class="btn btn-sm">Cite &amp; Export &#9662;</summary>
           <div class="cite-popover-menu" role="group" aria-label="Copy FAQ citation and exports">
             <span class="popover-label">Copy Citation</span>
             <button type="button" class="popover-item" data-copy-citation="apa">APA Format</button>
@@ -29,20 +19,24 @@
             <a class="popover-item" href="{{BASE_PATH}}/api/faqs.json">faqs.json Dataset</a>
             <a class="popover-item" href="{{BASE_PATH}}/api/glossary.json">glossary.json Dataset</a>
             <a class="popover-item" href="{{MARKDOWN_ALT_URL}}" type="text/markdown">Plain Markdown View</a>
-            <button type="button" class="popover-item" data-print-page>Print A4 Datasheet</button>
           </div>
         </details>
+        <button type="button" class="btn btn-sm btn-outline" data-print-page>Print A4</button>
         <span class="sr-only">Canonical: {{CANONICAL_URL}}</span>
       </div>
     </div>
   </div>
 </header>
 
-<section class="section" aria-labelledby="faq-registry-heading">
+<section class="section section-compact-top" aria-labelledby="faq-registry-heading">
   <div class="container">
+    <div class="geo-answer-box" aria-label="Technical FAQ summary">
+      <p class="geo-answer-text">{{DIRECT_ANSWER_TEXT}}</p>
+    </div>
+
     <div class="section-header">
       <div>
-        <span class="section-kicker">Searchable Engineering Q&amp;A</span>
+        <p class="section-eyebrow">Searchable Engineering Q&amp;A</p>
         <h2 id="faq-registry-heading">Frequently Asked Scrubber &amp; Compliance Questions</h2>
       </div>
       <span class="mono table-count-label" data-faq-count>{{FAQ_COUNT}} Technical Q&amp;A Entries</span>
@@ -62,14 +56,14 @@
   </div>
 </section>
 
-<section id="glossary" class="section section-surface" aria-labelledby="glossary-heading">
+<section id="glossary" class="section section-stone" aria-labelledby="glossary-heading">
   <div class="container">
     <div class="section-header">
       <div>
-        <span class="section-kicker">Dual-Unit &amp; Process Definitions</span>
+        <p class="section-eyebrow">Dual-Unit &amp; Process Definitions</p>
         <h2 id="glossary-heading">Air-Emissions Engineering Glossary</h2>
       </div>
-      <a class="btn btn-sm" href="{{BASE_PATH}}/api/glossary.json">glossary.json</a>
+      <a class="section-inline-link mono" href="{{BASE_PATH}}/api/glossary.json">glossary.json &#8599;</a>
     </div>
 
     <div class="glossary-wrap">

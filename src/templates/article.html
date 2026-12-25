@@ -1,26 +1,17 @@
-<header class="editorial-subhero">
+<header class="subpage-header">
   <div class="container">
-    <div class="subhero-row">
-      <div class="subhero-main">
-        <div class="subhero-top-row">
-          {{BREADCRUMB_HTML}}
-          <span class="subhero-sep" aria-hidden="true">&middot;</span>
-          <span class="hero-kicker">{{ARTICLE_CATEGORY}}</span>
-        </div>
+    <div class="subpage-top-meta">
+      {{BREADCRUMB_HTML}}
+      <span class="subpage-meta-inline">{{ARTICLE_CATEGORY}} &middot; Updated <time datetime="{{ARTICLE_DATE_MODIFIED}}">{{ARTICLE_DATE_MODIFIED}}</time> &middot; {{ARTICLE_READING_TIME}}</span>
+    </div>
+    <div class="subpage-title-row">
+      <div class="subpage-title-block">
         <h1>{{ARTICLE_TITLE}}</h1>
-        <p class="subhero-brief">{{ARTICLE_SUBTITLE}}</p>
-        <div class="subhero-meta-strip">
-          <span>Published <time datetime="{{ARTICLE_DATE_PUBLISHED}}">{{ARTICLE_DATE_PUBLISHED}}</time></span>
-          <span>Updated <time datetime="{{ARTICLE_DATE_MODIFIED}}">{{ARTICLE_DATE_MODIFIED}}</time></span>
-          <span>{{ARTICLE_READING_TIME}}</span>
-          <span>ID: <code>{{ARTICLE_SLUG}}</code></span>
-        </div>
+        <p class="subpage-subtitle">{{ARTICLE_SUBTITLE}}</p>
       </div>
-
-      <div class="subhero-actions no-print">
-        <a class="btn btn-sm btn-emerald" href="{{BASE_PATH}}/standards/#geo-compliance-screener">Compliance Screener</a>
+      <div class="subpage-actions no-print">
         <details class="cite-popover">
-          <summary class="btn btn-sm btn-hero-ghost">Cite &amp; Export &#9662;</summary>
+          <summary class="btn btn-sm">Cite &amp; Export &#9662;</summary>
           <div class="cite-popover-menu" role="group" aria-label="Copy article citation and export">
             <span class="popover-label">Copy Citation</span>
             <button type="button" class="popover-item" data-copy-citation="apa">APA Format</button>
@@ -29,30 +20,27 @@
             <button type="button" class="popover-item" data-copy-citation="markdown">Markdown Link</button>
             <hr>
             <a class="popover-item" href="{{MARKDOWN_ALT_URL}}" type="text/markdown">Plain Markdown View</a>
-            <button type="button" class="popover-item" data-print-page>Print A4 Datasheet</button>
           </div>
         </details>
+        <button type="button" class="btn btn-sm btn-outline" data-print-page>Print A4</button>
       </div>
     </div>
   </div>
 </header>
 
-<div class="container" style="padding-top:1.75rem;padding-bottom:2.75rem;">
+<div class="container doc-container">
   <div class="article-layout">
     <article class="article-main" data-article-slug="{{ARTICLE_SLUG}}">
       <section class="geo-answer-box" aria-label="Direct technical answer">
-        <div class="geo-answer-label">
-          <span>Executive Engineering Summary</span>
-          <span class="badge badge-info">Verified Reference</span>
-        </div>
+        <p class="geo-answer-eyebrow">Engineering Summary</p>
         <p class="geo-answer-text">{{DIRECT_ANSWER_TEXT}}</p>
-        <div class="badge-list" style="margin-top:0.85rem;">
+        <div class="std-ref-list">
           {{STANDARDS_CITED_BADGES_HTML}}
         </div>
       </section>
 
-      <section class="callout callout-info" aria-label="Key engineering takeaways">
-        <span class="callout-title">Key Engineering Takeaways</span>
+      <section class="takeaways-block" aria-label="Key engineering takeaways">
+        <p class="takeaways-title">Key Engineering Takeaways</p>
         <div class="takeaways-slot">
           {{KEY_TAKEAWAYS_HTML}}
         </div>
@@ -66,9 +54,9 @@
         {{ARTICLE_BODY_HTML}}
       </div>
 
-      <aside class="screener-handoff" style="margin-top:2rem;" aria-label="Engineering specification review handoff">
-        <div>
-          <strong style="display:block;color:var(--ink-primary);margin-bottom:0.25rem;">Need Stamped GA Drawings or Mass-Transfer Verification?</strong>
+      <aside class="oem-handoff-bar" aria-label="Engineering specification review handoff">
+        <div class="oem-handoff-copy">
+          <strong>Need Stamped GA Drawings or Mass-Transfer Verification?</strong>
           <p>
             Run preliminary sizing in the <a href="{{BASE_PATH}}/standards/#geo-compliance-screener">10-Region Compliance Screener</a>,
             or submit your process stream parameters (gas composition, temperature, airflow, local permit limit) to the flagship XICHENG EP engineering desk.
@@ -81,16 +69,16 @@
     </article>
 
     <aside class="doc-sidebar" aria-label="Document navigation and control panel">
-      <div class="sidebar-card">
+      <div class="sidebar-section">
         <p class="sidebar-title">On This Page</p>
         <nav class="toc-nav" aria-label="Table of contents">
           {{TOC_HTML}}
         </nav>
       </div>
 
-      <div class="sidebar-card">
+      <div class="sidebar-section">
         <p class="sidebar-title">Engineering Companion</p>
-        <ul class="toc-list mono" style="font-size:0.78rem;">
+        <ul class="sidebar-links mono">
           <li><a href="{{BASE_PATH}}/standards/#geo-compliance-screener">10-Region Screener Tool</a></li>
           <li><a href="{{BASE_PATH}}/api/standards.json">standards.json Dataset</a></li>
           <li><a href="{{BASE_PATH}}/api/benchmarks.csv">benchmarks.csv Export</a></li>
@@ -99,20 +87,24 @@
         </ul>
       </div>
 
-      <div class="sidebar-card">
+      <div class="sidebar-section">
         <p class="sidebar-title">Document Control</p>
-        <dl class="geo-meta-dl" style="grid-template-columns:1fr;margin-top:0;padding-top:0;border-top:0;">
+        <dl class="doc-control-dl">
           <div>
-            <dt>Document Slug</dt>
-            <dd>{{ARTICLE_SLUG}}</dd>
+            <dt>Document ID</dt>
+            <dd class="mono">{{ARTICLE_SLUG}}</dd>
+          </div>
+          <div>
+            <dt>Published</dt>
+            <dd class="mono"><time datetime="{{ARTICLE_DATE_PUBLISHED}}">{{ARTICLE_DATE_PUBLISHED}}</time></dd>
           </div>
           <div>
             <dt>Last Modified</dt>
-            <dd><time datetime="{{ARTICLE_DATE_MODIFIED}}">{{ARTICLE_DATE_MODIFIED}}</time></dd>
+            <dd class="mono"><time datetime="{{ARTICLE_DATE_MODIFIED}}">{{ARTICLE_DATE_MODIFIED}}</time></dd>
           </div>
           <div>
             <dt>Canonical URL</dt>
-            <dd style="word-break:break-all;font-size:0.74rem;font-weight:500;">{{CANONICAL_URL}}</dd>
+            <dd class="mono doc-canonical-val">{{CANONICAL_URL}}</dd>
           </div>
         </dl>
       </div>
@@ -120,16 +112,16 @@
   </div>
 </div>
 
-<section class="section section-surface" aria-labelledby="related-articles-heading">
+<section class="section section-stone" aria-labelledby="related-articles-heading">
   <div class="container">
     <div class="section-header">
       <div>
-        <span class="section-kicker">Continue Reading</span>
+        <p class="section-eyebrow">Continue Reading</p>
         <h2 id="related-articles-heading">Related Engineering Reference Guides</h2>
       </div>
-      <a class="btn btn-sm" href="{{BASE_PATH}}/#engineering-guides">All Guides &rarr;</a>
+      <a class="btn btn-sm btn-outline" href="{{BASE_PATH}}/#engineering-guides">All Guides &rarr;</a>
     </div>
-    <div class="related-grid-2">
+    <div class="swiss-grid swiss-grid-2">
       {{RELATED_ARTICLES_HTML}}
     </div>
   </div>

@@ -1079,25 +1079,37 @@
     return JSON.stringify(payload, null, 2);
   }
 
+  function extractRefTempShort(refConditions) {
+    const s = String(refConditions || "");
+    if (/\b0\s*°C\b/i.test(s) && !/\b25\s*°C\b/i.test(s)) return "0°C dry";
+    if (/\b20\s*°C\b/i.test(s) && !/\b25\s*°C\b/i.test(s)) return "20°C dscm";
+    if (/\b25\s*°C\b/i.test(s)) return "25°C dry";
+    return "Dry std";
+  }
+
+  function formatShortLimitValue(limitInfo) {
+    const raw = String((limitInfo && limitInfo.display) || "Site permit").trim();
+    const m = raw.match(
+      /^((?:<=|>=|<|>|~)?\s*\d[\d,.–\-]*(?:\s*\/\s*\d[\d,.–\-]*)?\s*(?:mg\/(?:Nm³|m³|dscm|Ncm)|ppmv?|ng\/J|kg\/metric ton))/i
+    );
+    if (m) return m[1].replace(/\s+/g, " ").trim();
+    if (/Stack-height/i.test(raw)) return "H = 14(Q)^0.3";
+    if (limitInfo && limitInfo.numericMgNm3 != null) return `~${limitInfo.numericMgNm3} mg/Nm³`;
+    return raw.length > 22 ? `${raw.slice(0, 20).trim()}…` : raw;
+  }
+
   function renderScreenerShell(container, dataset, mode) {
     const existingMount =
       container.querySelector("[data-screener-root]") ||
       container.querySelector("[data-screener-mount]") ||
       container.querySelector(".screener-interactive-mount");
 
-    const hasTopbar = Boolean(container.querySelector(".screener-topbar"));
-
     let mountEl = existingMount;
     if (!mountEl) {
       mountEl = document.createElement("div");
       mountEl.className = "screener-interactive-mount";
       mountEl.setAttribute("data-screener-root", "");
-      const topbar = container.querySelector(".screener-topbar");
-      if (topbar && topbar.parentNode === container) {
-        topbar.insertAdjacentElement("afterend", mountEl);
-      } else {
-        container.insertBefore(mountEl, container.firstChild);
-      }
+      container.insertBefore(mountEl, container.firstChild);
     }
 
     const AUTHORITY_SHORT = {
@@ -1133,90 +1145,110 @@
       .map((key) => `<option value="${escapeHtml(key)}">${escapeHtml(TIER_META[key].label)}</option>`)
       .join("");
 
-    const topbarHtml = hasTopbar
-      ? ""
-      : `<div class="screener-topbar">
-          <div>
-            <h2>10-Region Emission Compliance &amp; Engineering Screener</h2>
-          </div>
-          <span class="badge badge-info">100% Browser-Side · Zero Login</span>
-        </div>`;
-
     mountEl.innerHTML = `
-      ${topbarHtml}
-      <div class="screener-workbench" data-mode="${escapeHtml(mode)}">
-        <form class="screener-inputs" id="geo-screener-form" novalidate aria-label="Emission compliance screening parameters">
-          <div class="screener-form-grid">
-            <div class="screener-field screener-field-full">
-              <label for="gs-region">Jurisdiction (${dataset.regions.length} International Jurisdictions)</label>
-              <select id="gs-region" name="region">${regionOptions}</select>
-            </div>
+      <div class="workbench-frame" data-mode="${escapeHtml(mode)}">
+        <div class="workbench-bar no-print">
+          <div class="workbench-bar-tabs">
+            <span class="workbench-tab is-active">Calculation Sheet &middot; 10-Region Acid-Gas &amp; VOC Screener</span>
+          </div>
+          <div class="workbench-bar-utils">
+            <span class="mono workbench-basis-tag">Vs = 1.5&ndash;2.0 m/s</span>
+            <button type="button" class="btn btn-xs btn-ghost" id="gs-reset-btn">Reset Defaults</button>
+          </div>
+        </div>
 
-            <div class="screener-field screener-field-full">
-              <label for="gs-gas">Target Pollutant Gas</label>
-              <select id="gs-gas" name="gas">${gasOptions}</select>
-            </div>
-
-            <div class="screener-field screener-field-full">
-              <label for="gs-flow">Exhaust Gas Flow Rate &amp; Unit</label>
-              <div class="screener-input-row">
-                <input id="gs-flow" name="flow" type="number" min="10" max="1000000" step="100" inputmode="decimal" required>
-                <select id="gs-unit" name="unit" aria-label="Gas flow unit">
-                  <option value="m3h">m³/h</option>
-                  <option value="cfm">CFM</option>
-                  <option value="cumtrhr">cumtr/hr</option>
-                </select>
+        <div class="screener-workbench" data-mode="${escapeHtml(mode)}">
+          <form class="screener-inputs no-print" id="geo-screener-form" novalidate aria-label="Emission compliance screening parameters">
+            <fieldset class="input-group-block">
+              <legend class="input-group-title"><span class="mono">01</span> Jurisdiction &amp; Pollutant</legend>
+              <div class="screener-field">
+                <label for="gs-region">Jurisdiction (${dataset.regions.length} International Regimes)</label>
+                <select id="gs-region" name="region">${regionOptions}</select>
               </div>
-            </div>
+              <div class="screener-field">
+                <label for="gs-gas">Target Pollutant Gas</label>
+                <select id="gs-gas" name="gas">${gasOptions}</select>
+              </div>
+            </fieldset>
 
-            <div class="screener-field">
-              <label for="gs-temp">Inlet Gas Temp (°C)</label>
-              <input id="gs-temp" name="temp" type="number" min="-10" max="600" step="1" inputmode="decimal" required>
-            </div>
+            <fieldset class="input-group-block">
+              <legend class="input-group-title"><span class="mono">02</span> Process Stream Duty</legend>
+              <div class="screener-field">
+                <label for="gs-flow">Exhaust Gas Flow Rate</label>
+                <div class="input-with-unit-select">
+                  <input id="gs-flow" name="flow" type="number" min="10" max="1000000" step="100" inputmode="decimal" required>
+                  <select id="gs-unit" name="unit" aria-label="Gas flow unit">
+                    <option value="m3h">m³/h</option>
+                    <option value="cfm">CFM</option>
+                    <option value="cumtrhr">cumtr/hr</option>
+                  </select>
+                </div>
+              </div>
 
-            <div class="screener-field">
-              <label for="gs-tier">Inlet Concentration Tier</label>
-              <select id="gs-tier" name="tier">${tierOptions}</select>
-            </div>
+              <div class="screener-field-pair">
+                <div class="screener-field">
+                  <label for="gs-temp">Inlet Gas Temp</label>
+                  <div class="input-with-unit">
+                    <input id="gs-temp" name="temp" type="number" min="-10" max="600" step="1" inputmode="decimal" required>
+                    <span class="input-unit mono" aria-hidden="true">&deg;C</span>
+                  </div>
+                </div>
 
-            <div class="screener-field screener-field-full">
-              <label>Mixed-Gas &amp; Incompatible Stream Checks</label>
+                <div class="screener-field">
+                  <label for="gs-tier">Inlet Loading</label>
+                  <select id="gs-tier" name="tier">${tierOptions}</select>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="input-group-block input-group-last">
+              <legend class="input-group-title"><span class="mono">03</span> Incompatible Stream Checks</legend>
               <div class="screener-checks">
                 <label class="screener-check-item" for="gs-mix-hcl-nh3">
                   <input id="gs-mix-hcl-nh3" type="checkbox" name="mixHclNh3">
-                  <span><strong>HCl + NH₃ Mixed Stream</strong> — shared acid/alkaline exhaust duct</span>
+                  <span><strong>HCl + NH₃ Mixed</strong> &mdash; shared acid/alkaline header</span>
                 </label>
                 <label class="screener-check-item" for="gs-mix-acid-cn">
                   <input id="gs-mix-acid-cn" type="checkbox" name="mixAcidCyanide">
-                  <span><strong>Acid + Cyanide Proximity</strong> — acid vapor near cyanide bath/exhaust</span>
+                  <span><strong>Acid + Cyanide</strong> &mdash; plating bath / exhaust proximity</span>
                 </label>
               </div>
+            </fieldset>
+
+            <p class="screener-rail-footnote">
+              Conservative anti-flooding velocity <code>v<sub>s</sub> = 1.5&ndash;2.0 m/s</code>. Verify detailed NTU/HTU hydraulics in OpenAbatement.
+            </p>
+          </form>
+
+          <div class="screener-outputs calc-sheet" id="gs-outputs" aria-live="polite">
+            <div class="calc-sheet-head">
+              <div>
+                <span class="calc-sheet-eyebrow">Preliminary Screening Output</span>
+                <h3 class="calc-sheet-title" id="gs-sheet-title">Screening Calculation Sheet</h3>
+              </div>
+              <span class="mono calc-sheet-stamp" id="gs-sheet-stamp">BASIS: 25&deg;C DRY</span>
             </div>
-          </div>
 
-          <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem;">
-            <span class="mono" style="font-size: 0.74rem; color: var(--ink-muted);">Sizing basis: conservative v<sub>s</sub> = 1.5–2.0 m/s</span>
-            <button type="button" class="btn btn-sm" id="gs-reset-btn">Reset Defaults</button>
-          </div>
-        </form>
+            <div class="calc-sheet-strip" id="gs-kpi-grid"></div>
 
-        <div class="screener-outputs" id="gs-outputs" aria-live="polite">
-          <div class="screener-kpi-grid" id="gs-kpi-grid"></div>
-          <div id="gs-spec-summary" class="callout callout-info" style="margin-top: 0; margin-bottom: 1rem;"></div>
-          <div class="screener-alerts" id="gs-alerts"></div>
-          <div class="screener-handoff" id="gs-handoff">
-            <div class="screener-handoff-copy" id="gs-handoff-copy"></div>
-            <div class="screener-action-cluster">
-              <details class="export-dropdown" id="gs-exports">
-                <summary class="btn btn-secondary">Export &amp; Share &#9662;</summary>
-                <div class="export-dropdown-menu" role="group" aria-label="Export screening results">
-                  <button type="button" class="popover-item" data-gs-export="markdown">Copy Markdown Summary</button>
-                  <button type="button" class="popover-item" data-gs-export="csv">Download CSV Spec</button>
-                  <button type="button" class="popover-item" data-gs-export="json">Download JSON Spec</button>
-                  <button type="button" class="popover-item" data-gs-export="hash">Copy Shareable Spec Link</button>
-                </div>
-              </details>
-              <a class="btn btn-primary" id="gs-rfq-cta" href="#" target="_blank" rel="noopener">Request Flagship Quote &rarr;</a>
+            <div class="calc-sheet-ledger-wrap" id="gs-spec-summary"></div>
+
+            <div class="calc-gate-list" id="gs-alerts"></div>
+
+            <div class="calc-sheet-footer no-print" id="gs-handoff">
+              <div class="calc-footer-copy" id="gs-handoff-copy"></div>
+              <div class="screener-action-cluster">
+                <details class="export-dropdown" id="gs-exports">
+                  <summary class="btn btn-sm btn-outline">Export Spec &#9662;</summary>
+                  <div class="export-dropdown-menu" role="group" aria-label="Export screening results">
+                    <button type="button" class="popover-item" data-gs-export="markdown">Copy Markdown Summary</button>
+                    <button type="button" class="popover-item" data-gs-export="csv">Download CSV Spec</button>
+                    <button type="button" class="popover-item" data-gs-export="json">Download JSON Spec</button>
+                    <button type="button" class="popover-item" data-gs-export="hash">Copy Shareable Spec Link</button>
+                  </div>
+                </details>
+                <a class="btn btn-sm btn-primary" id="gs-rfq-cta" href="#" target="_blank" rel="noopener">Request Flagship Quote &rarr;</a>
+              </div>
             </div>
           </div>
         </div>
@@ -1234,6 +1266,7 @@
 
   function updateScreenerView(mountEl, result, siteConfig, mode) {
     const {
+      state,
       regionObj,
       gasMeta,
       limitInfo,
@@ -1246,7 +1279,7 @@
       diaNominalMm,
       diaMinM,
       diaMaxM,
-      shippingBadgeClass,
+      shippingClass,
       shippingHeadline,
       shippingDetail,
       recommendedMaterial,
@@ -1256,6 +1289,8 @@
       stateHash,
     } = result;
 
+    const sheetTitle = mountEl.querySelector("#gs-sheet-title");
+    const sheetStamp = mountEl.querySelector("#gs-sheet-stamp");
     const kpiGrid = mountEl.querySelector("#gs-kpi-grid");
     const specSummary = mountEl.querySelector("#gs-spec-summary");
     const alertsBox = mountEl.querySelector("#gs-alerts");
@@ -1263,77 +1298,153 @@
     const rfqCta = mountEl.querySelector("#gs-rfq-cta");
     const handoffBox = mountEl.querySelector("#gs-handoff");
 
+    const refShort = extractRefTempShort(regionObj.referenceConditions);
+    const shortLimitVal = formatShortLimitValue(limitInfo);
+
+    if (sheetTitle) {
+      sheetTitle.textContent = `${regionObj.region} (${regionObj.code}) — ${gasMeta.shortLabel} Compliance & Sizing`;
+    }
+    if (sheetStamp) {
+      sheetStamp.textContent = `BASIS: ${refShort.toUpperCase()} · Vs ${nominalVelocityMs.toFixed(2)} m/s`;
+    }
+
     if (kpiGrid) {
-      const strictBadge = isStrictLimit
-        ? `<span class="badge badge-strict" style="margin-left: 0.35rem;">STRICT</span>`
-        : `<span class="badge badge-neutral" style="margin-left: 0.35rem;">STANDARD</span>`;
+      const limitDotClass = isStrictLimit ? "status-dot-danger" : "status-dot-ok";
+      const limitStatusText = isStrictLimit ? "Strict Multi-Stage" : "Standard Regime";
+
+      const isSingle40hq = shippingClass === "40HQ-SINGLE";
+      const shipDotClass =
+        isSingle40hq && diaNominalM <= 2.0
+          ? "status-dot-ok"
+          : "status-dot-warn";
+      const shipShortVal =
+        shippingClass === "40HQ-SINGLE"
+          ? "Single 40HQ"
+          : shippingClass === "40HQ-SPLIT-SHELL"
+          ? "Split-Shell"
+          : "Dual-Train";
+      const shipSubText =
+        shippingClass === "40HQ-SINGLE"
+          ? "\u2264\u00A02.20\u00A0m OD dry FCL"
+          : shippingClass === "40HQ-SPLIT-SHELL"
+          ? ">\u00A02.20\u00A0m bolted 40HQ"
+          : ">\u00A03.60\u00A0m parallel/split";
 
       kpiGrid.innerHTML = `
-        <div class="screener-kpi-card">
-          <span class="screener-kpi-label">Normalized Gas Flow</span>
-          <span class="screener-kpi-val">${escapeHtml(formatNumber(flowM3h, flowM3h < 100 ? 1 : 0))} m³/h</span>
-          <span class="screener-kpi-sub">${escapeHtml(formatNumber(flowCfm, 0))} CFM · ${escapeHtml(
+        <div class="calc-metric">
+          <span class="calc-metric-label">Normalized Flow</span>
+          <span class="calc-metric-val mono">${escapeHtml(
+            formatNumber(flowM3h, flowM3h < 100 ? 1 : 0)
+          )} <small>m³/h</small></span>
+          <span class="calc-metric-sub mono">${escapeHtml(formatNumber(flowCfm, 0))} CFM &middot; ${escapeHtml(
         formatNumber(flowM3s, 2)
-      )} m³/s · ${escapeHtml(formatNumber(flowM3h, 0))} cumtr/hr</span>
+      )} m³/s</span>
         </div>
 
-        <div class="screener-kpi-card">
-          <span class="screener-kpi-label">${escapeHtml(regionObj.code)} Limit (${escapeHtml(
-        gasMeta.shortLabel
-      )}) ${strictBadge}</span>
-          <span class="screener-kpi-val">${escapeHtml(limitInfo.display)}</span>
-          <span class="screener-kpi-sub">${escapeHtml(regionObj.authority)} · ${escapeHtml(
-        limitInfo.basis || regionObj.referenceConditions
+        <div class="calc-metric">
+          <span class="calc-metric-label">${escapeHtml(regionObj.code)} ${escapeHtml(gasMeta.shortLabel)} Limit</span>
+          <span class="calc-metric-val mono">${escapeHtml(shortLimitVal)}</span>
+          <span class="calc-metric-sub"><span class="status-dot ${limitDotClass}" aria-hidden="true"></span>${escapeHtml(
+        limitStatusText
       )}</span>
         </div>
 
-        <div class="screener-kpi-card">
-          <span class="screener-kpi-label">Preliminary Tower ID (Anti-Flooding)</span>
-          <span class="screener-kpi-val">${escapeHtml(diaNominalM.toFixed(2))} m (${escapeHtml(
-        formatNumber(diaNominalMm, 0)
-      )} mm)</span>
-          <span class="screener-kpi-sub">Range ${escapeHtml(diaMinM.toFixed(2))}–${escapeHtml(
-        diaMaxM.toFixed(2)
-      )} m at v<sub>s</sub> = 2.0–1.5 m/s (nom. ${escapeHtml(nominalVelocityMs.toFixed(2))} m/s)</span>
+        <div class="calc-metric">
+          <span class="calc-metric-label">Est. Tower ID</span>
+          <span class="calc-metric-val mono">${escapeHtml(diaNominalM.toFixed(2))} <small>m</small></span>
+          <span class="calc-metric-sub mono">${escapeHtml(formatNumber(diaNominalMm, 0))} mm (${escapeHtml(
+        diaMinM.toFixed(2)
+      )}&ndash;${escapeHtml(diaMaxM.toFixed(2))} m)</span>
         </div>
 
-        <div class="screener-kpi-card">
-          <span class="screener-kpi-label">40HQ Container Shipping Economics</span>
-          <span class="screener-kpi-val"><span class="badge ${escapeHtml(
-            shippingBadgeClass
-          )}">${escapeHtml(shippingHeadline)}</span></span>
-          <span class="screener-kpi-sub">${escapeHtml(shippingDetail)}</span>
+        <div class="calc-metric">
+          <span class="calc-metric-label">40HQ Logistics</span>
+          <span class="calc-metric-val">${escapeHtml(shipShortVal)}</span>
+          <span class="calc-metric-sub"><span class="status-dot ${shipDotClass}" aria-hidden="true"></span>${escapeHtml(
+        shipSubText
+      )}</span>
         </div>
       `;
     }
 
     if (specSummary) {
       const permitNote = limitInfo.note || regionObj.permitNote || "";
+      const tempDot = state.tempC > 60 ? "status-dot-danger" : "status-dot-ok";
+      const tempStatus =
+        state.tempC > 60 ? `Exceeds 60°C PP ceiling` : `Within <=60°C PP-H envelope`;
+
       specSummary.innerHTML = `
-        <span class="callout-title">Preliminary Configuration Snapshot — ${escapeHtml(
-          regionObj.region
-        )} (${escapeHtml(regionObj.framework || regionObj.authority)})</span>
-        <p style="font-size: 0.875rem; margin-bottom: 0.35rem;">
-          <strong>Stages:</strong> ${escapeHtml(recommendedStages)}<br>
-          <strong>Shell Material:</strong> ${escapeHtml(recommendedMaterial)}<br>
-          <strong>Reagent Chemistry:</strong> ${escapeHtml(gasMeta.reagent)}
-        </p>
-        ${
-          permitNote
-            ? `<p style="font-size: 0.8rem; color: var(--ink-muted); margin: 0;"><strong>Permit Basis:</strong> ${escapeHtml(
-                permitNote
-              )}</p>`
-            : ""
-        }
+        <table class="calc-ledger-table" aria-label="Calculated scrubber specification summary">
+          <thead>
+            <tr>
+              <th scope="col">Parameter</th>
+              <th scope="col">Calculated Specification</th>
+              <th scope="col">Regulatory / Design Basis</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Applicable Stack Limit (${escapeHtml(gasMeta.shortLabel)})</th>
+              <td class="mono">${escapeHtml(limitInfo.display)}</td>
+              <td>${escapeHtml(regionObj.framework || regionObj.authority)} &middot; ${escapeHtml(
+        limitInfo.basis || regionObj.referenceConditions
+      )}</td>
+            </tr>
+            <tr>
+              <th scope="row">Flow &amp; Thermal Duty</th>
+              <td class="mono">${escapeHtml(formatNumber(flowM3h, 0))} m³/h (${escapeHtml(
+        formatNumber(flowM3h, 0)
+      )} cumtr/hr) &middot; ${escapeHtml(formatNumber(state.tempC, 0))} °C</td>
+              <td><span class="status-dot ${tempDot}" aria-hidden="true"></span>${escapeHtml(tempStatus)}</td>
+            </tr>
+            <tr>
+              <th scope="row">Tower ID Envelope</th>
+              <td class="mono">${escapeHtml(diaNominalM.toFixed(2))} m (${escapeHtml(
+        formatNumber(diaNominalMm, 0)
+      )} mm)</td>
+              <td>${escapeHtml(diaMinM.toFixed(2))}&ndash;${escapeHtml(
+        diaMaxM.toFixed(2)
+      )} m across v<sub>s</sub> = 2.0&ndash;1.5 m/s</td>
+            </tr>
+            <tr>
+              <th scope="row">Recommended Stages</th>
+              <td>${escapeHtml(recommendedStages)}</td>
+              <td>${escapeHtml((TIER_META[state.tier] && TIER_META[state.tier].label) || state.tier)}</td>
+            </tr>
+            <tr>
+              <th scope="row">Shell Material Screening</th>
+              <td>${escapeHtml(recommendedMaterial)}</td>
+              <td>Verify resin vs. concentration in ChemResistDB</td>
+            </tr>
+            <tr>
+              <th scope="row">Scrubbing Reagent</th>
+              <td>${escapeHtml(gasMeta.reagent)}</td>
+              <td>Automated pH/ORP dosing recommended</td>
+            </tr>
+            <tr>
+              <th scope="row">40HQ Shipping Envelope</th>
+              <td><strong>${escapeHtml(shippingHeadline)}</strong></td>
+              <td>${escapeHtml(shippingDetail)}</td>
+            </tr>
+            ${
+              permitNote
+                ? `<tr>
+              <th scope="row">Jurisdiction Permit Note</th>
+              <td colspan="2">${escapeHtml(permitNote)}</td>
+            </tr>`
+                : ""
+            }
+          </tbody>
+        </table>
       `;
     }
 
     if (alertsBox) {
       if (!alerts.length) {
         alertsBox.innerHTML = `
-          <div class="callout callout-ok">
-            <span class="callout-title">Screening Clear — No Active Red Flags Triggered</span>
-            <p style="font-size: 0.875rem;">No thermal (&gt; 60°C), HF-vs-FRP, mixed-stream (HCl+NH₃ / Acid+Cyanide), or strict multi-stage red flags triggered for these inputs. Confirm full gas trace species and upset peak temperatures before final EPC sizing.</p>
+          <div class="calc-gate-row calc-gate-clear">
+            <span class="calc-gate-tag mono"><span class="status-dot status-dot-ok" aria-hidden="true"></span>PASS</span>
+            <p class="calc-gate-text"><strong>All 5 Screening Gates Clear:</strong> No thermal (&gt;60&deg;C), HF-vs-FRP, mixed-stream (HCl+NH&#8323; / Acid+Cyanide), or strict multi-stage red flags triggered. Confirm full trace species and upset peaks before final EPC sizing.</p>
           </div>
         `;
       } else {
@@ -1341,14 +1452,29 @@
           .map((alert) => {
             const cls =
               alert.severity === "danger"
-                ? "callout-danger"
+                ? "calc-gate-danger"
                 : alert.severity === "warn"
-                ? "callout-warn"
-                : "callout-info";
+                ? "calc-gate-warn"
+                : "calc-gate-info";
+            const dotCls =
+              alert.severity === "danger"
+                ? "status-dot-danger"
+                : alert.severity === "warn"
+                ? "status-dot-warn"
+                : "status-dot-info";
+            const tagLabel =
+              alert.severity === "danger"
+                ? "CRITICAL"
+                : alert.severity === "warn"
+                ? "CHECK"
+                : "NOTE";
             return `
-              <div class="callout ${cls}">
-                <span class="callout-title">${escapeHtml(alert.title)}</span>
-                <p style="font-size: 0.875rem;">${escapeHtml(alert.detail)}</p>
+              <div class="calc-gate-row ${cls}">
+                <span class="calc-gate-tag mono"><span class="status-dot ${dotCls}" aria-hidden="true"></span>${tagLabel}</span>
+                <div class="calc-gate-body">
+                  <strong class="calc-gate-title">${escapeHtml(alert.title)}</strong>
+                  <p class="calc-gate-text">${escapeHtml(alert.detail)}</p>
+                </div>
               </div>
             `;
           })
@@ -1369,9 +1495,9 @@
           : "";
 
       if (handoffCopy) {
-        handoffCopy.innerHTML = `<p><strong>Stamped sizing &amp; P&amp;ID review:</strong> Transfers your calculated flow, gas, temperature, and jurisdiction directly into the <code>${escapeHtml(
+        handoffCopy.innerHTML = `<p><strong>Need stamped GA drawings &amp; mass-transfer sizing?</strong> Transfers your calculated parameters into the <code>${escapeHtml(
           domainLabel
-        )}</code> engineering RFQ form.${compactFullLink}</p>`;
+        )}</code> engineering RFQ desk.${compactFullLink}</p>`;
       }
       if (rfqCta) {
         rfqCta.setAttribute("href", rfqHandoffUrl);
