@@ -669,7 +669,8 @@ body.page-standards .header-cta-desktop {
 .editorial-hero {
   position: relative;
   overflow: hidden;
-  min-block-size: clamp(500px, 62vh, 640px);
+  min-block-size: clamp(580px, calc(100vh - 176px), 880px);
+  min-block-size: clamp(580px, calc(100svh - 176px), 880px);
   display: flex;
   align-items: center;
   background: #0f1c2e;
@@ -683,7 +684,7 @@ body.page-standards .header-cta-desktop {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 52%;
+  object-position: center 55%;
   z-index: 0;
   display: block;
 }
@@ -2858,7 +2859,7 @@ body.page-standards .geo-answer-text {
     height: auto;
     aspect-ratio: 16 / 10;
     object-fit: cover;
-    object-position: center 52%;
+    object-position: center 55%;
   }
 
   .hero-inner {
