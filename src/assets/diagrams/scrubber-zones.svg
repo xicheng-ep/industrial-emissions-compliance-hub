@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 580" role="img" aria-labelledby="scrubber-title scrubber-desc">
+  <title id="scrubber-title">Counter-Current Packed-Bed Wet Scrubber Process Schematic (6 Functional Zones)</title>
+  <desc id="scrubber-desc">Technical engineering cross-section of an industrial counter-current packed-bed wet scrubber showing Zone 1 contaminated gas inlet and emergency quench zone for gases above 60 degrees Celsius, Zone 2 bottom liquid sump with pH/ORP chemical dosing and recirculation pump, Zone 3 structured/random packing bed operating at 1.5 to 2.0 m/s superficial velocity, Zone 4 spray header with full-cone nozzles, Zone 5 mist eliminator demister, and Zone 6 clean gas stack outlet with sampling port, alongside HF, HCl+NH3, and HCN safety material gates.</desc>
+
+  <defs>
+    <marker id="arrow-gas-raw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#b45309"/>
+    </marker>
+    <marker id="arrow-gas-clean" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0d6969"/>
+    </marker>
+    <marker id="arrow-liquid" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0e4d92"/>
+    </marker>
+    <pattern id="packing-hatch" width="14" height="14" patternUnits="userSpaceOnUse">
+      <path d="M0 14 L14 0 M-3 3 L3 -3 M11 17 L17 11" stroke="#64748b" stroke-width="1" opacity="0.55"/>
+      <path d="M0 0 L14 14 M-3 11 L3 17 M11 -3 L17 3" stroke="#64748b" stroke-width="1" opacity="0.35"/>
+    </pattern>
+    <pattern id="demister-chevron" width="18" height="10" patternUnits="userSpaceOnUse">
+      <path d="M0 8 L9 2 L18 8" fill="none" stroke="#0d6969" stroke-width="1.2" opacity="0.7"/>
+    </pattern>
+  </defs>
+
+  <!-- Canvas & Technical Border -->
+  <rect x="0" y="0" width="960" height="580" fill="#ffffff"/>
+  <rect x="10" y="10" width="940" height="560" fill="none" stroke="#cfd9e4" stroke-width="1.5"/>
+
+  <!-- Header Title Block -->
+  <rect x="10" y="10" width="940" height="44" fill="#f0f3f7" stroke="#cfd9e4" stroke-width="1"/>
+  <text x="26" y="37" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#0f1c2e">FIG 1. COUNTER-CURRENT PACKED-BED WET SCRUBBER — FUNCTIONAL ZONES &amp; SAFETY GATES</text>
+  <text x="934" y="37" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#516072">REF: P&amp;ID SCHEMATIC | Vs = 1.5–2.0 m/s</text>
+
+  <!-- Zone 6: Clean Exhaust Stack Top -->
+  <path d="M 355 110 L 385 80 L 455 80 L 485 110" fill="#ebf6f6" stroke="#0f1c2e" stroke-width="2"/>
+  <rect x="395" y="64" width="50" height="16" fill="#ebf6f6" stroke="#0f1c2e" stroke-width="2"/>
+  <!-- Stack Flow Arrows -->
+  <line x1="420" y1="102" x2="420" y2="56" stroke="#0d6969" stroke-width="2.2" marker-end="url(#arrow-gas-clean)"/>
+  <!-- Sampling Port -->
+  <line x1="455" y1="74" x2="482" y2="74" stroke="#0f1c2e" stroke-width="2"/>
+  <rect x="482" y="69" width="8" height="10" fill="#0d6969"/>
+
+  <!-- Main Cylindrical Tower Shell -->
+  <rect x="335" y="110" width="170" height="390" fill="#fafbfd" stroke="#0f1c2e" stroke-width="2.2"/>
+
+  <!-- Zone 5: Mist Eliminator (Demister) -->
+  <rect x="339" y="128" width="162" height="42" fill="url(#demister-chevron)" stroke="#0d6969" stroke-width="1.5"/>
+  <text x="420" y="153" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#0f1c2e" paint-order="stroke" stroke="#ffffff" stroke-width="3">MIST ELIMINATOR</text>
+
+  <!-- Zone 4: Spray Header & Distribution Nozzles -->
+  <line x1="348" y1="195" x2="505" y2="195" stroke="#0e4d92" stroke-width="3"/>
+  <!-- 3 Full-Cone Nozzles & Spray Fans -->
+  <g fill="#0e4d92">
+    <rect x="368" y="195" width="8" height="8"/>
+    <rect x="416" y="195" width="8" height="8"/>
+    <rect x="464" y="195" width="8" height="8"/>
+  </g>
+  <g stroke="#0e4d92" stroke-width="1" stroke-dasharray="3,2" opacity="0.75">
+    <line x1="372" y1="203" x2="352" y2="232"/>
+    <line x1="372" y1="203" x2="372" y2="232"/>
+    <line x1="372" y1="203" x2="392" y2="232"/>
+    <line x1="420" y1="203" x2="400" y2="232"/>
+    <line x1="420" y1="203" x2="420" y2="232"/>
+    <line x1="420" y1="203" x2="440" y2="232"/>
+    <line x1="468" y1="203" x2="448" y2="232"/>
+    <line x1="468" y1="203" x2="468" y2="232"/>
+    <line x1="468" y1="203" x2="488" y2="232"/>
+  </g>
+
+  <!-- Zone 3: Packing Bed -->
+  <line x1="337" y1="235" x2="503" y2="235" stroke="#0f1c2e" stroke-width="2" stroke-dasharray="6,3"/>
+  <rect x="339" y="235" width="162" height="125" fill="url(#packing-hatch)" stroke="#475569" stroke-width="1.5"/>
+  <line x1="337" y1="360" x2="503" y2="360" stroke="#0f1c2e" stroke-width="2.5"/>
+  <!-- Counter-current arrows inside packing bed -->
+  <line x1="382" y1="346" x2="382" y2="250" stroke="#b45309" stroke-width="2" marker-end="url(#arrow-gas-raw)"/>
+  <line x1="458" y1="250" x2="458" y2="346" stroke="#0e4d92" stroke-width="2" marker-end="url(#arrow-liquid)"/>
+  <rect x="356" y="284" width="128" height="28" rx="2" fill="#ffffff" fill-opacity="0.92" stroke="#cfd9e4"/>
+  <text x="420" y="297" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0f1c2e">PACKING BED</text>
+  <text x="420" y="309" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#516072">Gas Up / Liquor Down</text>
+
+  <!-- Zone 1: Contaminated Gas Inlet + Upstream Quench Zone -->
+  <rect x="92" y="382" width="243" height="46" fill="#fffbeb" stroke="#0f1c2e" stroke-width="2"/>
+  <!-- Quench Section Divider & Cooling Nozzle -->
+  <rect x="195" y="384" width="84" height="42" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5" stroke-dasharray="4,2"/>
+  <line x1="237" y1="360" x2="237" y2="390" stroke="#0e4d92" stroke-width="2"/>
+  <polygon points="232,388 242,388 237,395" fill="#0e4d92"/>
+  <line x1="237" y1="395" x2="221" y2="420" stroke="#0e4d92" stroke-width="1" stroke-dasharray="2,2"/>
+  <line x1="237" y1="395" x2="253" y2="420" stroke="#0e4d92" stroke-width="1" stroke-dasharray="2,2"/>
+  <!-- Raw Gas Flow Arrows -->
+  <line x1="56" y1="405" x2="178" y2="405" stroke="#b45309" stroke-width="2.5" marker-end="url(#arrow-gas-raw)"/>
+  <line x1="285" y1="405" x2="365" y2="405" stroke="#b45309" stroke-width="2.2" marker-end="url(#arrow-gas-raw)"/>
+  <path d="M 380 405 Q 418 405 420 368" fill="none" stroke="#b45309" stroke-width="2" marker-end="url(#arrow-gas-raw)"/>
+  <!-- Temperature Transmitter TT-101 -->
+  <circle cx="152" cy="360" r="14" fill="#ffffff" stroke="#b91c1c" stroke-width="1.5"/>
+  <text x="152" y="363" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#b91c1c">TT</text>
+  <line x1="152" y1="374" x2="152" y2="382" stroke="#b91c1c" stroke-width="1.5"/>
+
+  <!-- Zone 2: Integrated Liquid Sump (Bottom) -->
+  <rect x="337" y="438" width="166" height="60" fill="#eef5fc"/>
+  <path d="M 337 438 Q 378 433 420 438 T 503 438" fill="none" stroke="#0e4d92" stroke-width="2"/>
+  <text x="420" y="466" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0e4d92">SCRUBBING LIQUOR SUMP</text>
+  <text x="420" y="482" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#2e3d52">pH / ORP Controlled Reagent</text>
+
+  <!-- Recirculation Loop & Pump P-101 -->
+  <polyline points="505,472 572,472 572,195 505,195" fill="none" stroke="#0e4d92" stroke-width="2.5"/>
+  <line x1="572" y1="350" x2="572" y2="300" stroke="#0e4d92" stroke-width="2.5" marker-end="url(#arrow-liquid)"/>
+  <!-- Centrifugal Pump Symbol -->
+  <circle cx="572" cy="472" r="17" fill="#ffffff" stroke="#0e4d92" stroke-width="2"/>
+  <polygon points="566,464 582,472 566,480" fill="#0e4d92"/>
+  <text x="572" y="504" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#0e4d92">P-101</text>
+
+  <!-- Chemical Dosing & Blowdown -->
+  <line x1="378" y1="500" x2="378" y2="532" stroke="#0e4d92" stroke-width="1.8" marker-end="url(#arrow-liquid)"/>
+  <text x="378" y="547" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#2e3d52">Blowdown / Drain</text>
+
+  <line x1="462" y1="532" x2="462" y2="504" stroke="#0d6969" stroke-width="1.8" marker-end="url(#arrow-gas-clean)"/>
+  <text x="462" y="547" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#0d6969">NaOH / H₂SO₄ Dosing</text>
+
+  <!-- Left Side Zone Callouts -->
+  <g font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+    <!-- Zone 6 Label -->
+    <text x="32" y="84" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#0d6969">ZONE 6 — CLEAN STACK OUTLET</text>
+    <text x="32" y="100" font-size="11" fill="#2e3d52">Isokinetic sampling port; 1-stage &lt;=10–30 mg/Nm³</text>
+    <text x="32" y="114" font-size="11" fill="#2e3d52">or multi-stage polishing for strict &lt;=5 mg/Nm³ limits</text>
+    <line x1="290" y1="88" x2="382" y2="88" stroke="#9fb0c4" stroke-width="1" stroke-dasharray="3,2"/>
+
+    <!-- Zone 5 Label -->
+    <text x="32" y="148" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#0f1c2e">ZONE 5 — MIST ELIMINATOR</text>
+    <text x="32" y="164" font-size="11" fill="#2e3d52">Chevron / mesh demister (&gt;99% capture &gt;10 µm)</text>
+    <text x="32" y="178" font-size="11" fill="#2e3d52">Protects exhaust fan &amp; prevents stack acid rainout</text>
+    <line x1="290" y1="150" x2="335" y2="150" stroke="#9fb0c4" stroke-width="1" stroke-dasharray="3,2"/>
+
+    <!-- Zone 4 Label -->
+    <text x="32" y="210" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#0e4d92">ZONE 4 — SPRAY HEADER</text>
+    <text x="32" y="226" font-size="11" fill="#2e3d52">Full-cone non-clog spiral nozzles; uniform wetting</text>
+    <line x1="290" y1="205" x2="335" y2="198" stroke="#9fb0c4" stroke-width="1" stroke-dasharray="3,2"/>
+
+    <!-- Zone 3 Label -->
+    <text x="32" y="274" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#0f1c2e">ZONE 3 — PACKING BED</text>
+    <text x="32" y="290" font-size="11" fill="#2e3d52">High-void PP-H / PVDF media; Vs = 1.5–2.0 m/s</text>
+    <text x="32" y="304" font-size="11" fill="#2e3d52">Conservative velocity avoids liquid flooding</text>
+    <line x1="290" y1="284" x2="335" y2="284" stroke="#9fb0c4" stroke-width="1" stroke-dasharray="3,2"/>
+
+    <!-- Zone 1 Thermal Quench Callout Box -->
+    <rect x="28" y="446" width="276" height="96" rx="3" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5"/>
+    <text x="40" y="466" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#b91c1c">ZONE 1 — INLET &amp; QUENCH GATE (&gt;60°C)</text>
+    <text x="40" y="484" font-size="11" fill="#7f1d1d">Raw Gas Inlet (HCl, HF, SO₂, H₂SO₄, NH₃).</text>
+    <text x="40" y="500" font-size="11" fill="#7f1d1d">If inlet temp exceeds 60°C, standard PP softens:</text>
+    <text x="40" y="516" font-size="11" font-weight="600" fill="#7f1d1d">Install upstream emergency quench or upgrade</text>
+    <text x="40" y="531" font-size="11" font-weight="600" fill="#7f1d1d">shell &amp; packing to PVDF / CPVC / lined FRP.</text>
+    <line x1="237" y1="428" x2="237" y2="446" stroke="#b91c1c" stroke-width="1.2" stroke-dasharray="3,2"/>
+  </g>
+
+  <!-- Right Side: Engineering Spec & Red-Flag Matrix Panel -->
+  <rect x="615" y="74" width="318" height="476" rx="3" fill="#f7f8fa" stroke="#cfd9e4" stroke-width="1.2"/>
+  <rect x="615" y="74" width="318" height="32" fill="#0f1c2e"/>
+  <text x="630" y="95" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#ffffff">MANDATORY PROCESS RED-FLAG GATES</text>
+
+  <!-- Red Flag 1 -->
+  <rect x="630" y="120" width="288" height="84" rx="2" fill="#fef2f2" stroke="#f5bcbc"/>
+  <rect x="630" y="120" width="4" height="84" fill="#b91c1c"/>
+  <text x="644" y="139" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#b91c1c">1. HF PRESENT → BAN GLASS-FIBER FRP</text>
+  <text x="644" y="157" font-family="system-ui, sans-serif" font-size="11" fill="#7f1d1d">Hydrofluoric acid attacks silica/glass reinforcement</text>
+  <text x="644" y="172" font-family="system-ui, sans-serif" font-size="11" fill="#7f1d1d">and ceramic packing. Specify Virgin PP-H, PVDF,</text>
+  <text x="644" y="187" font-family="system-ui, sans-serif" font-size="11" fill="#7f1d1d">or synthetic-veil thermoplastic-lined shells.</text>
+
+  <!-- Red Flag 2 -->
+  <rect x="630" y="216" width="288" height="84" rx="2" fill="#fef2f2" stroke="#f5bcbc"/>
+  <rect x="630" y="216" width="4" height="84" fill="#b91c1c"/>
+  <text x="644" y="235" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#b91c1c">2. HCl + NH₃ → SEGREGATE STREAMS</text>
+  <text x="644" y="253" font-family="system-ui, sans-serif" font-size="11" fill="#7f1d1d">Mixing acid &amp; ammonia forms sub-micron white</text>
+  <text x="644" y="268" font-family="system-ui, sans-serif" font-size="11" fill="#7f1d1d">NH₄Cl salt fume that bypasses packed beds</text>
+  <text x="644" y="283" font-family="system-ui, sans-serif" font-size="11" fill="#7f1d1d">and rapidly plugs demisters &amp; ducts.</text>
+
+  <!-- Red Flag 3 -->
+  <rect x="630" y="312" width="288" height="70" rx="2" fill="#fffbeb" stroke="#f3d28c"/>
+  <rect x="630" y="312" width="4" height="70" fill="#b45309"/>
+  <text x="644" y="331" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#b45309">3. ACID + CYANIDE → FATAL HCN HAZARD</text>
+  <text x="644" y="349" font-family="system-ui, sans-serif" font-size="11" fill="#78350f">Never manifold cyanide plating exhaust with</text>
+  <text x="644" y="364" font-family="system-ui, sans-serif" font-size="11" fill="#78350f">acid mist ducts; maintain alkaline scrub pH &gt;10.</text>
+
+  <!-- Legend Box -->
+  <rect x="630" y="398" width="288" height="136" rx="2" fill="#ffffff" stroke="#cfd9e4"/>
+  <text x="644" y="418" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0f1c2e">SCHEMATIC STREAM LEGEND</text>
+
+  <line x1="644" y1="438" x2="678" y2="438" stroke="#b45309" stroke-width="2.5" marker-end="url(#arrow-gas-raw)"/>
+  <text x="690" y="442" font-family="system-ui, sans-serif" font-size="11" fill="#2e3d52">Contaminated Raw Exhaust Gas</text>
+
+  <line x1="644" y1="464" x2="678" y2="464" stroke="#0d6969" stroke-width="2.5" marker-end="url(#arrow-gas-clean)"/>
+  <text x="690" y="468" font-family="system-ui, sans-serif" font-size="11" fill="#2e3d52">Treated Clean Exhaust to Stack</text>
+
+  <line x1="644" y1="490" x2="678" y2="490" stroke="#0e4d92" stroke-width="2.5" marker-end="url(#arrow-liquid)"/>
+  <text x="690" y="494" font-family="system-ui, sans-serif" font-size="11" fill="#2e3d52">Recirculated Scrubbing Liquor</text>
+
+  <rect x="644" y="508" width="32" height="14" fill="url(#packing-hatch)" stroke="#475569"/>
+  <text x="690" y="519" font-family="system-ui, sans-serif" font-size="11" fill="#2e3d52">Structured / Random Packing Bed</text>
+</svg>

@@ -1,0 +1,182 @@
+{
+  "datasetVersion": "1.1.0",
+  "lastVerified": "2026-12-25",
+  "terms": [
+    {
+      "id": "nm3-vs-dscm",
+      "term": "Normal Cubic Meter vs. Dry Standard Cubic Meter",
+      "symbol": "Nm³ / dscm / Ncm",
+      "unit": "m³ (dry, normalized)",
+      "definition": "Standardized dry gas volume reference basis used to normalize stack pollutant concentrations. EU and Malaysia define Nm³ at 0°C (273.15 K) and 101.325 kPa; US EPA defines dscm at 20°C (293.15 K); India, UAE, Indonesia, Thailand, the Philippines, and Vietnam define Ncm/Nm³ at 25°C (298.15 K).",
+      "note": "A gas concentration expressed at 0°C is 9.15% numerically higher than the identical physical stack gas expressed at 25°C (298.15 / 273.15 = 1.0915)."
+    },
+    {
+      "id": "superficial-gas-velocity",
+      "term": "Superficial Gas Velocity",
+      "symbol": "v_s",
+      "unit": "m/s (or fpm)",
+      "definition": "Actual volumetric exhaust gas flow rate divided by the empty internal cross-sectional area of the scrubber tower (v_s = Q_actual / A_tower).",
+      "note": "Conservative counter-current packed-bed design window is 1.5–2.0 m/s (300–400 fpm). Velocities >2.5 m/s risk hydraulic flooding and severe droplet entrainment."
+    },
+    {
+      "id": "lg-ratio",
+      "term": "Liquid-to-Gas Ratio",
+      "symbol": "L/G",
+      "unit": "L/m³ (or gpm / 1,000 CFM)",
+      "definition": "Recirculating scrubbing liquor volumetric flow rate divided by the actual volumetric gas flow rate passing through the packed column.",
+      "note": "Typical packed-bed acid-gas scrubbers run 1.5–3.0 L/m³ (11–22 gpm per 1,000 CFM); inadequate L/G causes dry channeling and poor mass transfer."
+    },
+    {
+      "id": "flooding-velocity",
+      "term": "Hydraulic Flooding Velocity",
+      "symbol": "v_flood",
+      "unit": "m/s",
+      "definition": "Upper superficial gas velocity at which upward gas shear prevents descending scrubbing liquid from draining through packing voids, causing exponential pressure-drop spikes and liquid carryover.",
+      "note": "Industrial packed scrubbers should be sized at <=65–70% of v_flood using the Eckert GPDC correlation (see companion library OpenAbatement)."
+    },
+    {
+      "id": "ntu-htu",
+      "term": "Number & Height of Transfer Units",
+      "symbol": "NTU / HTU",
+      "unit": "dimensionless / m",
+      "definition": "Mass-transfer design parameters where packed bed height Z = NTU × HTU. NTU reflects required removal difficulty (e.g., 99% removal ≈ 4.6 NTU for rapid irreversible absorption), while HTU reflects packing efficiency and gas-liquid kinetics.",
+      "note": "Detailed NTU/HTU calculations by gas-reagent pair and packing type are implemented in the companion OpenAbatement Python library."
+    },
+    {
+      "id": "ebrt",
+      "term": "Empty-Bed Residence Time",
+      "symbol": "EBRT",
+      "unit": "s",
+      "definition": "Packing bed depth divided by superficial gas velocity (EBRT = Z / v_s), indicating nominal gas contact time inside the mass-transfer zone.",
+      "note": "Fast-absorbing HCl typically requires 1.0–1.5 s EBRT; slower-reacting SO2, H2S, or strict <=5 mg/Nm³ targets require 2.0–3.5 s across multiple stages."
+    },
+    {
+      "id": "adiabatic-quench",
+      "term": "Adiabatic Saturation Quench Zone",
+      "symbol": "T_sat",
+      "unit": "°C (°F)",
+      "definition": "Dedicated high-temperature inlet spray chamber that cools hot dry process gases (>60°C) down to their adiabatic saturation temperature (typically 40–55°C) via rapid water evaporation before gas enters thermoplastic PP-H packing.",
+      "note": "Must be constructed of PVDF, PTFE-lined FRP, or corrosion-resistant alloy with redundant pumps and an emergency blower-trip interlock."
+    },
+    {
+      "id": "bat-ael",
+      "term": "BAT-Associated Emission Level",
+      "symbol": "BAT-AEL",
+      "unit": "mg/Nm³ (0°C dry)",
+      "definition": "Legally binding range of stack emission concentrations established in European Union BAT Conclusions under the Industrial Emissions Directive (IED), such as Decision (EU) 2022/2427 (WGC) and Decision (EU) 2022/2110 (FMP).",
+      "note": "Under IED 2024/1785, Member State permitting authorities increasingly enforce values near the stricter lower bound of each BAT-AEL range."
+    },
+    {
+      "id": "orp-control",
+      "term": "Oxidation-Reduction Potential Control",
+      "symbol": "ORP",
+      "unit": "mV (vs. Ag/AgCl)",
+      "definition": "Continuous electrochemical measurement of oxidizing reagent concentration (e.g., NaOCl) in alkaline-oxidative scrubbers treating H2S, mercaptans, or cyanide.",
+      "note": "Maintaining ORP at +600 to +700 mV alongside pH 9.5–10.5 maximizes H2S oxidation while preventing excess chlorine (Cl2) stripping into the exhaust stack."
+    },
+    {
+      "id": "nh4cl-aerosol",
+      "term": "Ammonium Chloride White Salt Smoke",
+      "symbol": "NH4Cl(s)",
+      "unit": "µm (0.1–1.0 µm aerosol)",
+      "definition": "Sub-micron solid aerosol formed instantaneously in the gas phase whenever gaseous HCl and NH3 mix in a shared duct, hood, or scrubber tower.",
+      "note": "Because packed beds cannot capture sub-micron aerosols, HCl and NH3 exhausts must be physically segregated from hood to stack."
+    },
+    {
+      "id": "hf-glass-etching",
+      "term": "Hydrofluoric Acid Glass-Fiber Etching",
+      "symbol": "HF + SiO2 -> SiF4",
+      "unit": "Material Redline",
+      "definition": "Rapid chemical dissolution of silica-based glass reinforcing fibers inside FRP vessels, ceramic saddles, and borosilicate sight glasses upon contact with HF gas or liquid.",
+      "note": "Prohibits standard glass-fiber FRP shells in HF service; specify virgin PP-H, PVDF, or dual-laminate thermoplastic-lined vessels (verify in ChemResistDB)."
+    },
+    {
+      "id": "mist-eliminator",
+      "term": "Mist Eliminator (Demister)",
+      "symbol": "η_mist",
+      "unit": "% capture by droplet µm",
+      "definition": "Top-of-tower droplet separation assembly (chevron vanes, knitted mesh pads, or Brownian-diffusion fiber candles) preventing entrained scrubbing liquor and dissolved salts from escaping into the stack.",
+      "note": "Chevron baffles capture >15–20 µm droplets at low delta-P; knitted mesh captures >3–5 µm; fiber-bed candles are required for sub-micron H2SO4 mist."
+    },
+    {
+      "id": "pressure-units",
+      "term": "Static Pressure Drop Units",
+      "symbol": "ΔP",
+      "unit": "Pa / mm WC / in. WG",
+      "definition": "Total airflow resistance across quench nozzles, packing beds, support plates, and mist eliminators that the exhaust fan must overcome.",
+      "note": "Exact conversions: 1 mm WC = 9.80665 Pa = 0.03937 in. WG; 1 in. WG = 249.09 Pa = 25.4 mm WC. Typical 1-stage scrubber runs 900–1,400 Pa; 2-stage runs 1,500–2,200 Pa."
+    },
+    {
+      "id": "cumtr-hr",
+      "term": "Indian Industrial Airflow Unit",
+      "symbol": "cumtr/hr",
+      "unit": "m³/h (1:1 identical)",
+      "definition": "Abbreviation for 'cubic meters per hour' widely used in Indian EPC tenders, CPCB/SPCB Consent to Operate filings, and fan schedules.",
+      "note": "1 cumtr/hr = 1.0 m³/h = 0.58858 CFM. Always confirm whether stated at actual operating temperature (Am³/h) or normalized conditions (Nm³/h)."
+    },
+    {
+      "id": "40hq-envelope",
+      "term": "40HQ Container Door Clearance Envelope",
+      "symbol": "ISO 1AAA",
+      "unit": "2,340 W × 2,585 H × 12,032 L mm",
+      "definition": "Standard internal door aperture and cargo length of a 40-foot High Cube ISO dry shipping container governing single-piece export vessel dimensions.",
+      "note": "Allowing for flange projection, stiffeners, and timber skids, 2,200 mm shell ID (~24,000 m³/h) is the practical upper limit for single-piece 40HQ loading."
+    },
+    {
+      "id": "split-shell-flanged",
+      "term": "Bolted Flanged Split-Shell Scrubber",
+      "symbol": "Split-40HQ",
+      "unit": "OD >2,200 mm",
+      "definition": "Large-diameter scrubber (>2,200 mm ID) pre-fabricated in factory hydro-tested, CNC-drilled bolted flanged longitudinal halves or quadrants so it ships inside standard 40HQ containers rather than Open-Top or Flat-Rack equipment.",
+      "note": "Eliminates out-of-gauge freight surcharges (typically 2.2x–4.0x sea freight) and avoids field thermoplastic welding."
+    },
+    {
+      "id": "neshap-subpart-ccc",
+      "term": "US EPA NESHAP Subpart CCC",
+      "symbol": "40 CFR Part 63",
+      "unit": "ppmv / % control",
+      "definition": "US federal National Emission Standards for Hazardous Air Pollutants governing HCl steel pickling lines and acid regeneration plants.",
+      "note": "Caps existing lines at 18 ppmv HCl (or 97% control) and new continuous pickling lines at 6 ppmv HCl (or 99% control) at 20°C dry basis."
+    },
+    {
+      "id": "nessap",
+      "term": "National Emission Standards for Source Specific Air Pollutants",
+      "symbol": "NESSAP",
+      "unit": "mg/Ncm (25°C dry)",
+      "definition": "Stationary stack pollutant concentration limits codified in Table 2, Rule XXV of Philippines DENR Administrative Order No. 2000-81 under RA 8749.",
+      "note": "Validated through DENR-accredited third-party isokinetic Source Emission Testing using USEPA reference methods."
+    },
+    {
+      "id": "dilution-prohibition",
+      "term": "Regulatory Dilution Prohibition",
+      "symbol": "Anti-Circumvention",
+      "unit": "Legal Compliance Gate",
+      "definition": "Statutory ban on bleeding clean ambient air into an exhaust duct or stack solely to reduce measured pollutant concentration (mg/Nm³ or ppmv) without removing pollutant mass.",
+      "note": "Explicitly enforced under Malaysia CAR 2014 Reg. 14, US EPA 40 CFR 60.12, and EU IED permits."
+    },
+    {
+      "id": "cems-ocems",
+      "term": "Continuous Emission Monitoring System",
+      "symbol": "CEMS / OCEMS",
+      "unit": "Real-time telemetry",
+      "definition": "Automated stack gas analyzer suite continuously measuring pollutant concentration, flow, temperature, and O2, often linked directly to environmental regulator portals.",
+      "note": "Mandated for India's 17 highly polluting categories (OCEMS), Saudi NCEC/RCER large units, Malaysia CAR 2014 large combustion/incineration sources, Vietnam large stationary sources (MONRE), and EU IED stacks."
+    },
+    {
+      "id": "qcvn-19-20",
+      "term": "Vietnam QCVN 19:2024/BTNMT (Unifying QCVN 19:2009 & QCVN 20:2009)",
+      "symbol": "QCVN 19/20",
+      "unit": "mg/Nm³ (25°C dry)",
+      "definition": "Vietnam Ministry of Natural Resources and Environment (MONRE) national technical regulation on industrial air emissions (Circular 45/2024/TT-BTNMT, effective July 1, 2025), unifying legacy inorganic (QCVN 19:2009) and organic/VOC (QCVN 20:2009) standards into environmental-zoning Columns A, B, and C.",
+      "note": "New/expanded projects must meet QCVN 19:2024 immediately; pre-July 2025 existing facilities have a statutory transition window until December 31, 2031 (mandatory compliance January 1, 2032)."
+    },
+    {
+      "id": "kp-kv-multipliers",
+      "term": "Vietnam MONRE Kp & Kv Adjustment Multipliers",
+      "symbol": "Cmax = C × Kp × Kv",
+      "unit": "Dimensionless factors",
+      "definition": "Statutory flow-capacity (Kp) and geographical area-zoning (Kv) multipliers applied to baseline stack concentration C to determine maximum allowable concentration Cmax in Vietnam industrial air emission regulations.",
+      "note": "Under QCVN 19:2009 Tables 2–3: Kp = 1.0 (<=20,000 m³/h), 0.9 (20,000–100,000 m³/h), 0.8 (>100,000 m³/h); Kv = 0.6 (Special/Class-I urban or protected zones), 0.8 (Class II–IV urban / Class-I suburbs), 1.0 (Industrial Zones), 1.2 (rural), 1.4 (mountainous)."
+    }
+  ]
+}

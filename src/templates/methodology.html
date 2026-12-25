@@ -1,0 +1,240 @@
+<header class="page-header">
+  <div class="container">
+    <div class="subhero-row">
+      <div class="subhero-main">
+        <span class="section-kicker">Methodology, Sources &amp; Open Data Governance</span>
+        <h1>{{PAGE_HEADING}}</h1>
+        <div class="doc-meta-strip">
+          <span>Maintainer: <strong>{{PUBLISHER_NAME}}</strong></span>
+          <span>Parent Org: <strong>{{PARENT_ORG_NAME}}</strong></span>
+          <span>Last Reviewed: <time datetime="{{LAST_UPDATED}}">{{LAST_UPDATED}}</time></span>
+          <span>License: <a href="{{LICENSE_URL}}" rel="license noopener">{{LICENSE_NAME}}</a></span>
+        </div>
+      </div>
+
+      <div class="subhero-actions no-print">
+        <a class="btn btn-sm btn-teal" href="{{MARKDOWN_ALT_URL}}" type="text/markdown">Markdown Twin (.md)</a>
+        <a class="btn btn-sm" href="{{BASE_PATH}}/CITATION.cff">CITATION.cff</a>
+        <a class="btn btn-sm" href="{{REPO_URL}}" rel="noopener">GitHub Repo</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="container" style="padding-top:1.25rem;">
+  <section class="geo-answer-box" aria-label="Methodology direct summary">
+    <div class="geo-answer-label">
+      <span>Methodology Direct Summary</span>
+      <span class="badge badge-info">Transparent Engineering Basis</span>
+    </div>
+    <p class="geo-answer-text">{{DIRECT_ANSWER_TEXT}}</p>
+  </section>
+
+  <div class="doc-utility-bar no-print" aria-label="Document citation and machine-readable links">
+    <div class="citation-toolbar" role="group" aria-label="Copy citation format">
+      <span class="toolbar-label">Cite Methodology:</span>
+      <button type="button" class="btn btn-sm" data-copy-citation="apa">APA</button>
+      <button type="button" class="btn btn-sm" data-copy-citation="ieee">IEEE</button>
+      <button type="button" class="btn btn-sm" data-copy-citation="bibtex">BibTeX</button>
+      <button type="button" class="btn btn-sm" data-copy-citation="markdown">Markdown</button>
+    </div>
+    <div class="md-twin-group">
+      <a class="btn btn-sm btn-teal" href="{{MARKDOWN_ALT_URL}}" type="text/markdown">View as Markdown for AI Agents</a>
+      <button type="button" class="btn btn-sm" data-print-page>Print A4 PDF</button>
+      <span class="sr-only">Canonical: {{CANONICAL_URL}}</span>
+    </div>
+  </div>
+</div>
+
+<section class="section" aria-labelledby="sizing-basis-heading">
+  <div class="container">
+    <span class="section-kicker">Deterministic Screening Equations</span>
+    <h2 id="sizing-basis-heading" style="margin-top:0;border:0;padding:0;">Hydraulic Sizing, Unit Conversion &amp; Safety Gate Basis</h2>
+
+    <div class="card-grid-2" style="margin-top:1.25rem;">
+      <article class="card">
+        <div class="card-meta">
+          <span class="badge badge-info">HYDRAULICS</span>
+          <span>Anti-Flooding Conservative Basis</span>
+        </div>
+        <h3 class="card-title">Superficial Gas Velocity &amp; Tower Diameter</h3>
+        <p class="card-excerpt">
+          Preliminary tower cross-sectional sizing uses a conservative superficial gas velocity range of
+          <code>V<sub>s</sub> = 1.5–2.0 m/s</code> (default screening baseline <code>1.75 m/s</code>) to stay safely below
+          packed-bed liquid flooding limits:
+        </p>
+        <pre><code>Q_m3s = Q_m3h / 3600
+D_m   = sqrt( (4 * Q_m3s) / (pi * Vs) )</code></pre>
+        <p style="font-size:0.86rem;margin-bottom:0;">
+          Airflow normalization accepts metric <code>m&sup3;/h</code>, imperial <code>CFM</code> (<code>1 CFM = 1.699 m&sup3;/h</code>),
+          and Indian industrial <code>cumtr/hr</code> (<code>1 cumtr/hr = 1 m&sup3;/h</code>).
+        </p>
+      </article>
+
+      <article class="card">
+        <div class="card-meta">
+          <span class="badge badge-warn">NORMALIZATION</span>
+          <span>Dry Basis · Reference Temp</span>
+        </div>
+        <h3 class="card-title">Regional Stack Limit Reference Basis</h3>
+        <p class="card-excerpt">
+          Regulatory agencies define Normal/Standard cubic meters across three distinct temperature bases (dry gas, <code>101.325 kPa</code>):
+          <code>0&deg;C (273.15 K)</code> in EU IED &amp; Malaysia DOE CAR 2014;
+          <code>20&deg;C (293.15 K / 68&deg;F, dscm)</code> under US EPA 40 CFR 60/63; and
+          <code>25&deg;C (298.15 K)</code> in India CPCB, Saudi NCEC/RCER, UAE MOCCAE, Indonesia KLHK, Thailand PCD/DIW, Philippines DENR, and Vietnam MONRE QCVN 19/20
+          (a 9.15% volumetric concentration shift between 0&deg;C and 25&deg;C). All ten regional entries preserve their native agency authority, standard code, and reference basis explicitly.
+        </p>
+        <p style="font-size:0.86rem;margin-bottom:0;">
+          Where permits tighten to <code>&le;5 mg/Nm&sup3;</code> (or <code>&le;1 ppm</code> NH&#8323;), single-stage scrubbers are flagged
+          for upgrade to 2-stage or 3-stage absorption with automated pH/ORP dosing.
+        </p>
+      </article>
+
+      <article class="card">
+        <div class="card-meta">
+          <span class="badge badge-danger">SAFETY GATES</span>
+          <span>5 Deterministic Interlocks</span>
+        </div>
+        <h3 class="card-title">Material, Thermal &amp; Stream Segregation Rules</h3>
+        <ul style="margin:0;padding-left:1.2rem;font-size:0.9rem;">
+          <li><strong>&gt;60&deg;C Gas Temp:</strong> Flags Virgin PP-H thermal softening; mandates upstream quench or PVDF/CPVC/FRP.</li>
+          <li><strong>HF Gas Present:</strong> Prohibits glass-fiber FRP and ceramic media; mandates thermoplastic PP-H/PVDF.</li>
+          <li><strong>HCl + NH&#8323; Mix:</strong> Prohibits common ducting due to sub-micron NH&#8324;Cl salt-fume plugging.</li>
+          <li><strong>Acid + Cyanide:</strong> Flags fatal HCN generation hazard; enforces segregated alkaline scrubbing.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <div class="card-meta">
+          <span class="badge badge-ok">EXPORT LOGISTICS</span>
+          <span>ISO 40HQ Geometry</span>
+        </div>
+        <h3 class="card-title">2.20 m Containerization Cutoff</h3>
+        <p class="card-excerpt">
+          Standard ISO 40ft High-Cube containers provide a <code>2.34 m W &times; 2.58 m H</code> rear door opening. Allowing
+          <code>~140 mm</code> for recessed flange/skid clearances sets the practical single-piece monolithic shell cutoff at
+          <code>&Oslash; &le; 2.20 m</code>. Larger calculated diameters trigger bolted flanged split-shell or dual-tower recommendations.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section-surface" aria-labelledby="governance-heading">
+  <div class="container">
+    <span class="section-kicker">Attribution, Licensing &amp; Scope Boundaries</span>
+    <h2 id="governance-heading" style="margin-top:0;border:0;padding:0;">Registry Governance &amp; Engineering Consultation</h2>
+
+    <div class="card" style="margin-top:1.25rem;">
+      <dl class="geo-meta-dl" style="margin-top:0;padding-top:0;border-top:0;">
+        <div>
+          <dt>Maintaining Division</dt>
+          <dd>{{PUBLISHER_NAME}}</dd>
+        </div>
+        <div>
+          <dt>Parent Organization</dt>
+          <dd>{{PARENT_ORG_NAME}}</dd>
+        </div>
+        <div>
+          <dt>Open Data License</dt>
+          <dd><a href="{{LICENSE_URL}}" rel="license noopener">{{LICENSE_NAME}}</a></dd>
+        </div>
+        <div>
+          <dt>Last Verification Date</dt>
+          <dd><time datetime="{{LAST_UPDATED}}">{{LAST_UPDATED}}</time></dd>
+        </div>
+        <div>
+          <dt>Public Repository</dt>
+          <dd><a href="{{REPO_URL}}" rel="noopener">GitHub Source &amp; Issues</a></dd>
+        </div>
+      </dl>
+
+      <div class="screener-handoff" style="margin-top:1rem;">
+        <p>
+          <strong>Site-Specific Permit &amp; Tender Review:</strong> This public registry is intentionally non-commercial and vendor-neutral
+          for screening. For project-specific mass-transfer verification, CFD/hydraulic guarantees, or stamped GA drawings, contact the engineering division directly.
+        </p>
+        <a class="btn btn-primary" href="{{RFQ_HANDOFF_URL}}" target="_blank" rel="noopener">
+          Submit Engineering Inquiry &rarr;
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="manufacturing-footprint" class="section" aria-labelledby="footprint-heading">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="section-kicker">Verified Publisher Provenance &amp; Factory Evidence</span>
+        <h2 id="footprint-heading">Verified Global Manufacturing Footprint &amp; Factory Evidence</h2>
+      </div>
+      <span class="badge badge-ok">Direct OEM · Audited Scope</span>
+    </div>
+    <p class="section-lead">
+      Factual corporate and production provenance distinguishing the Shenzhen R&amp;D and international sales headquarters
+      from 4 major China production bases, 30+ domestic subsidiary factories, 2 Vietnam overseas branches (Bac Giang &amp; Ho Chi Minh City),
+      quality certifications, and in-house FAT inspection records.
+    </p>
+
+    <div class="footprint-slot">
+      {{MANUFACTURING_FOOTPRINT_HTML}}
+    </div>
+
+    <div id="factory-evidence-gallery" class="media-gallery-block">
+      <div class="section-header" style="margin-bottom:1rem;">
+        <div>
+          <span class="section-kicker">Local Static WebP Evidence (Zero External Hotlinks)</span>
+          <h3 style="margin:0;">In-House Fabrication, Extrusion Welding &amp; Hydrostatic FAT Gallery</h3>
+        </div>
+        <span class="badge badge-neutral">8 Verified Workshop &amp; FAT Photos</span>
+      </div>
+      <div class="media-gallery-slot media-gallery-full">
+        {{VERIFIED_MEDIA_GALLERY_HTML}}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-surface" aria-labelledby="meth-companion-heading">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="section-kicker">Ecosystem Separation</span>
+        <h2 id="meth-companion-heading">Companion Open-Source Engineering Tools</h2>
+      </div>
+    </div>
+    <div class="card-grid-2">
+      {{COMPANION_TOOLS_CARDS_HTML}}
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="meth-api-heading">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="section-kicker">Open Data Interfaces</span>
+        <h2 id="meth-api-heading">Machine-Readable API &amp; AI Crawler Endpoints</h2>
+      </div>
+      <a class="btn btn-sm btn-teal" href="{{BASE_PATH}}/llms.txt">Open llms.txt</a>
+    </div>
+    <div class="spec-table-wrap" tabindex="0" role="region" aria-label="Machine-readable static data endpoints">
+      {{API_ENDPOINTS_TABLE_HTML}}
+    </div>
+  </div>
+</section>
+
+<section id="methodology-glossary" class="section section-surface" aria-labelledby="meth-glossary-heading">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="section-kicker">Reference Terminology</span>
+        <h2 id="meth-glossary-heading">Standard Symbols, Units &amp; Definitions</h2>
+      </div>
+    </div>
+    <div class="glossary-wrap">
+      {{GLOSSARY_DL_HTML}}
+    </div>
+  </div>
+</section>

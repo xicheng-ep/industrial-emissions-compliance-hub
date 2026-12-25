@@ -1,0 +1,135 @@
+name: Deploy GEO Hub to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      deploy_mode:
+        description: "Deployment mode override (auto = use config/site.config.json)"
+        required: false
+        default: "auto"
+        type: choice
+        options:
+          - auto
+          - ghpages
+          - cname
+      preset:
+        description: "Optional division preset (air-emissions, pickling-tank, xicheng-lab, plastic-xc)"
+        required: false
+        default: ""
+        type: string
+
+# Minimal GitHub token permissions required for GitHub Pages OIDC deployment
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Allow only one concurrent production deployment; never cancel an in-progress deploy
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build & GEO Audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Build static GEO hub
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+          DEPLOY_MODE_INPUT: ${{ inputs.deploy_mode || 'auto' }}
+          PRESET_INPUT: ${{ inputs.preset || '' }}
+        run: |
+          set -euo pipefail
+          ARGS=()
+          if [ "$DEPLOY_MODE_INPUT" != "auto" ] && [ -n "$DEPLOY_MODE_INPUT" ]; then
+            ARGS+=("--mode=${DEPLOY_MODE_INPUT}")
+          fi
+          if [ -n "$PRESET_INPUT" ]; then
+            ARGS+=("--preset=${PRESET_INPUT}")
+          fi
+
+          if [ "${#ARGS[@]}" -eq 0 ]; then
+            npm run build
+          else
+            node scripts/build.mjs "${ARGS[@]}"
+          fi
+
+          # Ensure IndexNow verification key file exists in dist/ when secret is configured
+          if [ -n "${INDEXNOW_KEY:-}" ]; then
+            if printf '%s' "$INDEXNOW_KEY" | grep -Eq '^[a-zA-Z0-9-]{8,128}$'; then
+              if [ ! -f "dist/${INDEXNOW_KEY}.txt" ]; then
+                printf '%s\n' "$INDEXNOW_KEY" > "dist/${INDEXNOW_KEY}.txt"
+                echo "Generated IndexNow key verification file in dist/."
+              fi
+            else
+              echo "::warning::INDEXNOW_KEY secret does not match [a-zA-Z0-9-]{8,128}; skipped key file."
+            fi
+          fi
+
+      - name: Run GEO & Redline Self-Check
+        env:
+          DEPLOY_MODE_INPUT: ${{ inputs.deploy_mode || 'auto' }}
+          PRESET_INPUT: ${{ inputs.preset || '' }}
+        run: |
+          set -euo pipefail
+          ARGS=()
+          if [ "$DEPLOY_MODE_INPUT" != "auto" ] && [ -n "$DEPLOY_MODE_INPUT" ]; then
+            ARGS+=("--mode=${DEPLOY_MODE_INPUT}")
+          fi
+          if [ -n "$PRESET_INPUT" ]; then
+            ARGS+=("--preset=${PRESET_INPUT}")
+          fi
+
+          if [ "${#ARGS[@]}" -eq 0 ]; then
+            npm run check
+          else
+            node scripts/geo-self-check.mjs "${ARGS[@]}"
+          fi
+
+      - name: Preview IndexNow payload (dry-run)
+        run: npm run indexnow:dry
+
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: ./dist
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy static site to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+  indexnow:
+    name: Trigger IndexNow Ping (Optional)
+    needs: deploy
+    uses: ./.github/workflows/indexnow-ping.yml
+    with:
+      deploy_mode: ${{ inputs.deploy_mode || 'auto' }}
+      preset: ${{ inputs.preset || '' }}
+      dry_run: false
+      propagation_delay_seconds: 15
+      non_blocking: true
+    secrets:
+      INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}

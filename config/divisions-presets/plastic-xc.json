@@ -1,0 +1,44 @@
+{
+  "github": {
+    "org": "xicheng02310-wq",
+    "repo": "thermoplastic-fabrication-standards-hub"
+  },
+  "customDomain": "data.plastic-xc.com",
+  "site": {
+    "id": "plastic-xc",
+    "name": "Industrial Thermoplastic Fabrication & DVS Welding Standards Hub",
+    "shortName": "Plastic-XC Reference Hub",
+    "eyebrow": "Open Thermoplastic Sheet & Corrosion Engineering Registry",
+    "tagline": "PP-H, PVC, CPVC, and PVDF Welding Tolerances, Thermal Expansion Allowances, and Chemical-Process Equipment QA",
+    "description": "Open engineering handbook for corrosion-resistant thermoplastic equipment fabrication: DVS 2207 extrusion and butt-fusion parameters, thermal expansion compensation for PP-H/PVC/PVDF, spark-test weld verification, and material selection boundaries for corrosive industrial gas and liquid handling.",
+    "directAnswer": "Industrial thermoplastic process equipment fabricated from virgin PP-H, CPVC, or PVDF depends on DVS 2207 qualified extrusion and hot-plate butt welding, strict operating temperature derating (60°C limit for standard PP vs higher ratings for CPVC/PVDF), UV stabilization for outdoor installations, and 100% high-voltage spark testing on critical chemical seams.",
+    "theme": {
+      "accentColor": "#334155",
+      "accentSecondary": "#b45309"
+    }
+  },
+  "publisher": {
+    "name": "Plastic-XC Fabrication Division",
+    "divisionDomain": "https://plastic-xc.com",
+    "rfqUrl": "https://plastic-xc.com/contact-us/",
+    "email": "xicheng023@outlook.com"
+  },
+  "screenerDefaults": {
+    "region": "EU",
+    "gas": "H2SO4",
+    "flow": 12000,
+    "unit": "m3h",
+    "tempC": 65,
+    "concentrationTier": "medium"
+  },
+  "citation": {
+    "title": "Industrial Thermoplastic Fabrication & Corrosion Engineering Reference",
+    "keywords": [
+      "DVS 2207 thermoplastic welding",
+      "virgin PP-H fabrication",
+      "PVDF chemical equipment",
+      "CPVC thermal derating",
+      "industrial plastic corrosion standards"
+    ]
+  }
+}

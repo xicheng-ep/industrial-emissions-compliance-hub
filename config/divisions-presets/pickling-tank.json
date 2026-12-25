@@ -1,0 +1,45 @@
+{
+  "github": {
+    "org": "xicheng02310-wq",
+    "repo": "pickling-tank-engineering-hub"
+  },
+  "customDomain": "specs.pickling-tank.com",
+  "site": {
+    "id": "pickling-tank",
+    "name": "Industrial Acid Pickling Tank & Thermoplastic Vessel Reference Hub",
+    "shortName": "Pickling-Tank Reference Hub",
+    "eyebrow": "Open Surface-Treatment & Acid Tank Engineering Registry",
+    "tagline": "DVS 2205 Structural Wall Sizing, HCl/HF/H2SO4 Bath Containment Limits, and Fume Capture Standards",
+    "description": "Open engineering reference for industrial steel pickling, hot-dip galvanizing, and anodizing tanks: PP-H and PVDF thermal creep limits, steel-reinforced bund sizing, acid-fume lip-hood exhaust compliance across ten global jurisdictions, and containerized tank export engineering.",
+    "directAnswer": "Industrial acid pickling tanks holding HCl, H2SO4, or mixed HNO3/HF baths require thermoplastic wall calculations per DVS 2205 accounting for bath temperature (PP-H derating above 60°C vs PVDF up to 110°C), chemical creep factors, steel frame reinforcement, and side-draft fume capture aligned with regional stack emission standards.",
+    "theme": {
+      "accentColor": "#1d4ed8",
+      "accentSecondary": "#c2410c"
+    }
+  },
+  "publisher": {
+    "name": "Pickling-Tank Engineering Division",
+    "divisionDomain": "https://pickling-tank.com",
+    "rfqUrl": "https://pickling-tank.com/request-a-quote/",
+    "email": "xicheng023@outlook.com"
+  },
+  "screenerDefaults": {
+    "region": "IN",
+    "gas": "HCl",
+    "flow": 20000,
+    "unit": "m3h",
+    "tempC": 55,
+    "concentrationTier": "high"
+  },
+  "citation": {
+    "title": "Industrial Acid Pickling Tank & Fume Compliance Engineering Reference",
+    "keywords": [
+      "acid pickling tank",
+      "DVS 2205 thermoplastic vessel",
+      "PP-H tank engineering",
+      "PVDF acid bath",
+      "galvanizing fume capture",
+      "HCl pickling emissions"
+    ]
+  }
+}

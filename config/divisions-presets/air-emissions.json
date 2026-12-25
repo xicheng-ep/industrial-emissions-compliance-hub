@@ -1,0 +1,44 @@
+{
+  "github": {
+    "org": "xicheng02310-wq",
+    "repo": "industrial-emissions-compliance-hub"
+  },
+  "customDomain": "standards.air-emissions.com",
+  "site": {
+    "id": "air-emissions",
+    "name": "Industrial Emissions Compliance & Scrubber Reference Hub",
+    "shortName": "Air-Emissions Reference Hub",
+    "eyebrow": "Open Industrial Air-Pollution Engineering Registry",
+    "tagline": "Ten-Region Acid-Gas & VOC Stack Emission Limits, Wet Scrubber Design Boundaries, and EPC Specification Benchmarks",
+    "description": "Open-access industrial engineering reference compiling ten-region stack emission limits (CPCB, NCEC/RCER, MOCCAE, DOE, KLHK, PCD, DENR, MONRE QCVN 19/20, EU IED, US EPA), wet scrubber thermal and chemical safety limits, 40HQ containerization thresholds, and EPC technical bid audit rubrics.",
+    "theme": {
+      "accentColor": "#0f4c81",
+      "accentSecondary": "#b45309"
+    }
+  },
+  "publisher": {
+    "name": "Air-Emissions Engineering Division",
+    "divisionDomain": "https://air-emissions.com",
+    "rfqUrl": "https://air-emissions.com/fast-quote/",
+    "email": "xicheng023@outlook.com"
+  },
+  "screenerDefaults": {
+    "region": "IN",
+    "gas": "HCl",
+    "flow": 15000,
+    "unit": "m3h",
+    "tempC": 45,
+    "concentrationTier": "medium"
+  },
+  "citation": {
+    "title": "Industrial Emissions Compliance & Wet Scrubber Engineering Reference Dataset",
+    "keywords": [
+      "industrial air pollution control",
+      "wet scrubber engineering",
+      "acid gas emission standards",
+      "HCl scrubbing",
+      "HF material compatibility",
+      "40HQ containerized scrubber"
+    ]
+  }
+}

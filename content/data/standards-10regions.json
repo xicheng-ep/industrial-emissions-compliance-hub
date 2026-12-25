@@ -1,0 +1,698 @@
+{
+  "datasetVersion": "1.1.0",
+  "lastVerified": "2026-12-25",
+  "disclaimer": "Engineering screening reference compiled from national regulatory frameworks across ten major industrial jurisdictions (India, Saudi Arabia, UAE, Malaysia, Indonesia, Thailand, Philippines, Vietnam, European Union, and United States). Final legally binding stack limits depend on industrial sector classification, facility age (existing vs. new), fuel vs. non-combustion process category, oxygen correction basis, regional multipliers (e.g., Vietnam Kp x Kv), and site-specific Environmental Permit to Operate (EPO / CTO / ECC / GPMT / IED Permit). Always verify against the prevailing official gazette and local authority permit before finalizing APCD guarantees.",
+  "gases": ["HCl", "NH3", "HF", "SO2", "H2SO4", "H2S", "VOC"],
+  "regions": [
+    {
+      "code": "IN",
+      "region": "India",
+      "authority": "Central Pollution Control Board (CPCB) & State Pollution Control Boards (SPCBs) under MoEFCC",
+      "framework": "Environment (Protection) Rules, 1986 — Schedule VI (Part D General Standards) & Schedule I (Industry-Specific Standards)",
+      "referenceConditions": "Dry gas, 1 atm (760 mmHg / 101.325 kPa); commonly reported at 25°C (298 K) ambient standard in Indian engineering practice (verify 0°C vs. 25°C and O2 correction in SPCB Consent to Operate)",
+      "commonFlowUnit": "cumtr/hr (m³/h), mm WC",
+      "sourceTitle": "CPCB Environment (Protection) Rules, 1986 — Schedule I & Schedule VI Part D",
+      "sourceUrl": "https://cpcb.nic.in/",
+      "permitNote": "Schedule VI Part D applies where no sector standard exists; Schedule I imposes tighter caps for 17 highly polluting sectors (e.g., pesticides, chemicals, pharma, fertilizers). SPCBs routinely tighten Consent to Operate (CTO) limits in critically polluted industrial clusters (CEPI areas) and mandate OCEMS.",
+      "limits": {
+        "HCl": {
+          "display": "35 mg/Nm³ (General); 20 mg/Nm³ (Pesticide/Chemical)",
+          "numericMgNm3": 35,
+          "numericPpm": 23.5,
+          "strictFlag": false,
+          "basis": "Schedule VI Part D Item 6 (35 mg/Nm³ general); Schedule I Entry 40 (20 mg/Nm³ pesticide manufacturing)",
+          "note": "Covers hydrochloric acid vapour and mist. State SPCBs in Gujarat (GPCB) and Maharashtra (MPCB) frequently specify <=20 mg/Nm³ in CTOs for chemical and pickling plants."
+        },
+        "NH3": {
+          "display": "30 mg/Nm³ (Pesticide/Chemical sector benchmark)",
+          "numericMgNm3": 30,
+          "numericPpm": 43.1,
+          "strictFlag": false,
+          "basis": "Schedule I (Industry-Specific Standards, e.g., Pesticide / Fertilizer manufacturing)",
+          "note": "No flat generic Schedule VI concentration cap; regulated via Schedule I sector entries and SPCB odor/process CTO conditions."
+        },
+        "HF": {
+          "display": "25 mg/Nm³ (General Total Fluoride); sector tighter",
+          "numericMgNm3": 25,
+          "numericPpm": 30.6,
+          "strictFlag": false,
+          "basis": "Schedule VI Part D Item 2 (Total Fluoride as F); tighter limits apply to aluminum/phosphatic fertilizer under Schedule I",
+          "note": "Glass-fiber FRP is chemically attacked by HF; specify virgin PP-H, PVDF, or thermoplastic-lined scrubbers regardless of stack limit."
+        },
+        "SO2": {
+          "display": "Stack-height rule H = 14(Q)^0.3 (General); sector caps in Schedule I",
+          "numericMgNm3": 100,
+          "numericPpm": 38.2,
+          "strictFlag": false,
+          "basis": "Schedule VI Part D stack dispersion formula (general); Schedule I thermal power/boiler/chemical sector limits (100–600 mg/Nm³ by plant class)",
+          "note": "Screening benchmark of 100 mg/Nm³ reflects strict new-plant Schedule I combustion/process targets; general non-listed units follow stack-height dispersion plus SPCB CTO caps."
+        },
+        "H2SO4": {
+          "display": "50 mg/Nm³ (Acid Mist, General)",
+          "numericMgNm3": 50,
+          "numericPpm": null,
+          "strictFlag": false,
+          "basis": "Schedule VI Part D Item 8 (Sulphuric acid mist)",
+          "note": "Sub-micron acid mist requires fiber-bed candle filters or high-efficiency multi-layer mesh/chevron demisters; simple packed towers cannot capture aerosols below 3 microns."
+        },
+        "H2S": {
+          "display": "5 mg/Nm³ (Chemical/Pesticide sector benchmark)",
+          "numericMgNm3": 5,
+          "numericPpm": 3.6,
+          "strictFlag": true,
+          "basis": "Schedule I (e.g., Pesticide manufacturing / chemical process vents; refinery/fiber have dedicated entries)",
+          "note": "Requires alkaline oxidative scrubbing (NaOH + NaOCl) with automated ORP and pH dosing to hold outlet <=5 mg/Nm³."
+        },
+        "VOC": {
+          "display": "20–150 mg/Nm³ (Pharma/Bulk Drug/Solvent CTO guidelines)",
+          "numericMgNm3": 20,
+          "numericPpm": null,
+          "strictFlag": false,
+          "basis": "CPCB sector guidelines for bulk drug, chemical, and solvent-recovery vents (halogenated/toxic vs. non-halogenated)",
+          "note": "Water-insoluble VOCs cannot be removed by standard aqueous wet scrubbers; use activated carbon adsorption, condensation, or thermal oxidation downstream of acid scrubbing."
+        }
+      }
+    },
+    {
+      "code": "SA",
+      "region": "Saudi Arabia",
+      "authority": "National Center for Environmental Compliance (NCEC) & Royal Commission for Jubail and Yanbu (RCJY)",
+      "framework": "Executive Regulation for Air Quality (Royal Decree M/165, Appendices 3 & 4) & RCER-2015 / RCER-2025 (Table 2B)",
+      "referenceConditions": "Dry gas, 1 atm (760 mmHg); 25°C under RCER Vol I ambient/general standards or 20°C (dscm) where US EPA test methods are stipulated in the facility EPO",
+      "commonFlowUnit": "Nm³/h & m³/h (Pa / mbar)",
+      "sourceTitle": "NCEC Executive Regulation for Air Quality & RCJY RCER-2015 / RCER-2025",
+      "sourceUrl": "https://ncec.gov.sa/",
+      "permitNote": "Industrial cities (Jubail, Yanbu, Ras Al-Khair, Jazan) enforce RCJY RCER-2015/2025 alongside NCEC national standards. Note that Arabic statutory text prevails and clean natural-gas-fired combustion sources are exempted from HCl/HF caps. High-capacity stacks require NCEC/RCJY-linked CEMS.",
+      "limits": {
+        "HCl": {
+          "display": "10 mg/dscm (Thermal/Process benchmark under RCER Table 2B / NCEC)",
+          "numericMgNm3": 10,
+          "numericPpm": 6.6,
+          "strictFlag": false,
+          "basis": "RCER-2015 Table 2B (thermal/hazardous waste & acid process units) & NCEC Executive Regulation Appendix 3/4",
+          "note": "High desert ambient temperatures (45–50°C summer) reduce evaporative cooling margin and elevate scrubber sump temperatures; verify PP-H thermal derating."
+        },
+        "NH3": {
+          "display": "5 ppmv (SCR slip) / 30 mg/Nm³ (General chemical process EPO)",
+          "numericMgNm3": 30,
+          "numericPpm": 43.1,
+          "strictFlag": false,
+          "basis": "RCER Table 2B (<=5 ppmv ammonia slip for SCR units) & sector-specific petrochemical/fertilizer EPO limits",
+          "note": "Use acid-side scrubbing (dilute H2SO4 at pH 2–4) for ammonia process vents; strictly segregate from HCl streams."
+        },
+        "HF": {
+          "display": "1 mg/dscm (Strict thermal/process benchmark under RCER Table 2B)",
+          "numericMgNm3": 1,
+          "numericPpm": 1.2,
+          "strictFlag": true,
+          "basis": "RCER-2015 Table 2B (Serial 20/21 & fluoride-bearing industrial sources)",
+          "note": "Sub-2 mg/Nm³ HF target triggers multi-stage alkaline scrubbing with virgin PP-H or PVDF internals (zero exposed glass fiber)."
+        },
+        "SO2": {
+          "display": "340 ng/J (0.8 lb/MMBtu) utility combustion; sector mg/Nm³ in EPO",
+          "numericMgNm3": 500,
+          "numericPpm": 190.9,
+          "strictFlag": false,
+          "basis": "NCEC Appendix 4 / RCER Table 2B combustion & sulfur recovery standards",
+          "note": "Claus SRUs and oil-fired boilers have dedicated sulfur recovery efficiency or heat-input caps; confirm site EPO concentration basis and O2 correction."
+        },
+        "H2SO4": {
+          "display": "Production-rate cap (g/t 100% acid) + <=10% opacity / EPO mist limit",
+          "numericMgNm3": 35,
+          "numericPpm": null,
+          "strictFlag": false,
+          "basis": "NCEC Appendix 4 & RCER acid manufacturing / metallurgical standards",
+          "note": "35 mg/Nm³ is a conservative EPC design target for mist-eliminator sizing where site EPO does not specify a mass-per-ton limit."
+        },
+        "H2S": {
+          "display": "5 mg/Nm³ (Process waste-gas benchmark; SRU/flare rules separate)",
+          "numericMgNm3": 5,
+          "numericPpm": 3.6,
+          "strictFlag": true,
+          "basis": "RCER / NCEC sour-gas, refinery, and STP odor/process vent permits",
+          "note": "Wastewater lift stations and sour chemical vents commonly use 2-stage caustic/hypochlorite scrubbers with ORP control (+600 to +700 mV)."
+        },
+        "VOC": {
+          "display": "20–150 mg/Nm³ as Total Carbon (by toxicity/mass flow class)",
+          "numericMgNm3": 20,
+          "numericPpm": null,
+          "strictFlag": false,
+          "basis": "NCEC Appendix 3/4 & RCER petrochemical storage/process vent standards",
+          "note": "20 mg/Nm³ applies to stricter hazardous/uncontrolled vents; pair vapor recovery or carbon polishing downstream of wet scrubbing."
+        }
+      }
+    },
+    {
+      "code": "AE",
+      "region": "United Arab Emirates",
+      "authority": "Ministry of Climate Change and Environment (MOCCAE), EAD (Abu Dhabi), & Dubai Municipality",
+      "framework": "UAE Cabinet Resolution No. 12 of 2006 (Regulation Concerning Protection of Air from Pollution, Annex 1 & Annex 2)",
+      "referenceConditions": "Dry gas at 25°C (298.15 K) and 760 mmHg (1 atm / 101.325 kPa); daily average for CEMS or 60-min to 8-hr periodic stack test",
+      "commonFlowUnit": "Nm³/h & m³/h (Pa / mbar)",
+      "sourceTitle": "UAE Cabinet Resolution No. 12 of 2006 — Annex 1 & Annex 2 Stationary Source Limits",
+      "sourceUrl": "https://www.moccae.gov.ae/",
+      "permitNote": "Cabinet Resolution No. 12 of 2006 establishes the federal baseline. Emirate-level regulators (EAD in Abu Dhabi, Dubai Municipality, PCFC/Trakhees in JAFZA) frequently incorporate additional parameters (NH3, H2S, H2SO4 mist) and stricter limits into site environmental permits.",
+      "limits": {
+        "HCl": {
+          "display": "20 mg/Nm³ (General Stationary Sources, Annex 1)",
+          "numericMgNm3": 20,
+          "numericPpm": 13.4,
+          "strictFlag": false,
+          "basis": "Cabinet Resolution No. 12 of 2006, Annex 1 (Other Sources / General Industrial Processes)",
+          "note": "Achievable with a single-stage counter-current packed scrubber for low-to-medium inlets; high inlets (>1,000 mg/Nm³) warrant 2-stage design to hold margin during summer ambient peaks."
+        },
+        "NH3": {
+          "display": "Emirate/Site Permit (typically 10–30 mg/Nm³ in EAD/DM permits)",
+          "numericMgNm3": 20,
+          "numericPpm": 28.7,
+          "strictFlag": false,
+          "basis": "Not listed in federal Annex 1; regulated via EAD / Dubai Municipality environmental operating permits",
+          "note": "Screening benchmark 20 mg/Nm³ reflects typical local industrial permit conditions; confirm odor setback requirements near residential zones."
+        },
+        "HF": {
+          "display": "2 mg/Nm³ (All Sources, Annex 1); 20 mg/Nm³ (Material Producing)",
+          "numericMgNm3": 2,
+          "numericPpm": 2.4,
+          "strictFlag": true,
+          "basis": "Cabinet Resolution No. 12 of 2006, Annex 1 (Hydrogen Fluoride)",
+          "note": "Strict 2 mg/Nm³ cap for general sources requires 2-stage alkaline scrubbing and strictly prohibits glass-fiber FRP construction."
+        },
+        "SO2": {
+          "display": "500 mg/Nm³ (General Stationary Sources, Annex 1)",
+          "numericMgNm3": 500,
+          "numericPpm": 190.9,
+          "strictFlag": false,
+          "basis": "Cabinet Resolution No. 12 of 2006, Annex 1 & Annex 2 (fuel-specific tiers in Annex 2)",
+          "note": "Maintain alkaline sump pH 6.5–8.0 (controlled sodium bisulfite/sulfite regime) to prevent CaSO4 scaling if hard makeup water is used."
+        },
+        "H2SO4": {
+          "display": "Emirate/Site Permit (typical EPC design target <=25–35 mg/Nm³)",
+          "numericMgNm3": 35,
+          "numericPpm": null,
+          "strictFlag": false,
+          "basis": "Not explicitly listed in federal Annex 1; governed by local EAD / DM chemical & metal-finishing permit conditions",
+          "note": "Specify multi-stage chevron + mesh demister or fiber-bed mist collector for anodizing and acid pickling lines."
+        },
+        "H2S": {
+          "display": "Emirate/Site Permit (typical 5–10 mg/Nm³ for STP/industrial odor vents)",
+          "numericMgNm3": 5,
+          "numericPpm": 3.6,
+          "strictFlag": true,
+          "basis": "Not listed in federal Annex 1; enforced under EAD / DM / ADNOC odor and sour-vent permit limits",
+          "note": "Municipal STP and industrial odor control specifications in Dubai and Abu Dhabi routinely enforce <=1–5 ppmv H2S outlet."
+        },
+        "VOC": {
+          "display": "20 mg/Nm³ as Total Organic Carbon (TOC, Annex 1)",
+          "numericMgNm3": 20,
+          "numericPpm": null,
+          "strictFlag": false,
+          "basis": "Cabinet Resolution No. 12 of 2006, Annex 1 (All Sources, unburned hydrocarbons / TOC)",
+          "note": "Strict federal TOC cap requires carbon adsorption, biofiltration, or RTO for organic vapors; aqueous wet scrubbing only removes water-soluble polar VOCs."
+        }
+      }
+    },
+    {
+      "code": "MY",
+      "region": "Malaysia",
+      "authority": "Department of Environment (DOE / Jabatan Alam Sekitar)",
+      "framework": "Environmental Quality (Clean Air) Regulations 2014 — P.U.(A) 151/2014 (Second, Third & Fifth Schedules)",
+      "referenceConditions": "Dry gas at 0°C (273.15 K) and 1 atm (101.325 kPa), normalized to sector-specific reference O2 (e.g., 3% liquid/gas fuel, 6% solid fuel, 11% incineration; actual O2 for non-combustion process vents)",
+      "commonFlowUnit": "Nm³/h & m³/h (Pa / mm WG)",
+      "sourceTitle": "Malaysia Environmental Quality (Clean Air) Regulations 2014 (P.U.(A) 151/2014)",
+      "sourceUrl": "https://www.doe.gov.my/",
+      "permitNote": "Regulation 14 explicitly prohibits diluting exhaust gas with ambient air to meet concentration limits. Note that Malaysia normalizes Nm³ to 0°C (9.15% denser gas basis than 25°C ASEAN peers). Electronics/semiconductor fabs in Penang and Kulim frequently receive stricter DOE EIA/APCS approval conditions.",
+      "limits": {
+        "HCl": {
+          "display": "10 mg/Nm³ (Incinerators) / 100–200 mg/Nm³ (Large Boilers); 10–30 mg/Nm³ (Chemical/Fab APCS)",
+          "numericMgNm3": 30,
+          "numericPpm": 18.4,
+          "strictFlag": false,
+          "basis": "CAR 2014 Third Schedule (Activity A boilers, Activity I chemical, Activity K incinerators) & DOE APCS Guidance",
+          "note": "30 mg/Nm³ serves as a conservative chemical/electronics APCS screening baseline; waste incinerators must meet 10 mg/Nm³ (0°C, 11% O2)."
+        },
+        "NH3": {
+          "display": "Sector/APCS specific (5–50 mg/Nm³ across SCR slip & chemical plants)",
+          "numericMgNm3": 30,
+          "numericPpm": 39.5,
+          "strictFlag": false,
+          "basis": "CAR 2014 Third Schedule (inorganic chemical / SCR slip) & DOE site APCS approval conditions",
+          "note": "Segregate NH3 exhausts completely from HCl/HF manifolds in semiconductor and plating lines to avoid white NH4Cl/NH4F plume formation."
+        },
+        "HF": {
+          "display": "1–5 mg/Nm³ (Incinerators/Semiconductor APCS) / 15–30 mg/Nm³ (Power/Non-ferrous)",
+          "numericMgNm3": 5,
+          "numericPpm": 5.6,
+          "strictFlag": true,
+          "basis": "CAR 2014 Third Schedule (Activity A, non-ferrous, Activity K) & Fifth Schedule hazardous substances",
+          "note": "5 mg/Nm³ screening benchmark reflects strict DOE electronics/chemical APCS approvals; prohibit glass-fiber FRP shells and packing."
+        },
+        "SO2": {
+          "display": "500 mg/Nm³ (Thermal Power >10 MWe, Third Schedule)",
+          "numericMgNm3": 500,
+          "numericPpm": 175.0,
+          "strictFlag": false,
+          "basis": "CAR 2014 Third Schedule (Heat & Power Generation >10 MWe; tighter sector limits apply to refineries/acid plants)",
+          "note": "Evaluated on 0°C dry basis at prescribed reference O2; verify specific Activity table (A–K) for your plant."
+        },
+        "H2SO4": {
+          "display": "Sector-specific (Third/Fifth Schedule chemical & acid plants; typical <=35 mg/Nm³)",
+          "numericMgNm3": 35,
+          "numericPpm": null,
+          "strictFlag": false,
+          "basis": "CAR 2014 Third Schedule (Chemical/Acid production) & Fifth Schedule",
+          "note": "Requires high-efficiency demister or wet ESP/candle filter if sulfuric acid aerosol is generated above 45°C."
+        },
+        "H2S": {
+          "display": "15 mg/Nm³ (Pulp/Kraft & sour recovery benchmark; tighter in refinery/odor permits)",
+          "numericMgNm3": 15,
+          "numericPpm": 9.9,
+          "strictFlag": false,
+          "basis": "CAR 2014 Third Schedule (Oil & Gas / Pulp & Paper / Chemical recovery vents)",
+          "note": "Chemical scrubbing with NaOH + NaOCl easily meets <=15 mg/Nm³ when gas residence time >=2.5 s and ORP is controlled."
+        },
+        "VOC": {
+          "display": "20 mg/Nm³ (Halogenated NMVOC) / 150 mg/Nm³ (Other NMVOC, as TOC)",
+          "numericMgNm3": 20,
+          "numericPpm": null,
+          "strictFlag": false,
+          "basis": "CAR 2014 Second Schedule, Part II (Control of NMVOC Emissions, as Total Organic Carbon)",
+          "note": "Halogenated solvents trigger the strict 20 mg/Nm³ limit; non-halogenated NMVOC streams are capped at 150 mg/Nm³ TOC."
+        }
+      }
+    },
+    {
+      "code": "ID",
+      "region": "Indonesia",
+      "authority": "Ministry of Environment and Forestry (KLHK / Kementerian LHK)",
+      "framework": "KepMenLH No. 13/MENLH/3/1995 — Lampiran V-B (Stationary Source General Industry Standards, effective 2000) & Sectoral PermenLHK Updates",
+      "referenceConditions": "Dry gas at 25°C (298.15 K) and 1 atm (760 mmHg / 101.325 kPa); actual O2 for non-combustion process stacks",
+      "commonFlowUnit": "m³/h & Nm³/h (Pa / mm WC)",
+      "sourceTitle": "Keputusan Menteri Negara Lingkungan Hidup No. KEP-13/MENLH/3/1995 (Lampiran V-B)",
+      "sourceUrl": "https://www.menlhk.go.id/",
+      "permitNote": "Lampiran V-B enforces two of the strictest general industrial limits globally: HCl <=5 mg/m³ and NH3 <=0.5 mg/m³ (~0.72 ppm). Power plants, cement, steel, and pulp/paper follow newer sector-specific PermenLHK rules (e.g., PermenLHK 15/2019 for thermal power), while general chemical, plating, battery-materials, and pickling factories remain bound by Lampiran V-B.",
+      "limits": {
+        "HCl": {
+          "display": "5 mg/m³ (Lampiran V-B General Industry — Very Strict)",
+          "numericMgNm3": 5,
+          "numericPpm": 3.4,
+          "strictFlag": true,
+          "basis": "KepMenLH No. 13/1995 Lampiran V-B, Item 3 (Hydrogen Chloride)",
+          "note": "Hard 5 mg/m³ statutory ceiling requires 2-stage counter-current scrubbing (minimum 2.4–3.0 m combined packing height) and low-drift demister whenever inlet HCl exceeds 300–500 mg/m³."
+        },
+        "NH3": {
+          "display": "0.5 mg/m³ (~0.72 ppmv, Lampiran V-B — Ultra-Strict)",
+          "numericMgNm3": 0.5,
+          "numericPpm": 0.72,
+          "strictFlag": true,
+          "basis": "KepMenLH No. 13/1995 Lampiran V-B, Item 1 (Ammonia)",
+          "note": "One of the world's strictest general NH3 stack caps. Single-stage acid scrubbers routinely fail due to equilibrium vapor pressure; specify 2- to 3-stage dilute H2SO4 scrubbing (pH 2.0–3.0) with fresh final polishing stage."
+        },
+        "HF": {
+          "display": "10 mg/m³ (Lampiran V-B General Industry)",
+          "numericMgNm3": 10,
+          "numericPpm": 12.2,
+          "strictFlag": false,
+          "basis": "KepMenLH No. 13/1995 Lampiran V-B, Item 4 (Hydrogen Fluoride)",
+          "note": "Prohibit glass-fiber FRP shells and ceramic packing; use virgin PP-H or PVDF packing and shell wetted surfaces."
+        },
+        "SO2": {
+          "display": "800 mg/m³ (Lampiran V-B General Industry; stricter in PermenLHK 15/2019 for power)",
+          "numericMgNm3": 800,
+          "numericPpm": 305.5,
+          "strictFlag": false,
+          "basis": "KepMenLH No. 13/1995 Lampiran V-B, Item 5 (Sulfur Dioxide)",
+          "note": "Note that dedicated thermal power boilers fall under PermenLHK 15/2019 with tighter SO2 caps (200–550 mg/Nm³ by capacity/fuel)."
+        },
+        "H2SO4": {
+          "display": "Sector/AMDAL Permit (not flat-listed in Lampiran V-B; design <=25–35 mg/m³)",
+          "numericMgNm3": 35,
+          "numericPpm": null,
+          "strictFlag": false,
+          "basis": "Regulated via facility AMDAL / UKL-UPL environmental approval and PermenLHK sectoral rules",
+          "note": "Battery precursor (HPAL/nickel sulfate) and pickling lines in Indonesia commonly stipulate <=20–35 mg/m³ acid mist in AMDAL permits."
+        },
+        "H2S": {
+          "display": "35 mg/m³ (Total Reduced Sulfur as H2S, Lampiran V-B)",
+          "numericMgNm3": 35,
+          "numericPpm": 25.1,
+          "strictFlag": false,
+          "basis": "KepMenLH No. 13/1995 Lampiran V-B, Item 6 (Total Reduced Sulphur expressed as H2S)",
+          "note": "Even though stack limit is 35 mg/m³, odor nuisance standards (KepMenLH 50/1996 ambient H2S <=0.02 ppm) often drive tighter scrubber outlet designs."
+        },
+        "VOC": {
+          "display": "Site AMDAL / Sectoral Permit (typical <=20–50 mg/m³ for industrial coating/chemical)",
+          "numericMgNm3": 50,
+          "numericPpm": null,
+          "strictFlag": false,
+          "basis": "Not flat-listed in KepMenLH 13/1995 Lampiran V-B; specified per AMDAL / RKL-RPL permit",
+          "note": "Verify individual HAPs or NMHC limits in local Dinas Lingkungan Hidup (DLH) operating permits."
+        }
+      }
+    },
+    {
+      "code": "TH",
+      "region": "Thailand",
+      "authority": "Department of Industrial Works (DIW, Ministry of Industry) & Pollution Control Department (PCD, MONRE)",
+      "framework": "Ministry of Industry Notifications B.E. 2548 (2005) & B.E. 2549 (2006) on Factory Air Emissions, plus B.E. 2566 (2023) Sector Updates",
+      "referenceConditions": "Dry gas at 25°C (298.15 K) and 1 atm (760 mmHg); actual O2 for non-combustion processes; 7% O2 (50% excess air) for fuel-combustion units",
+      "commonFlowUnit": "m³/h & Nm³/h (mm WC / Pa)",
+      "sourceTitle": "Thailand MOI Notifications B.E. 2548 / 2549 (Industrial Stack Emissions) & PCD Sector Standards",
+      "sourceUrl": "https://www.pcd.go.th/",
+      "permitNote": "Thailand splits statutory limits between 'without fuel combustion' (process scrubbers) and 'with fuel combustion' (boilers/furnaces), and mixes ppmv (SO2, H2S, H2SO4) with mg/Nm³ (HCl, Cl2). Petrochemical and Industrial Estate Authority of Thailand (IEAT) zones (e.g., Map Ta Phut) enforce stricter EIA/EHIA permit caps.",
+      "limits": {
+        "HCl": {
+          "display": "200 mg/Nm³ (Non-combustion) / 160 mg/Nm³ (With combustion)",
+          "numericMgNm3": 200,
+          "numericPpm": 134.2,
+          "strictFlag": false,
+          "basis": "MOI Notification B.E. 2549 (2006) — General Industrial Factory Air Emission Standards",
+          "note": "Although statutory baseline is 200 mg/Nm³, IEAT industrial estates and modern EPC tenders typically specify <=10–30 mg/Nm³ to prevent local corrosion and plume complaints."
+        },
+        "NH3": {
+          "display": "Sector / EIA Permit (typical 10–30 ppmv in Map Ta Phut / chemical EIAs)",
+          "numericMgNm3": 21,
+          "numericPpm": 30.0,
+          "strictFlag": false,
+          "basis": "Not flat-capped in general B.E. 2549 table; regulated via petrochemical/chemical EIA and DIW factory license",
+          "note": "Verify IEAT zone-specific ammonia and odor limits before finalizing acid-scrubber stage count."
+        },
+        "HF": {
+          "display": "Sector / EIA Permit (typical 2–10 mg/Nm³ in electronics/chemical EIAs)",
+          "numericMgNm3": 10,
+          "numericPpm": 12.2,
+          "strictFlag": false,
+          "basis": "Regulated via sector-specific DIW/PCD chemical and electronics facility EIA conditions",
+          "note": "Never specify glass-fiber FRP wetted shells or mist eliminators on HF-bearing streams."
+        },
+        "SO2": {
+          "display": "500 ppmv (Non-combustion); 60–950 ppmv (Combustion by fuel, tighter in B.E. 2566)",
+          "numericMgNm3": 1309,
+          "numericPpm": 500.0,
+          "strictFlag": false,
+          "basis": "MOI Notification B.E. 2549 (non-combustion 500 ppmv; biomass 60 ppmv; coal 700 ppmv; heavy oil 950 ppmv) & B.E. 2566 power updates",
+          "note": "500 ppmv equals ~1,309 mg/m³ at 25°C, 1 atm dry. Power plants and new boilers must check B.E. 2566 tighter limits."
+        },
+        "H2SO4": {
+          "display": "25 ppmv (~100 mg/m³ at 25°C, Non-combustion)",
+          "numericMgNm3": 100,
+          "numericPpm": 25.0,
+          "strictFlag": false,
+          "basis": "MOI Notification B.E. 2549 (2006) — Sulfuric Acid Mist/Vapor (Non-combustion processes)",
+          "note": "Notable for expressing H2SO4 in volumetric ppmv; verify isokinetic EPA Method 8 sampling conversion with certified Thai stack testers."
+        },
+        "H2S": {
+          "display": "100 ppmv (Non-combustion) / 80 ppmv (With combustion)",
+          "numericMgNm3": 139,
+          "numericPpm": 100.0,
+          "strictFlag": false,
+          "basis": "MOI Notification B.E. 2549 (2006) — Hydrogen Sulfide",
+          "note": "100 ppmv equals ~139 mg/m³ at 25°C, 1 atm dry; petrochemical/refinery zones and community boundaries impose much stricter odor limits."
+        },
+        "VOC": {
+          "display": "Sectoral VOC Notification (e.g., xylene 200 ppmv; petrochemical/coating EIA caps)",
+          "numericMgNm3": 150,
+          "numericPpm": null,
+          "strictFlag": false,
+          "basis": "PCD / DIW VOC sector notifications (petrochemical, storage, printing/coating) & EIA permits",
+          "note": "Thailand regulates key VOCs by compound (e.g., benzene, 1,3-butadiene, xylene) in Map Ta Phut; aqueous scrubbing does not abate non-polar VOCs."
+        }
+      }
+    },
+    {
+      "code": "PH",
+      "region": "Philippines",
+      "authority": "Department of Environment and Natural Resources — Environmental Management Bureau (DENR-EMB)",
+      "framework": "Republic Act No. 8749 (Philippine Clean Air Act of 1999) & DAO 2000-81 (Rule XXV Section 1, Table 2 NESSAP)",
+      "referenceConditions": "Dry gas at 25°C (298.15 K) and 760 mmHg (1 atm / 101.325 kPa), officially defined as Normal Cubic Meter (Ncm)",
+      "commonFlowUnit": "m³/h & CFM (mm WC / in. WG)",
+      "sourceTitle": "DENR Administrative Order No. 2000-81 — Rule XXV Table 2 (NESSAP)",
+      "sourceUrl": "https://emb.gov.ph/",
+      "permitNote": "RA 8749 bans traditional waste incineration and requires Permit to Operate (PTO) APCDs validated via DENR-accredited third-party Source Emission Testing (USEPA reference methods). Existing vs. New source dates split around the November 2000 IRR effective date.",
+      "limits": {
+        "HCl": {
+          "display": "10 mg/Ncm (Daily avg) / 60 mg/Ncm (30-min avg, thermal treatment); PTO-specific for general lines",
+          "numericMgNm3": 10,
+          "numericPpm": 6.7,
+          "strictFlag": false,
+          "basis": "RA 8749 / DAO 2000-81 non-burn & thermal destruction guidelines and EMB Permit to Operate conditions",
+          "note": "Using 10 mg/Ncm as the conservative EPC screening limit ensures compliance for both strict thermal/chemical PTOs and industrial pickling lines."
+        },
+        "NH3": {
+          "display": "ECC / PTO-specific (not flat-listed in Table 2 NESSAP; typical <=20–30 mg/Ncm)",
+          "numericMgNm3": 25,
+          "numericPpm": 35.9,
+          "strictFlag": false,
+          "basis": "Not explicitly flat-listed in DAO 2000-81 Table 2; regulated via Environmental Compliance Certificate (ECC) & PTO",
+          "note": "Electronics assembly, cold-storage, and chemical lines should confirm specific ammonia odor limits in their DENR-EMB ECC."
+        },
+        "HF": {
+          "display": "50 mg/Ncm (Table 2 NESSAP general non-urban) / 1 mg/Ncm (Daily avg, strict thermal/treatment)",
+          "numericMgNm3": 50,
+          "numericPpm": 61.1,
+          "strictFlag": false,
+          "basis": "DAO 2000-81 Rule XXV Table 2 NESSAP (Hydrofluoric Acid & Fluoride Compounds, non-urban); stricter 1 mg/Ncm daily / 4 mg/Ncm half-hourly for specialized treatment",
+          "note": "Urban industrial estates (Calabarzon, Metro Manila, Cebu) routinely receive much tighter ECC HF caps (<=2–5 mg/Ncm); never use glass-fiber FRP."
+        },
+        "SO2": {
+          "display": "700 mg/Ncm (New Fuel-Burning) / 200 mg/Ncm as SO3 (New Other Stationary Sources)",
+          "numericMgNm3": 700,
+          "numericPpm": 267.3,
+          "strictFlag": false,
+          "basis": "DAO 2000-81 Rule XXV Table 2 NESSAP (Existing Fuel-Burning 1,500; New Fuel-Burning 700 mg/Ncm as SO2; Other New Sources 200 mg/Ncm as SO3)",
+          "note": "Check whether your source is classified under Fuel-Burning Equipment (as SO2) or Other Stationary Sources (200 mg/Ncm as SO3)."
+        },
+        "H2SO4": {
+          "display": "1,500 mg/Ncm as SO3 (New Sulfuric Acid Mfg) / 200 mg/Ncm as SO3 (New Other Sources)",
+          "numericMgNm3": 200,
+          "numericPpm": null,
+          "strictFlag": false,
+          "basis": "DAO 2000-81 Rule XXV Table 2 NESSAP (Sulfur Oxides expressed as SO3 for sulfonation/acid & other sources)",
+          "note": "Modern surface-treatment and electronics PTOs typically design acid mist scrubbers to <=25–35 mg/Ncm well below statutory SO3 ceilings."
+        },
+        "H2S": {
+          "display": "Mass-rate / ECC-specific (geothermal g/GMW-hr; industrial odor PTO <=5–15 mg/Ncm)",
+          "numericMgNm3": 10,
+          "numericPpm": 7.2,
+          "strictFlag": false,
+          "basis": "DAO 2000-81 Table 2 (geothermal/specific source provisions) & ECC/PTO odor control conditions",
+          "note": "Screening benchmark 10 mg/Ncm reflects typical industrial wastewater/chemical odor-control PTO expectations."
+        },
+        "VOC": {
+          "display": "ECC / PTO-specific (solvent management & USEPA Method 18/25A testing)",
+          "numericMgNm3": 50,
+          "numericPpm": null,
+          "strictFlag": false,
+          "basis": "DAO 2000-81 ambient/toxic provisions & EMB PTO sector conditions",
+          "note": "Semiconductor and coating parks in Laguna/Cavite require dedicated VOC abatement (carbon/zeolite rotor/RTO) separate from wet acid scrubbers."
+        }
+      }
+    },
+    {
+      "code": "VN",
+      "region": "Vietnam",
+      "authority": "Ministry of Natural Resources and Environment (MONRE / BTNMT)",
+      "framework": "QCVN 19:2024/BTNMT (Circular 45/2024/TT-BTNMT, effective July 1, 2025, unifying & replacing QCVN 19:2009/BTNMT and QCVN 20:2009/BTNMT)",
+      "referenceConditions": "Dry gas at 25°C (298.15 K) and 760 mmHg (101.325 kPa / 1 atm); allowable Cmax = C × Kp × Kv (flow-capacity factor Kp = 1.0/0.9/0.8 and area-zoning factor Kv = 0.6/0.8/1.0/1.2/1.4; O2 reference applied to combustion sources)",
+      "commonFlowUnit": "m³/h & Nm³/h (Pa / mm WC)",
+      "sourceTitle": "MONRE Circular 45/2024/TT-BTNMT (QCVN 19:2024/BTNMT) & Legacy QCVN 19:2009 / QCVN 20:2009",
+      "sourceUrl": "https://monre.gov.vn/",
+      "permitNote": "New/expanded projects submitting EIA or Environmental License (GPMT) dossiers from July 1, 2025 onward must comply immediately with QCVN 19:2024/BTNMT (Column A = strictly protected zones, Column B = emission-restricted zones & default, Column C = other zones). Existing facilities approved before July 1, 2025 transition from QCVN 19:2009/20:2009 (Column B × Kp × Kv) by January 1, 2032. Remember that large exhaust flows (>20,000 m³/h: Kp = 0.9; >100,000 m³/h: Kp = 0.8) and urban-adjacent parks (Kv = 0.6–0.8) multiply allowable Cmax downward.",
+      "limits": {
+        "HCl": {
+          "display": "15 mg/Nm³ (QCVN 19:2024 Col B general; 6–10 HCl prod.) / 50 mg/Nm³ (QCVN 19:2009 Col B × Kp × Kv)",
+          "numericMgNm3": 15,
+          "numericPpm": 10.1,
+          "strictFlag": false,
+          "basis": "QCVN 19:2024/BTNMT Table 1 (Col A/B/C: 6/8/10 mg/Nm³ for HCl prod./recovery; ~15 mg/Nm³ Col B general) & QCVN 19:2009 Table 1 Item 12 (Col A 200 / Col B 50 mg/Nm³)",
+          "note": "New Vietnam PCB, plating, and steel-pickling facilities permitted after July 1, 2025 must target <=10–15 mg/Nm³ (and verify Kp × Kv / Column A tightening down to <=6–8 mg/Nm³)."
+        },
+        "NH3": {
+          "display": "25 mg/Nm³ (QCVN 19:2024 Col B; Col A 15 / Col C 30) / 50 mg/Nm³ (QCVN 19:2009 Col B × Kp × Kv)",
+          "numericMgNm3": 25,
+          "numericPpm": 35.9,
+          "strictFlag": false,
+          "basis": "QCVN 19:2024/BTNMT Table 1 (Col A 15 / Col B 25 / Col C 30 mg/Nm³ for fertilizer/inorganic pigment/general) & QCVN 19:2009 Table 1 Item 3 (Col B 50 mg/Nm³)",
+          "note": "Use dedicated dilute-H2SO4 acid scrubbing (pH 2.0–3.5) and strictly segregate NH3 ducts from HCl/HF manifolds in electronics and plating parks."
+        },
+        "HF": {
+          "display": "3–5 mg/Nm³ (QCVN 19:2024 Col B general/chem.) / 20 mg/Nm³ (QCVN 19:2009 Col B × Kp × Kv)",
+          "numericMgNm3": 5,
+          "numericPpm": 6.1,
+          "strictFlag": true,
+          "basis": "QCVN 19:2024/BTNMT Table 1 (tightened fluoride/HF Col A–C) & QCVN 19:2009 Table 1 Item 13 (Col A 50 / Col B 20 mg/Nm³ as HF)",
+          "note": "New electronics/glass/etching facilities under QCVN 19:2024 Col B (<=3–5 mg/Nm³) require 2-stage alkaline scrubbing in virgin PP-H or PVDF (strictly zero glass-fiber FRP)."
+        },
+        "SO2": {
+          "display": "500 mg/Nm³ (QCVN 19:2009 Col B × Kp × Kv); sector-specific O2-corrected caps in QCVN 19:2024",
+          "numericMgNm3": 500,
+          "numericPpm": 190.9,
+          "strictFlag": false,
+          "basis": "QCVN 19:2009 Table 1 Item 15 (Col A 1,500 / Col B 500 mg/Nm³) & QCVN 19:2024 Table 1 sector caps (e.g., 4–6 mg/Nm³ refinery/chemical SO2 tail-gas units; boiler caps by fuel/capacity)",
+          "note": "Verify exact QCVN 19:2024 equipment row and reference O2% in the site Environmental License (GPMT) before sizing alkaline SO2 absorbers."
+        },
+        "H2SO4": {
+          "display": "20 mg/Nm³ (QCVN 19:2024 Col B mist) / 50 mg/Nm³ as SO3 (QCVN 19:2009 Col B × Kp × Kv)",
+          "numericMgNm3": 20,
+          "numericPpm": null,
+          "strictFlag": false,
+          "basis": "QCVN 19:2024/BTNMT Table 1 (~20 mg/Nm³ Col B acid mist) & QCVN 19:2009 Table 1 Item 18 (Col A 100 / Col B 50 mg/Nm³ as SO3)",
+          "note": "Meeting <=20 mg/Nm³ H2SO4 aerosol on anodizing, PCB, and pickling lines requires high-efficiency multi-layer mesh demisters or fiber-bed candle mist eliminators."
+        },
+        "H2S": {
+          "display": "7 mg/Nm³ (QCVN 19:2024 Col B; Col A <=5) / 7.5 mg/Nm³ (QCVN 19:2009 Col A & B × Kp × Kv)",
+          "numericMgNm3": 7,
+          "numericPpm": 5.0,
+          "strictFlag": false,
+          "basis": "QCVN 19:2024/BTNMT Table 1 (Col A <=5 / Col B <=7 mg/Nm³) & QCVN 19:2009 Table 1 Item 14 (7.5 mg/Nm³ both Col A & B)",
+          "note": "Applying Kp = 0.9 and Kv = 0.8 drops 7.5 mg/Nm³ to 5.4 mg/Nm³ (and Col A to <=5 mg/Nm³); specify 2-stage NaOH + NaOCl oxidative scrubbing with ORP +600 to +700 mV."
+        },
+        "VOC": {
+          "display": "Compound-specific: Benzene 5 / Toluene 750 / Xylene 870 mg/Nm³ (QCVN 20:2009 -> QCVN 19:2024)",
+          "numericMgNm3": 50,
+          "numericPpm": null,
+          "strictFlag": false,
+          "basis": "QCVN 20:2009/BTNMT Table 1 (Circular 25/2009/TT-BTNMT) integrated into QCVN 19:2024/BTNMT organic compound limits",
+          "note": "Carcinogenic Benzene is capped tightly at 5 mg/Nm³; water-insoluble organic solvents require activated carbon, zeolite rotor, or RTO downstream of wet acid scrubbing."
+        }
+      }
+    },
+    {
+      "code": "EU",
+      "region": "European Union",
+      "authority": "European Commission / Member State Competent Authorities (IED Permits)",
+      "framework": "Industrial Emissions Directive (IED 2010/75/EU & revised 2024/1785), WGC BAT Conclusions (EU 2022/2427) & FMP BAT Conclusions (EU 2022/2110)",
+      "referenceConditions": "Dry gas at 0°C (273.15 K) and 101.3 kPa (1 atm), no oxygen correction for non-combustion chemical/pickling waste gases (Nm³)",
+      "commonFlowUnit": "Nm³/h (0°C dry) & Pa",
+      "sourceTitle": "Commission Implementing Decisions (EU) 2022/2427 (WGC BREF) & (EU) 2022/2110 (FMP BREF)",
+      "sourceUrl": "https://eur-lex.europa.eu/eli/dec_impl/2022/2427/oj",
+      "permitNote": "Existing installations must meet FMP BAT-AELs by November 4, 2026 and WGC BAT-AELs by December 12, 2026. Under IED 2024/1785, Member States are tightening permits toward the lower end of BAT-AEL ranges (e.g., 1–5 mg/Nm³ HCl and <=1 mg/Nm³ HF). National rules (such as German TA Luft) may be equally strict or stricter.",
+      "limits": {
+        "HCl": {
+          "display": "1–10 mg/Nm³ (WGC BAT 18 Table 1.6); <2–6 mg/Nm³ (FMP Batch Galvanizing Pickling)",
+          "numericMgNm3": 5,
+          "numericPpm": 3.1,
+          "strictFlag": true,
+          "basis": "Decision (EU) 2022/2427 BAT 18 Table 1.6 (1–10 mg/Nm³); Decision (EU) 2022/2110 FMP Pickling (<2–10 mg/Nm³ standard, <2–6 mg/Nm³ galvanizing)",
+          "note": "EPC design value of <=5 mg/Nm³ provides safe compliance margin within the 1–10 mg/Nm³ BAT-AEL band on a 0°C dry Nm³ basis."
+        },
+        "NH3": {
+          "display": "2–10 mg/Nm³ (WGC BAT 18 Table 1.6); <0.5–8 mg/Nm³ (SCR/SNCR Slip Table 1.5)",
+          "numericMgNm3": 5,
+          "numericPpm": 6.6,
+          "strictFlag": true,
+          "basis": "Decision (EU) 2022/2427 BAT 18 Table 1.6 (Inorganic channelled emissions) & Table 1.5",
+          "note": "Acid wet scrubbing with automated pH control (pH 2.5–3.5) and 2-stage polishing is standard BAT to stay consistently inside the 2–10 mg/Nm³ range."
+        },
+        "HF": {
+          "display": "<=1 mg/Nm³ (WGC BAT 18 Table 1.6 & FMP Mixed-Acid Stainless Pickling)",
+          "numericMgNm3": 1,
+          "numericPpm": 1.1,
+          "strictFlag": true,
+          "basis": "Decision (EU) 2022/2427 BAT 18 Table 1.6 & Decision (EU) 2022/2110 (stainless steel HF/HNO3 pickling)",
+          "note": "Ultra-strict <=1 mg/Nm³ limit mandates multi-stage alkaline scrubbing, verified PVDF/PP-H materials (zero exposed glass fiber), and periodic EN/ISO stack verification."
+        },
+        "SO2": {
+          "display": "<3–150 mg/Nm³ (WGC BAT 18 Table 1.6); <1–6 mg/Nm³ (FMP Sulfuric Pickling SOx)",
+          "numericMgNm3": 150,
+          "numericPpm": 52.5,
+          "strictFlag": false,
+          "basis": "Decision (EU) 2022/2427 BAT 18 Table 1.6 (SOx expressed as SO2) & Decision (EU) 2022/2110",
+          "note": "Upper range (150 mg/Nm³) applies to general chemical SOx streams; sulfuric pickling lines must target the much tighter FMP BAT-AEL (<1–6 mg/Nm³)."
+        },
+        "H2SO4": {
+          "display": "<1–6 mg/Nm³ as SOx (FMP Sulfuric Pickling) / Permit aerosol cap",
+          "numericMgNm3": 6,
+          "numericPpm": null,
+          "strictFlag": false,
+          "basis": "Decision (EU) 2022/2110 (FMP BREF sulphuric acid pickling) & Member State BAT permits",
+          "note": "Requires wet scrubbing combined with high-efficiency multi-stage demister or Brownian-diffusion candle mist eliminator."
+        },
+        "H2S": {
+          "display": "1–5 mg/Nm³ (Chemical/Odor BAT permits & TA Luft Class II alignment)",
+          "numericMgNm3": 3,
+          "numericPpm": 2.0,
+          "strictFlag": true,
+          "basis": "Decision (EU) 2022/2427 chemical odor/sulfur abatement & Member State BAT permit limits (e.g., TA Luft 3 mg/Nm³)",
+          "note": "Two-stage alkaline oxidative scrubbing (or biotrickling + chemical polishing) is standard for H2S below 3–5 mg/Nm³."
+        },
+        "VOC": {
+          "display": "<=20 mg/Nm³ TVOC (WGC BAT 11 Table 1.1; <=1–5 mg/Nm³ for CMR 1A/1B VOCs)",
+          "numericMgNm3": 20,
+          "numericPpm": null,
+          "strictFlag": false,
+          "basis": "Decision (EU) 2022/2427 BAT 11 Table 1.1 (Channelled organic compounds, expressed as Total Organic Carbon)",
+          "note": "Multiple-stack aggregation rule applies under WGC BAT 11. CMR 1A/1B compounds face <=1 mg/Nm³ limits, requiring thermal/catalytic oxidation or cryogenic/carbon recovery."
+        }
+      }
+    },
+    {
+      "code": "US",
+      "region": "United States",
+      "authority": "U.S. Environmental Protection Agency (US EPA) & State Air Agencies (e.g., SCAQMD, TCEQ, CARB)",
+      "framework": "40 CFR Part 63 (NESHAP MACT: Subpart CCC Steel Pickling, Subpart NNNNN HCl Prod., Subpart FFFF MON) & 40 CFR Part 60 (NSPS: Subpart H Sulfuric Acid)",
+      "referenceConditions": "Dry standard cubic meter/foot (dscm / dscf) at 20°C (68°F / 293.15 K) and 101.325 kPa (29.92 in. Hg)",
+      "commonFlowUnit": "CFM (ACFM / SCFM) & in. WG",
+      "sourceTitle": "US EPA 40 CFR Part 63 Subpart CCC (§ 63.1157–63.1158) & 40 CFR Part 60 Subpart H",
+      "sourceUrl": "https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-63/subpart-CCC",
+      "permitNote": "US EPA sets federal MACT/NSPS floors by industry subpart (often expressing dual compliance as concentration ppmv OR % mass reduction). State Title V / BACT / T-BACT permits (especially in California SCAQMD/BAAQMD and Texas TCEQ) routinely impose stricter site-specific lb/hr and ppmv limits.",
+      "limits": {
+        "HCl": {
+          "display": "6 ppmv / >=99% (New Continuous Pickling) | 18 ppmv / >=97% (Existing Pickling)",
+          "numericMgNm3": 9.1,
+          "numericPpm": 6.0,
+          "strictFlag": false,
+          "basis": "40 CFR 63.1157 (Existing: 18 ppmv or 97%) & 40 CFR 63.1158 (New continuous: 6 ppmv or 99%; New batch: 18 ppmv or 97%)",
+          "note": "At US EPA 20°C dscm basis, 6 ppmv HCl = 9.1 mg/dscm and 18 ppmv = 27.3 mg/dscm. Verified via EPA Method 26 or 26A; new continuous pickling typically uses 2-stage scrubbing."
+        },
+        "NH3": {
+          "display": "State BACT / Title V Permit (typically 5–10 ppmv SCR slip or 10–25 ppmv process)",
+          "numericMgNm3": 7.1,
+          "numericPpm": 10.0,
+          "strictFlag": false,
+          "basis": "State air permits (e.g., SCAQMD Rule 1146 / TCEQ BACT; NH3 is not a federal CAA Section 112 HAP)",
+          "note": "10 ppmv at 20°C dscm equals ~7.1 mg/dscm. Many California and semiconductor facility BACT permits cap NH3 slip or scrubber exhaust at <=5 ppmv (~3.5 mg/dscm)."
+        },
+        "HF": {
+          "display": "Sector NESHAP / State T-BACT (typically <=1–3 ppmv or >=99% control)",
+          "numericMgNm3": 2.5,
+          "numericPpm": 3.0,
+          "strictFlag": true,
+          "basis": "40 CFR Part 63 sector subparts (e.g., primary aluminum, phosphoric acid, semiconductor/chemical MACT) & State T-BACT",
+          "note": "HF is a federal HAP with strict acute health risk screening under state air toxics programs; requires non-glass-fiber thermoplastic scrubbing (PP-H/PVDF) and EPA Method 26A validation."
+        },
+        "SO2": {
+          "display": "2 kg/metric ton (4 lb/ton) acid produced (NSPS Subpart H); Title V / BACT ppmv varies",
+          "numericMgNm3": 133,
+          "numericPpm": 50.0,
+          "strictFlag": false,
+          "basis": "40 CFR 60.82 (Sulfuric Acid Plants NSPS) & typical State BACT industrial scrubber permit (~50 ppmv)",
+          "note": "50 ppmv at 20°C dscm equals ~133 mg/dscm; verify site Title V permit and EPA Method 6C/8 requirements."
+        },
+        "H2SO4": {
+          "display": "0.075 kg/metric ton (0.15 lb/ton) 100% H2SO4 produced (40 CFR 60.83)",
+          "numericMgNm3": 15,
+          "numericPpm": null,
+          "strictFlag": false,
+          "basis": "40 CFR 60.83 (NSPS Subpart H Sulfuric Acid Mist, EPA Method 8) & State acid-mist BACT",
+          "note": "Because federal NSPS is production-rate based, 15 mg/dscm serves as a conservative EPC design concentration for high-efficiency mist eliminator sizing."
+        },
+        "H2S": {
+          "display": "10 ppmv (Refinery/NSPS Ja fuel gas / common State odor BACT <=5–10 ppmv)",
+          "numericMgNm3": 14.2,
+          "numericPpm": 10.0,
+          "strictFlag": false,
+          "basis": "40 CFR Part 60 Subpart Ja (refinery/sulfur standards) & municipal/industrial odor BACT (e.g., SCAQMD <=1–10 ppmv)",
+          "note": "10 ppmv at 20°C dscm equals ~14.2 mg/dscm; urban wastewater/chemical sites in California commonly tighten H2S stack limits to <=1–2 ppmv."
+        },
+        "VOC": {
+          "display": "20 ppmv as TOC or >=98% destruction (40 CFR 63 Subpart FFFF MON / State BACT)",
+          "numericMgNm3": 35,
+          "numericPpm": 20.0,
+          "strictFlag": false,
+          "basis": "40 CFR Part 63 Subpart FFFF (Miscellaneous Organic Chemical Manufacturing) & State VOC RACT/BACT",
+          "note": "Water-soluble alcohols/aldehydes may be scrubbed with chilled water/solvent, but hydrophobic VOCs require RTO, catalytic oxidizer, or granular activated carbon."
+        }
+      }
+    }
+  ]
+}

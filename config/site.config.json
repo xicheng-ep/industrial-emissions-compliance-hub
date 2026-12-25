@@ -1,0 +1,329 @@
+{
+  "deployMode": "ghpages",
+  "github": {
+    "org": "xicheng02310-wq",
+    "repo": "industrial-emissions-compliance-hub",
+    "branch": "main"
+  },
+  "customDomain": "standards.air-emissions.com",
+  "site": {
+    "id": "air-emissions",
+    "name": "Industrial Emissions Compliance & Scrubber Reference Hub",
+    "shortName": "Air-Emissions Reference Hub",
+    "eyebrow": "Open Industrial Air-Pollution Engineering Registry",
+    "tagline": "Ten-Region Acid-Gas & VOC Stack Emission Limits, Wet Scrubber Design Boundaries, and EPC Specification Benchmarks",
+    "description": "Open-access industrial engineering reference compiling ten-region stack emission limits (CPCB, NCEC/RCER, MOCCAE, DOE, KLHK, PCD, DENR, MONRE QCVN 19/20, EU IED, US EPA), wet scrubber thermal and chemical safety limits, 40HQ containerization thresholds, and EPC technical bid audit rubrics.",
+    "directAnswer": "This open engineering reference compiles stack emission limits for HCl, HF, NH3, SO2, H2SO4, H2S, and VOCs across ten major industrial jurisdictions (India, Saudi Arabia, UAE, Malaysia, Indonesia, Thailand, Philippines, Vietnam, EU, and US), alongside polypropylene thermal limits (60°C), HF-vs-FRP material prohibitions, 40HQ container split thresholds (2.2 m OD), and multi-stage scrubbing criteria.",
+    "language": "en",
+    "locale": "en_US",
+    "version": "1.2.0",
+    "license": "CC-BY-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "publishedDate": "2026-01-15",
+    "lastUpdated": "2026-12-25",
+    "theme": {
+      "accentColor": "#0f4c81",
+      "accentSecondary": "#b45309"
+    }
+  },
+  "publisher": {
+    "name": "Air-Emissions Engineering Division",
+    "divisionDomain": "https://air-emissions.com",
+    "rfqUrl": "https://air-emissions.com/fast-quote/",
+    "email": "xicheng023@outlook.com",
+    "telephone": "+86 189 2745 6906",
+    "officeHours": "Mon–Fri, 08:00–17:00 GMT+8",
+    "parentOrganization": {
+      "name": "XICHENG EP LTD",
+      "legalName": "Shenzhen Xicheng Environmental Technology Co., Ltd. (XICHENG EP LTD)",
+      "location": "Shenzhen, Guangdong, China",
+      "established": "2009",
+      "heritageLabel": "16+ Years Direct OEM Manufacturer",
+      "headquarters": {
+        "role": "Corporate HQ, R&D & International Sales Office (office location, not a factory)",
+        "streetAddress": "7th Floor, Building A3, No. 04, Fourth Industrial Zone, Hewan Community, Matian Street, Guangming District",
+        "addressLocality": "Shenzhen",
+        "addressRegion": "Guangdong",
+        "postalCode": "518000",
+        "addressCountry": "CN"
+      },
+      "manufacturingNetwork": {
+        "summary": "4 Major China Production Bases + 30+ China Subsidiary Factories across 20+ Provinces + 2 Overseas Branches in Vietnam",
+        "baseCount": 4,
+        "overseasBranchesCount": 2,
+        "factoryCountLabel": "30+ subsidiary factories across 20+ provinces in China",
+        "majorBases": [
+          {
+            "city": "Shaoguan",
+            "province": "Guangdong",
+            "country": "CN",
+            "regionRole": "South China core fabrication base"
+          },
+          {
+            "city": "Kunshan (Suzhou)",
+            "province": "Jiangsu",
+            "country": "CN",
+            "regionRole": "East China core fabrication base"
+          },
+          {
+            "city": "Hai'an (Nantong)",
+            "province": "Jiangsu",
+            "country": "CN",
+            "regionRole": "East China core fabrication base"
+          },
+          {
+            "city": "Mingguang (Chuzhou)",
+            "province": "Anhui",
+            "country": "CN",
+            "regionRole": "East/Central China sheet & vessel fabrication base"
+          }
+        ],
+        "regionalCenters": [
+          "Chengdu (Sichuan)",
+          "Ganzhou (Jiangxi)"
+        ],
+        "overseasBranches": [
+          {
+            "name": "Northern Vietnam Branch & Production Base",
+            "city": "Bac Giang",
+            "province": "Bac Giang Province",
+            "country": "VN",
+            "address": "Noi Hoang Industrial Complex, Yen Dung District, Bac Giang Province, Vietnam",
+            "established": "2023",
+            "regionRole": "Northern Vietnam & ASEAN fabrication, assembly, and industrial-park rapid delivery (est. 2023)"
+          },
+          {
+            "name": "Southern Vietnam Branch & Service Center",
+            "city": "Ho Chi Minh City",
+            "province": "Ho Chi Minh City",
+            "country": "VN",
+            "address": "Ho Chi Minh City, Vietnam",
+            "regionRole": "Southern Vietnam & ASEAN technical service, spare parts, and site commissioning hub"
+          }
+        ]
+      },
+      "trackRecord": {
+        "systemsDelivered": "2,600+",
+        "countriesServed": "60+",
+        "standardLeadTime": "15–30 working days (confirmed by drawing)",
+        "engineeringResponseSla": "24 hours",
+        "moq": "1 Set",
+        "warranty": "1-Year Mechanical"
+      },
+      "capabilities": {
+        "injectionMolding": "All round PP/PPs duct fittings under 450 mm diameter injection-molded for uniform wall thickness and airtight fit",
+        "cncAndWelding": "CNC plate routing, butt-welding, and extrusion welding up to DN3000 mm per DVS 2205 / DVS 2207",
+        "fatCheckpoints": [
+          "Incoming 100% virgin PP / UL94 V-0 PPs micrometer thickness and batch material verification",
+          "High-voltage spark and vacuum-box weld seam testing (DVS 2205 / DVS 2207)",
+          "24-hour full hydrostatic water-fill leak testing on every scrubber sump and chemical vessel",
+          "Spray nozzle distribution check and ISO 1940 G6.3 blower impeller dynamic balancing",
+          "Live remote video Factory Acceptance Testing (FAT) witness prior to export dispatch"
+        ]
+      },
+      "certificationsCount": 11,
+      "certifications": [
+        "CE (4 Certificates)",
+        "ISO 9001",
+        "ISO 14001",
+        "Material Test Reports (4 Verified Reports)",
+        "RoHS",
+        "UL94 V-0 Flame-Retardant PPs",
+        "DVS 2205 / DVS 2207 Thermoplastic Welding",
+        "ISO 1940 G6.3 Impeller Balancing"
+      ]
+    }
+  },
+  "verifiedMedia": [
+    {
+      "id": "media-manufacturing-base-aerial",
+      "filename": "manufacturing-base-aerial.webp",
+      "width": 1280,
+      "height": 720,
+      "category": "facility",
+      "categoryLabel": "Production Base",
+      "title": "XICHENG EP Manufacturing Base & Export Yard",
+      "alt": "Aerial view of the XICHENG EP industrial air pollution control equipment manufacturing facility and outdoor dispatch yard",
+      "caption": "XICHENG EP manufacturing base housing thermoplastic fabrication bays, quality inspection yards, and export loading areas.",
+      "featuredOnHome": true
+    },
+    {
+      "id": "media-rooftop-multi-train-scrubber",
+      "filename": "rooftop-multi-train-scrubber-installation.webp",
+      "width": 1344,
+      "height": 756,
+      "category": "installation",
+      "categoryLabel": "Field Installation",
+      "title": "Rooftop Multi-Train PP Wet Scrubber Installation",
+      "alt": "Installed rooftop multi-train polypropylene packed-bed wet scrubber systems with centrifugal fans, riser stacks, and electrical control cabinets",
+      "caption": "Multi-train industrial rooftop wet scrubbing installation integrating corrosion-resistant PP packed towers, centrifugal exhaust blowers, and local control panels.",
+      "featuredOnHome": false
+    },
+    {
+      "id": "media-scrubber-assembly-bay",
+      "filename": "scrubber-assembly-bay-lineup.webp",
+      "width": 1600,
+      "height": 1200,
+      "category": "production",
+      "categoryLabel": "Serial Assembly",
+      "title": "Vertical PP Packed-Bed Scrubber Assembly Lineup",
+      "alt": "Five large vertical polypropylene packed-bed wet scrubbers aligned inside the assembly bay with side recirculation pumps, piping, and integrated sumps",
+      "caption": "Serial assembly lineup of vertical PP packed-bed wet scrubbers fitted with recirculation manifolds, transparent inspection ports, and integral chemical sumps prior to FAT.",
+      "featuredOnHome": true
+    },
+    {
+      "id": "media-scrubber-gantry-rigging",
+      "filename": "scrubber-gantry-crane-rigging-bay.webp",
+      "width": 1920,
+      "height": 1083,
+      "category": "production",
+      "categoryLabel": "Heavy Fabrication",
+      "title": "Gantry Crane Rigging of Large-Diameter Scrubber Shell",
+      "alt": "Heavy gantry crane and industrial forklift rigging a large-diameter polypropylene wet scrubber tower inside the XICHENG fabrication bay",
+      "caption": "Heavy-lift gantry crane and forklift rigging of large-diameter (>2.2 m class) PP wet scrubber shells in the fabrication bay, supporting monolithic or bolted split-shell export configurations.",
+      "featuredOnHome": false
+    },
+    {
+      "id": "media-scrubber-sight-glass-qa",
+      "filename": "scrubber-sight-glass-qa-assembly.webp",
+      "width": 1920,
+      "height": 1440,
+      "category": "quality-control",
+      "categoryLabel": "QA Assembly",
+      "title": "Inspection Sight-Glass Gasket & Torque Assembly",
+      "alt": "Fabrication technician torque-fastening a clear acrylic inspection sight-glass hatch onto a polypropylene packed-bed wet scrubber shell",
+      "caption": "Precision bolting and gasket sealing of clear acrylic inspection windows on a PP packed-bed tower for visual monitoring of spray distribution and mist eliminator condition.",
+      "featuredOnHome": false
+    },
+    {
+      "id": "media-extrusion-welding-workshop",
+      "filename": "thermoplastic-extrusion-welding-workshop.webp",
+      "width": 1200,
+      "height": 900,
+      "category": "fabrication",
+      "categoryLabel": "DVS Welding",
+      "title": "PP/PP-H Extrusion Welding & Structural Stiffening",
+      "alt": "Workshop fabrication of a ribbed PP-H chemical process vessel showing continuous thermoplastic welding rod spool and reinforced external stiffeners",
+      "caption": "Thermoplastic extrusion welding and structural rib reinforcement on corrosion-resistant PP/PP-H process vessels engineered to DVS 2205 and DVS 2207 fabrication practices.",
+      "featuredOnHome": false
+    },
+    {
+      "id": "media-pph-flange-weld-detail",
+      "filename": "pph-flange-nozzle-weld-detail.webp",
+      "width": 1280,
+      "height": 855,
+      "category": "fabrication",
+      "categoryLabel": "Weld Detail",
+      "title": "Extruded PP-H Process Flange & Stiffener Weld Seam",
+      "alt": "Close-up inspection of a precision-welded PP-H flanged process nozzle and vertical structural stiffener gusset",
+      "caption": "Detail of a continuous extruded weld seam around a heavy-duty PP-H process flange nozzle and load-bearing stiffener wall.",
+      "featuredOnHome": false
+    },
+    {
+      "id": "media-fat-hydrostatic-yard",
+      "filename": "fat-hydrostatic-leak-test-yard.webp",
+      "width": 1280,
+      "height": 960,
+      "category": "quality-control",
+      "categoryLabel": "24h Hydrostatic FAT",
+      "title": "Outdoor 24-Hour Hydrostatic Leak Test Yard (FAT)",
+      "alt": "Engineers conducting outdoor factory acceptance testing (FAT) hydrostatic water-fill leak inspection and drainage verification on multi-cell PP-H industrial vessels",
+      "caption": "Pre-shipment Factory Acceptance Testing (FAT) hydrostatic hold and manifold leak inspection performed in the factory test yard prior to export crating.",
+      "featuredOnHome": true
+    }
+  ],
+  "companionTools": [
+    {
+      "name": "OpenAbatement",
+      "role": "Open-Source Calculation Library",
+      "description": "Python engineering library for packed-bed hydraulic pressure drop, NTU/HTU mass transfer, and liquid-to-gas ratio verification.",
+      "url": "https://github.com/OpenAbatement/openabatement",
+      "scopeNote": "Use OpenAbatement for detailed mass-transfer and packing-height calculations; use this hub for regional regulatory thresholds and EPC spec auditing."
+    },
+    {
+      "name": "ChemResistDB",
+      "role": "Thermoplastic Chemical Resistance Dataset",
+      "description": "Structured corrosion-resistance matrix covering 143 industrial chemicals across 8 corrosion-resistant materials (PP, PP-H, PPs, PVC-U, CPVC, PVDF, FRP-VE, SS316L) and 3 temperature tiers (20°C / 60°C / 80°C).",
+      "url": "https://github.com/OpenAbatement/chemresist-db",
+      "scopeNote": "Use ChemResistDB to validate polymer resin compatibility by concentration and temperature; use this hub for stack compliance and scrubber system engineering."
+    }
+  ],
+  "divisionDirectory": [
+    {
+      "label": "Air-Emissions",
+      "url": "https://air-emissions.com",
+      "rel": "nofollow noopener"
+    },
+    {
+      "label": "Pickling-Tank",
+      "url": "https://pickling-tank.com",
+      "rel": "nofollow noopener"
+    },
+    {
+      "label": "Xicheng-Lab",
+      "url": "https://xicheng-lab.com",
+      "rel": "nofollow noopener"
+    },
+    {
+      "label": "Plastic-XC",
+      "url": "https://plastic-xc.com",
+      "rel": "nofollow noopener"
+    }
+  ],
+  "navigation": [
+    { "id": "home", "label": "Overview", "path": "/" },
+    { "id": "standards", "label": "10-Region Standards", "path": "/standards/" },
+    { "id": "faq", "label": "Technical FAQ", "path": "/faq/" },
+    { "id": "methodology", "label": "Methodology", "path": "/methodology/" }
+  ],
+  "screenerDefaults": {
+    "region": "IN",
+    "gas": "HCl",
+    "flow": 15000,
+    "unit": "m3h",
+    "tempC": 45,
+    "concentrationTier": "medium"
+  },
+  "seo": {
+    "indexNowKey": "",
+    "ogImage": "/assets/media/manufacturing-base-aerial.webp",
+    "twitterCard": "summary_large_image",
+    "aiBotsAllowed": [
+      "OAI-SearchBot",
+      "GPTBot",
+      "ChatGPT-User",
+      "PerplexityBot",
+      "Perplexity-User",
+      "ClaudeBot",
+      "Claude-SearchBot",
+      "Claude-User",
+      "Googlebot",
+      "Google-Extended",
+      "Bingbot",
+      "Applebot",
+      "Applebot-Extended",
+      "Meta-ExternalAgent",
+      "Meta-ExternalFetcher",
+      "CCBot"
+    ]
+  },
+  "citation": {
+    "title": "Industrial Emissions Compliance & Wet Scrubber Engineering Reference Dataset",
+    "authors": [
+      {
+        "familyNames": "Engineering Group",
+        "givenNames": "XICHENG EP"
+      }
+    ],
+    "keywords": [
+      "industrial air pollution control",
+      "wet scrubber engineering",
+      "acid gas emission standards",
+      "HCl scrubbing",
+      "HF material compatibility",
+      "Vietnam QCVN 19 emission limits",
+      "40HQ containerized scrubber",
+      "EPC compliance benchmark"
+    ]
+  }
+}

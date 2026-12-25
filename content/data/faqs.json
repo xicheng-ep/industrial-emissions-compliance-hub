@@ -1,0 +1,241 @@
+{
+  "datasetVersion": "1.1.0",
+  "lastVerified": "2026-12-25",
+  "faqs": [
+    {
+      "id": "faq-01",
+      "category": "Regulatory & Units",
+      "question": "Why does the same mg/Nm³ emission limit mean different real gas volumes in the EU vs. India, UAE, Indonesia, Thailand, Philippines, and Vietnam?",
+      "directAnswer": "Because 'Normal Cubic Meter' (Nm³) is defined at 0°C (273.15 K) in the EU and Malaysia, 20°C (293.15 K) under US EPA dscm rules, and 25°C (298.15 K) in India, UAE, Indonesia, Thailand, the Philippines, and Vietnam. That temperature gap creates a 9.15% concentration shift between 0°C and 25°C.",
+      "detail": "By the Ideal Gas Law, 1 Nm³ at 0°C expands to 1.0915 m³ at 25°C (298.15 / 273.15). Therefore, a measured stack concentration of 10.0 mg/m³ at 25°C converts to 10.92 mg/Nm³ at 0°C — potentially pushing a marginal scrubber out of compliance if an EPC vendor guarantees an EU 10 mg/Nm³ limit using 25°C spreadsheets. Always require vendors to state T_ref (0°C, 20°C, or 25°C), pressure (101.325 kPa), dry-vs-wet basis, and O2 reference percentage on every performance guarantee.",
+      "standardsCited": [
+        "EU Decision 2022/2427 (0°C)",
+        "Malaysia CAR 2014 (0°C)",
+        "US EPA 40 CFR Part 60/63 (20°C dscm)",
+        "Philippines DAO 2000-81 (25°C Ncm)",
+        "UAE Cabinet Resolution 12/2006 (25°C)"
+      ]
+    },
+    {
+      "id": "faq-02",
+      "category": "Regulatory & Units",
+      "question": "Which of the ten international jurisdictions enforce the strictest general stack limits for HCl, HF, and NH3?",
+      "directAnswer": "Indonesia (KepMenLH 13/1995 Lampiran V-B) enforces the strictest general statutory ammonia limit at 0.5 mg/m³ (~0.72 ppm) and a 5 mg/m³ HCl cap. The EU (WGC 2022/2427 and FMP 2022/2110) enforces <=1 mg/Nm³ HF and 1–10 mg/Nm³ HCl, UAE caps general HF at 2 mg/Nm³, and Vietnam's QCVN 19:2024 tightens new-plant HF to 3–5 mg/Nm³ and HCl to 6–15 mg/Nm³.",
+      "detail": "For new continuous steel pickling lines, the US EPA (40 CFR 63.1158) enforces 6 ppmv (~9.1 mg/dscm) HCl or 99% control, whereas existing lines are capped at 18 ppmv (~27.3 mg/dscm). By contrast, general baseline tables in Thailand (200 mg/Nm³ HCl) or India (35 mg/Nm³ HCl under Schedule VI) appear looser on paper, yet industrial estate EIAs (Map Ta Phut, IEAT) and Indian SPCB Consents to Operate routinely tighten site permits to 10–20 mg/Nm³.",
+      "standardsCited": [
+        "Indonesia KepMenLH 13/1995 Lampiran V-B",
+        "EU WGC BREF 2022/2427",
+        "EU FMP BREF 2022/2110",
+        "UAE Cabinet Resolution 12/2006",
+        "US EPA 40 CFR 63 Subpart CCC"
+      ]
+    },
+    {
+      "id": "faq-03",
+      "category": "Regulatory & Units",
+      "question": "How do you convert Indian cumtr/hr and mm WC into metric m³/h, Pa, and imperial CFM and in. WG?",
+      "directAnswer": "One cumtr/hr (cubic meters per hour) equals exactly 1.0 m³/h and 0.5886 CFM. For static pressure, 1 mm WC (millimeter water column) equals 9.80665 Pa (often rounded to 9.81 Pa) and 0.03937 in. WG (25.4 mm WC equals 1.0 in. WG).",
+      "detail": "Example: A 20,000 cumtr/hr (20,000 m³/h) scrubber operating at 120 mm WC total pressure drop equals 11,772 CFM at 1,177 Pa (4.72 in. WG). Always verify whether the RFQ flow rate is stated in Actual Cubic Meters per Hour (Am³/h / ACFM) at operating temperature and humidity or Normal Cubic Meters per Hour (Nm³/h / SCFM), because tower diameter and fan sizing MUST use actual volumetric flow (Am³/h), not normalized dry flow.",
+      "standardsCited": [
+        "ISO 5801 Fan Performance",
+        "CPCB Stack Monitoring Guidelines",
+        "US EPA Method 2"
+      ]
+    },
+    {
+      "id": "faq-04",
+      "category": "Regulatory & Units",
+      "question": "Can an industrial plant dilute exhaust air with ambient makeup air to pass a strict mg/Nm³ stack limit?",
+      "directAnswer": "No. Intentional air dilution to lower stack concentration is legally prohibited across major air regulations—explicitly codified in Malaysia CAR 2014 Regulation 14, EU IED BAT conclusions, US EPA 40 CFR 60.12 (circumvention ban), and Indian CPCB/SPCB compliance rules.",
+      "detail": "Beyond legal penalties, adding dilution air increases actual volumetric flow (Am³/h), forcing a larger scrubber diameter, larger blower motor kW, larger ducting, and higher total installed CAPEX/OPEX—while accomplishing zero reduction in total pollutant mass rate (kg/h). If exhaust temperature must be lowered, use adiabatic evaporative water quenching rather than cold ambient air bleed.",
+      "standardsCited": [
+        "Malaysia CAR 2014 Regulation 14",
+        "US EPA 40 CFR 60.12",
+        "EU IED 2010/75/EU"
+      ]
+    },
+    {
+      "id": "faq-05",
+      "category": "Chemical Safety & Materials",
+      "question": "Why must polypropylene (PP / PP-H) wet scrubbers never receive unquenched gas above 60°C?",
+      "directAnswer": "Standard homopolymer polypropylene (PP-H) loses over 40–50% of its structural tensile creep strength above 60°C (140°F) and softens rapidly near 80–90°C, causing shell ovalization, flange leakage, and random packing collapse under fan negative pressure and liquid weight.",
+      "detail": "At 20°C, PP-H exhibits ~32 MPa yield stress, but thermal derating under continuous acid/alkali exposure and vacuum suction (-1,500 to -3,000 Pa) makes 60°C the safe continuous structural ceiling for unsupported PP scrubber vessels and PP Tellerette/Pall packing. For streams entering above 60°C, install an upstream adiabatic quench zone fabricated from PVDF, PTFE-lined FRP, CPVC (up to ~80°C), or corrosion-resistant alloy, paired with dual redundant quench pumps and a high-temperature blower-trip interlock. Cross-check polymer limits in ChemResistDB.",
+      "standardsCited": [
+        "DVS 2205 Thermoplastic Tank Design",
+        "ChemResistDB Polymer Thermal Matrix"
+      ]
+    },
+    {
+      "id": "faq-06",
+      "category": "Chemical Safety & Materials",
+      "question": "Why is glass-fiber reinforced plastic (FRP) prohibited for hydrofluoric acid (HF) scrubbers?",
+      "directAnswer": "Hydrofluoric acid reacts directly with silica (SiO2) inside E-glass and C-glass reinforcing fibers to form volatile silicon tetrafluoride (SiF4) and fluorosilicic acid (H2SiF6), causing blistering, delamination, and sudden structural shell failure even when resin itself is acid-resistant.",
+      "detail": "Even a vinyl-ester FRP tower fitted with a synthetic Nexus/polyester veil becomes a catastrophic liability if mechanical abrasion, thermal cycling, or osmotic permeation allows trace HF (even 50–200 ppm) to reach structural glass layers. Likewise, ceramic saddles and standard borosilicate sight glasses are rapidly etched by HF. Specify virgin PP-H (<=60°C), solid PVDF, or dual-laminate thermoplastic-lined FRP (PVDF/PP liner bonded to structural FRP) with PP/PVDF random packing and polycarbonate/PFA level gauges.",
+      "standardsCited": [
+        "ASTM C582 FRP Chemical Equipment",
+        "EU FMP BREF 2022/2110",
+        "ChemResistDB HF Compatibility Data"
+      ]
+    },
+    {
+      "id": "faq-07",
+      "category": "Chemical Safety & Materials",
+      "question": "What happens if HCl and NH3 exhaust streams are ducted into the same wet scrubber?",
+      "directAnswer": "Gaseous HCl and NH3 react instantaneously in the gas phase to nucleate dense, sub-micron white ammonium chloride (NH4Cl) salt smoke (0.1–1.0 micron). Standard packed-bed wet scrubbers cannot capture sub-micron aerosols, causing severe packing fouling and a persistent white stack plume.",
+      "detail": "Furthermore, HCl scrubbing requires an alkaline sump (pH 8.5–10.5 with NaOH), whereas NH3 scrubbing requires an acidic sump (pH 2.0–4.0 with H2SO4). Mixing them in one tower makes simultaneous pH optimization chemically impossible and rapidly crusts spray nozzles, demisters, and fan impellers with solid NH4Cl. Always segregate acid (HCl/HF/H2SO4) and alkaline (NH3/amines) exhausts into completely separate ducting, scrubbers, and exhaust stacks positioned to prevent plume mixing at the roofline.",
+      "standardsCited": [
+        "EU WGC BREF 2022/2427 (Stream Segregation)",
+        "ASHRAE Industrial Ventilation Handbook"
+      ]
+    },
+    {
+      "id": "faq-08",
+      "category": "Chemical Safety & Materials",
+      "question": "What is the fatal chemical hazard of ducting cyanide plating exhaust with acid pickling exhaust?",
+      "directAnswer": "Mixing acidic mist or gas (HCl, H2SO4, HNO3) with alkaline cyanide mist (NaCN/KCN from electroplating tanks) generates lethal hydrogen cyanide (HCN) gas instantaneously inside ducts or scrubber sumps, creating an immediate life-safety hazard for plant personnel and stack testers.",
+      "detail": "At pH below 9.0, dissolved cyanide ions protonate to volatile HCN (boiling point 25.6°C, OSHA PEL 10 ppm, IDLH 50 ppm). Cyanide exhaust systems must have physically independent hoods, ducts, fans, and alkaline oxidative scrubbers maintained strictly at pH >=10.5 with NaOCl oxidation (converting CN- to cyanate CNO-), complete with dual pH interlocks and HCN gas detectors.",
+      "standardsCited": [
+        "OSHA 29 CFR 1910.1000",
+        "NIOSH IDLH Hydrogen Cyanide",
+        "EU WGC BAT 18 (HCN <=0.1–1 mg/Nm³)"
+      ]
+    },
+    {
+      "id": "faq-09",
+      "category": "Chemical Safety & Materials",
+      "question": "Can a standard aqueous wet scrubber remove hydrophobic VOCs like toluene, xylene, or dichloromethane?",
+      "directAnswer": "No. Standard water or caustic packed-bed wet scrubbers achieve under 5–15% removal on hydrophobic, non-polar VOCs (toluene, xylene, hexane, DCM) because of their high Henry's Law constants and low aqueous solubility. Use wet scrubbing only for water-soluble polar VOCs (e.g., methanol, acetone) or upstream acid pre-treatment.",
+      "detail": "When an exhaust contains both acid gas (HCl/SO2) and hydrophobic VOCs (common in pharmaceutical API and coating lines), deploy a hybrid train: alkaline wet scrubber first to remove corrosive acid gases, followed by a high-efficiency mist eliminator and 8–12°C gas reheat (dropping relative humidity below 50–60%) before granular activated carbon (GAC) beds, zeolite concentrators, or regenerative thermal oxidizers (RTO).",
+      "standardsCited": [
+        "EU WGC BAT 11 & BAT 16 (2022/2427)",
+        "Malaysia CAR 2014 Second Schedule NMVOC",
+        "US EPA 40 CFR 63 Subpart FFFF"
+      ]
+    },
+    {
+      "id": "faq-10",
+      "category": "Multi-Stage & Performance",
+      "question": "When is a 2-stage or 3-stage wet scrubber mandatory instead of a single-stage packed tower?",
+      "directAnswer": "Multi-stage scrubbing is required whenever the target stack limit is <=5 mg/Nm³ (such as Indonesia 5 mg/m³ HCl or EU BAT-AEL <=1 mg/Nm³ HF), ammonia limits fall below 1–5 ppmv (Indonesia 0.5 mg/m³), required removal efficiency exceeds 99%, or inlet gas contains mixed absorbable and oxidizable species.",
+      "detail": "In a single recirculating sump, dissolved salt accumulation (NaCl, (NH4)2SO4, NaF) and reagent equilibrium create a vapor-pressure floor that caps practical single-stage removal at roughly 95–98.5% under real industrial fouling. Splitting absorption into Stage 1 (bulk removal >95% with recycled reagent) and Stage 2/3 (low-TDS fresh polishing stage) resets equilibrium backpressure, prevents mist carryover of high-salt liquor, and protects compliance during inlet concentration spikes. Verify exact NTU/HTU stage height in OpenAbatement.",
+      "standardsCited": [
+        "Indonesia KepMenLH 13/1995 Lampiran V-B",
+        "EU WGC BREF 2022/2427",
+        "US EPA 40 CFR 63.1158"
+      ]
+    },
+    {
+      "id": "faq-11",
+      "category": "Multi-Stage & Performance",
+      "question": "What superficial gas velocity and liquid-to-gas (L/G) ratio prevent flooding in a counter-current packed scrubber?",
+      "directAnswer": "Conservative industrial counter-current packed-bed scrubbers operate at a superficial gas velocity of 1.5–2.0 m/s (300–400 fpm) and a liquid-to-gas (L/G) ratio of 1.5–3.0 L/m³ (11–22 gpm per 1,000 CFM), staying safely below 65–70% of the hydraulic flooding limit.",
+      "detail": "Overspeeding gas above 2.5 m/s to shrink tower diameter and cut quote price is the single most common low-bid trap: excessive gas shear holds up scrubbing liquor in the packing voids, spikes static pressure drop across the blower, triggers liquid flooding, and blows caustic droplets past the mist eliminator into the stack. Run detailed Eckert Generalized Pressure Drop Correlation (GPDC) flooding checks in the companion OpenAbatement Python library.",
+      "standardsCited": [
+        "US EPA Air Pollution Control Cost Manual (Wet Scrubbers)",
+        "Perry's Chemical Engineers' Handbook",
+        "OpenAbatement Hydraulic Sizing Module"
+      ]
+    },
+    {
+      "id": "faq-12",
+      "category": "Multi-Stage & Performance",
+      "question": "Why does a standard packed scrubber struggle to remove sulfuric acid mist (H2SO4) below 20 mg/Nm³?",
+      "directAnswer": "Sulfuric acid exits heated pickling, anodizing, and acid-plant processes largely as sub-micron condensed aerosols (0.3–3.0 microns) rather than true gas molecules. Random tower packing relies on gas-phase diffusion and inertial impaction above 5 microns, allowing fine mist droplets to slip straight through.",
+      "detail": "To comply reliably with India CPCB (50 mg/Nm³), Thailand MOI (25 ppm), US EPA NSPS Subpart H (0.075 kg/t), or EU FMP (<1–6 mg/Nm³ SOx), pair the wet scrubber with a multi-stage high-velocity chevron + knitted mesh pad demister (for >3 micron mist) or a Brownian-diffusion fiber-bed candle filter / wet electrostatic precipitator (WESP) for sub-micron aerosols, budgeting 1,800–3,500 Pa (185–355 mm WC) fan static pressure.",
+      "standardsCited": [
+        "India CPCB Schedule VI Part D",
+        "US EPA 40 CFR 60.83 & Method 8",
+        "EU FMP BREF 2022/2110"
+      ]
+    },
+    {
+      "id": "faq-13",
+      "category": "Containerization & Shipping",
+      "question": "What is the maximum wet scrubber diameter that fits inside a standard 40HQ ISO shipping container?",
+      "directAnswer": "The practical maximum single-piece cylindrical scrubber diameter for a standard 40ft High Cube (40HQ) container is 2,200 mm (7.2 ft) shell ID—corresponding to roughly 24,000 m³/h (14,126 CFM) at 1.75 m/s gas velocity—because standard ISO 40HQ door width is 2,340 mm.",
+      "detail": "Although internal wall-to-wall width is ~2,352 mm and door height is ~2,585 mm, external stiffener rings, manway collars, nozzle stubs, and timber crating easily add 120–160 mm to bare shell ID. Any single-piece tower above 2,200 mm shell ID (roughly >24,000–25,000 m³/h) cannot enter a 40HQ container door, forcing an expensive Open-Top (OT) or Flat-Rack (FR) out-of-gauge booking that typically inflates ocean freight by 2.2x to 4.0x.",
+      "standardsCited": [
+        "ISO 668 Series 1 Freight Containers (1AAA 40HQ)",
+        "Hapag-Lloyd / Maersk 40HC Door Spec (2,340 x 2,585 mm)"
+      ]
+    },
+    {
+      "id": "faq-14",
+      "category": "Containerization & Shipping",
+      "question": "How do bolted flanged split-shell scrubbers eliminate out-of-gauge ocean freight for >25,000 m³/h systems?",
+      "directAnswer": "For towers from 2,300 mm to 3,600 mm diameter (25,000–60,000 m³/h), fabricating the PP-H or FRP vessel in factory hydro-tested, CNC-drilled semicircular or quadrant bolted flanged modules lets the entire disassembled shell nest inside standard 40HQ dry containers—cutting sea freight by 45–65%.",
+      "detail": "Site assembly requires only stainless/titanium-bolted EPDM/Viton full-face flange gaskets and torque wrenches—avoiding expensive field extrusion welding or on-site FRP hand layup in dusty plant environments. Alternatively, for flows of 30,000–48,000 m³/h, twin parallel 2,000–2,200 mm single-piece 40HQ towers deliver zero field shell assembly plus built-in N+1 turndown redundancy.",
+      "standardsCited": [
+        "ISO 668 Containerization Envelope",
+        "DVS 2205 Flanged Thermoplastic Assemblies"
+      ]
+    },
+    {
+      "id": "faq-15",
+      "category": "Containerization & Shipping",
+      "question": "What else should fit inside the same 40HQ container alongside a scrubber vessel to maximize export freight ROI?",
+      "directAnswer": "Packing loose random media (Pall rings / Tellerettes) in jumbo bags, spray headers, mist eliminator cartridges, PP/FRP centrifugal blowers, recirculation pumps, and pre-wired pH/ORP dosing skids inside the void space of the scrubber shell and container nose cuts landed CIF cost by 12–20%.",
+      "detail": "Because a hollow cylindrical scrubber shell contains 15–35 m³ of dead air volume during ocean transit, experienced export engineers pre-load bagged packing media and crated piping inside the tower body (properly padded to avoid damaging internal packing support grids) and mount pump/dosing skids on removable steel rails in the remaining container length (12,032 mm internal length).",
+      "standardsCited": [
+        "CTU Code (IMO/ILO/UNECE Packing of Cargo Transport Units)"
+      ]
+    },
+    {
+      "id": "faq-16",
+      "category": "EPC Bid Auditing",
+      "question": "What are the top three engineering red flags in an unusually cheap industrial wet scrubber EPC quotation?",
+      "directAnswer": "The top three cost-cutting traps are: (1) undersized tower diameter pushing superficial gas velocity above 2.5–3.0 m/s (causing flooding and mist carryover), (2) thin recycled PP regrind shells (<8–10 mm) that crack under UV and vacuum, and (3) omitting automated pH/ORP dosing, packing depth specs, or quench cooling above 60°C.",
+      "detail": "Low-bid quotations frequently hide 30–40% cheaper CAPEX by quoting a 1,400 mm tower for 20,000 m³/h (3.6 m/s—guaranteed flooding), substituting 0.8 m packing depth instead of 2.0–2.4 m, supplying bare PVC pipe with drilled holes instead of spiral full-cone PVDF/PP nozzles, and excluding acid-resistant demisters or stack sampling ports. Always audit bids on equalized superficial velocity, empty-bed residence time (EBRT >=1.5–2.5 s), shell wall thickness, and verified resin grade.",
+      "standardsCited": [
+        "DVS 2205 Wall Thickness Rules",
+        "US EPA Wet Scrubber Inspection Manual"
+      ]
+    },
+    {
+      "id": "faq-17",
+      "category": "EPC Bid Auditing",
+      "question": "How do you verify whether a supplier's PP-H sheet is virgin resin versus brittle recycled regrind?",
+      "directAnswer": "Require Mill Test Certificates (MTC) citing ISO 1872 / DIN 8077-8078 virgin homopolymer PP-H (density 0.905–0.915 g/cm³, MFR 0.3–0.6 g/10 min at 230°C/2.16 kg), uniform extrusion color (RAL 7032 grey or natural), weld-factor spark testing, and ultrasonic wall-thickness readings before shipment.",
+      "detail": "Recycled PP regrind exhibits high Melt Flow Rate (>2.0 g/10 min), dark/speckled discoloration, low notched Izod impact strength, and severe environmental stress cracking (ESC) when exposed to NaOCl, hot HCl, or Middle East/Indian UV sunlight. Specify UV-stabilized virgin PP-H and mandate pre-shipment hydrostatic leak testing of the sump and 100% high-voltage spark testing on all butt and extrusion welds.",
+      "standardsCited": [
+        "DIN 8077 / 8078 PP Pipe & Sheet Standards",
+        "DVS 2207 Thermoplastic Welding Inspection"
+      ]
+    },
+    {
+      "id": "faq-18",
+      "category": "EPC Bid Auditing",
+      "question": "What stack testing ports and process instrumentation must be included in an EPC scrubber scope for regulatory sign-off?",
+      "directAnswer": "Every compliance-grade scrubber must include USEPA Method 1 / ISO 9096 compliant stack sampling ports (8D downstream, 2D upstream of flow disturbances), differential pressure transmitters across packing and demister, liquid flow meters, pH/ORP controllers, low-level pump protection, and sump temperature transmitters.",
+      "detail": "Omitting compliant sampling ports and access platforms delays Environmental Permit to Operate (EPO/CTO/PTO) commissioning by weeks and triggers costly field retrofits. In jurisdictions like US EPA Subpart CCC (40 CFR 63.1162), Saudi NCEC/RCER, and India CPCB 17-category industries, continuous monitoring of scrubber recirculation flow, makeup water rate, or differential pressure is legally enforceable proof of continuous compliance.",
+      "standardsCited": [
+        "US EPA Method 1 & 40 CFR 63.1162",
+        "ISO 9096 Stationary Source Emissions",
+        "CPCB OCEMS Guidelines"
+      ]
+    },
+    {
+      "id": "faq-19",
+      "category": "Regulatory & Units",
+      "question": "How do Vietnam MONRE's Kp and Kv multipliers tighten actual allowable stack limits (Cmax = C × Kp × Kv)?",
+      "directAnswer": "Under Vietnam MONRE regulations, the legal stack cap is Cmax = C × Kp × Kv (at 25°C, 760 mmHg dry). Exhaust flows above 20,000 m³/h trigger Kp = 0.9 (>100,000 m³/h triggers 0.8), while urban-adjacent or protected zones apply Kv = 0.6–0.8—reducing allowable outlet concentrations by up to 52%.",
+      "detail": "In QCVN 19:2009/BTNMT, designated industrial zones carry Kv = 1.0, rural areas carry 1.2, and mountainous rural areas 1.4, whereas Special/Class-I inner cities and areas within 2 km of protected zones drop to Kv = 0.6 (and Class II–IV urban / Class-I suburbs drop to Kv = 0.8). For example, a 30,000 m³/h plating scrubber in a Class-I suburban industrial park (Kp = 0.9, Kv = 0.8) multiplies its baseline concentration C by 0.72—turning a 50 mg/Nm³ HCl baseline into 36 mg/Nm³ and a 7.5 mg/Nm³ H2S baseline into 5.4 mg/Nm³.",
+      "standardsCited": [
+        "Vietnam QCVN 19:2009/BTNMT (Tables 1, 2 & 3)",
+        "Vietnam QCVN 19:2024/BTNMT (Circular 45/2024/TT-BTNMT)"
+      ]
+    },
+    {
+      "id": "faq-20",
+      "category": "Regulatory & Units",
+      "question": "What changed when Vietnam QCVN 19:2024/BTNMT took effect on July 1, 2025, and how does the 2031–2032 transition affect factory scrubbers?",
+      "directAnswer": "Effective July 1, 2025 (Circular 45/2024/TT-BTNMT), QCVN 19:2024/BTNMT unified and replaced QCVN 19:2009 and QCVN 20:2009 with stricter environmental-zoning Columns A, B, and C. All new/expanded projects must comply immediately, while existing facilities approved before July 1, 2025 must upgrade fully by January 1, 2032.",
+      "detail": "Column A applies to strictly protected zones, Column B applies to emission-restricted zones (and serves as the default if zoning is unspecified), and Column C applies to remaining areas. Key inorganic thresholds tightened markedly compared to legacy QCVN 19:2009 Column B: HCl dropped from 50 mg/Nm³ to 6–10 mg/Nm³ (HCl production/recovery) and ~15 mg/Nm³ (general Col B), NH3 dropped from 50 mg/Nm³ to 15/25/30 mg/Nm³ (Col A/B/C), HF tightened from 20 mg/Nm³ to ~3–5 mg/Nm³ (Col B), and H2SO4 mist dropped from 50 mg/Nm³ to ~20 mg/Nm³—making 2-stage wet scrubbing and high-efficiency demisters essential for new Vietnam electronics, PCB, and surface-finishing plants.",
+      "standardsCited": [
+        "Vietnam Circular 45/2024/TT-BTNMT",
+        "Vietnam QCVN 19:2024/BTNMT",
+        "Vietnam QCVN 19:2009/BTNMT & QCVN 20:2009/BTNMT"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" role="img" aria-labelledby="container-title container-desc">
+  <title id="container-title">40HQ Shipping Container Scrubber Clearance Threshold: 2.2m Single-Piece vs Flanged Split-Shell</title>
+  <desc id="container-desc">Engineering comparison diagram illustrating sea-freight containerization limits for industrial wet scrubbers inside a standard ISO 40ft High-Cube (40HQ) container (internal width 2.35 m, door opening 2.34 m wide by 2.58 m high). Left panel shows Case A: tower diameter less than or equal to 2.20 m fits as a factory-welded single-piece shell on skids with zero out-of-gauge surcharge. Right panel shows Case B: tower diameter above 2.20 m exceeds the 2.34 m door width, triggering Open-Top or Flat-Rack freight surcharges unless fabricated as a CNC-drilled bolted flanged split-shell or split into dual parallel towers.</desc>
+
+  <defs>
+    <marker id="dim-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0f1c2e"/>
+    </marker>
+    <marker id="dim-arrow-red" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#b91c1c"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas & Outer Frame -->
+  <rect x="0" y="0" width="960" height="520" fill="#ffffff"/>
+  <rect x="10" y="10" width="940" height="500" fill="none" stroke="#cfd9e4" stroke-width="1.5"/>
+
+  <!-- Header Strip -->
+  <rect x="10" y="10" width="940" height="44" fill="#f0f3f7" stroke="#cfd9e4" stroke-width="1"/>
+  <text x="26" y="37" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#0f1c2e">FIG 2. ISO 40HQ CONTAINER CLEARANCE THRESHOLD (Ø 2.20 m) — EXPORT LOGISTICS ECONOMICS</text>
+  <text x="934" y="37" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#516072">DOOR: 2.34 m W × 2.58 m H | INT: 12.03 m L</text>
+
+  <!-- LEFT PANEL: CASE A (<= 2.20 m Single-Piece) -->
+  <rect x="26" y="70" width="444" height="362" rx="3" fill="#fafbfd" stroke="#b4e2c2" stroke-width="1.5"/>
+  <rect x="26" y="70" width="444" height="32" fill="#f0fdf4" stroke="#b4e2c2" stroke-width="1"/>
+  <text x="42" y="91" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#14532d">CASE A: TOWER Ø &lt;= 2.20 m — SINGLE-PIECE 40HQ FCL</text>
+
+  <!-- 40HQ Rear Door Cross-Section (Left) -->
+  <rect x="148" y="126" width="200" height="202" fill="#ffffff" stroke="#0f1c2e" stroke-width="2.5"/>
+  <!-- Container Corrugation Marks -->
+  <line x1="142" y1="126" x2="142" y2="328" stroke="#9fb0c4" stroke-width="2" stroke-dasharray="8,6"/>
+  <line x1="354" y1="126" x2="354" y2="328" stroke="#9fb0c4" stroke-width="2" stroke-dasharray="8,6"/>
+
+  <!-- Width Dimension Line (2.34 m Door Opening) -->
+  <line x1="148" y1="114" x2="348" y2="114" stroke="#0f1c2e" stroke-width="1.2" marker-start="url(#dim-arrow)" marker-end="url(#dim-arrow)"/>
+  <text x="248" y="110" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#0f1c2e">40HQ Door Width: 2.34 m</text>
+
+  <!-- Height Dimension Line (2.58 m Door Height) -->
+  <line x1="128" y1="126" x2="128" y2="328" stroke="#0f1c2e" stroke-width="1.2" marker-start="url(#dim-arrow)" marker-end="url(#dim-arrow)"/>
+  <text x="118" y="232" text-anchor="middle" transform="rotate(-90 118 232)" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#0f1c2e">Door Height: 2.58 m</text>
+
+  <!-- Single-Piece Scrubber Cross-Section Circle (<= 2.20 m) -->
+  <circle cx="248" cy="222" r="82" fill="#eef5fc" stroke="#0e4d92" stroke-width="3"/>
+  <circle cx="248" cy="222" r="72" fill="none" stroke="#b6d1ec" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <!-- Diameter Arrow Inside Circle -->
+  <line x1="170" y1="222" x2="326" y2="222" stroke="#15803d" stroke-width="1.5" marker-start="url(#dim-arrow)" marker-end="url(#dim-arrow)"/>
+  <rect x="200" y="206" width="96" height="30" rx="2" fill="#ffffff" stroke="#b4e2c2"/>
+  <text x="248" y="219" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#14532d">Ø &lt;= 2.20 m</text>
+  <text x="248" y="231" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" fill="#516072">Monolithic Shell</text>
+
+  <!-- Low-Profile Steel Shipping Cradle -->
+  <path d="M 180 304 L 204 294 L 292 294 L 316 304 L 316 326 L 180 326 Z" fill="#cfd9e4" stroke="#0f1c2e" stroke-width="1.5"/>
+  <text x="248" y="319" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#0f1c2e">LOW-PROFILE SKID CRADLE (~150 mm)</text>
+
+  <!-- Clearance Annotation -->
+  <text x="366" y="218" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#15803d">70 mm+</text>
+  <text x="366" y="232" font-family="system-ui, sans-serif" font-size="10" fill="#2e3d52">side clearance</text>
+  <text x="366" y="245" font-family="system-ui, sans-serif" font-size="10" fill="#2e3d52">per wall</text>
+
+  <!-- Case A Summary Box -->
+  <rect x="42" y="344" width="412" height="74" rx="2" fill="#ffffff" stroke="#cfd9e4"/>
+  <text x="54" y="363" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#15803d">STATUS: STANDARD 40HQ DRY-VAN — ZERO OOG SURCHARGE</text>
+  <text x="54" y="381" font-family="system-ui, sans-serif" font-size="11" fill="#2e3d52">• Factory-welded &amp; hydro-tested monolith; fastest crane lift on site</text>
+  <text x="54" y="397" font-family="system-ui, sans-serif" font-size="11" fill="#2e3d52">• Covers single-tower flows up to ~22,000–25,000 m³/h (at 1.6–1.8 m/s)</text>
+  <text x="54" y="412" font-family="system-ui, sans-serif" font-size="11" fill="#2e3d52">• Nozzles &amp; manways recessed or shipped bolt-on to clear 2.34 m door</text>
+
+  <!-- RIGHT PANEL: CASE B (> 2.20 m Split-Shell Solution) -->
+  <rect x="490" y="70" width="444" height="362" rx="3" fill="#fafbfd" stroke="#f3d28c" stroke-width="1.5"/>
+  <rect x="490" y="70" width="444" height="32" fill="#fffbeb" stroke="#f3d28c" stroke-width="1"/>
+  <text x="506" y="91" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#78350f">CASE B: TOWER Ø &gt; 2.20 m — BOLTED SPLIT-SHELL SOLUTION</text>
+
+  <!-- Sub-diagram B1: OOG Warning (Left Half of Right Panel) -->
+  <text x="598" y="122" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#b91c1c">MONOLITH &gt;2.20 m = OOG CLASH</text>
+  <rect x="536" y="132" width="124" height="142" fill="#ffffff" stroke="#0f1c2e" stroke-width="2" stroke-dasharray="4,2"/>
+  <!-- Oversized Circle Breaking Container Walls -->
+  <circle cx="598" cy="204" r="76" fill="#fef2f2" fill-opacity="0.7" stroke="#b91c1c" stroke-width="2.5"/>
+  <line x1="522" y1="204" x2="674" y2="204" stroke="#b91c1c" stroke-width="1.5" marker-start="url(#dim-arrow-red)" marker-end="url(#dim-arrow-red)"/>
+  <rect x="556" y="191" width="84" height="26" rx="2" fill="#ffffff" stroke="#f5bcbc"/>
+  <text x="598" y="207" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#b91c1c">Ø 2.6–3.4 m</text>
+  <text x="598" y="294" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#b91c1c">Exceeds 2.34 m Door</text>
+  <text x="598" y="309" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#7f1d1d">Open-Top / Flat-Rack Freight</text>
+  <text x="598" y="323" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#b91c1c">+150% to +300% Cost</text>
+
+  <!-- Divider Arrow -->
+  <line x1="686" y1="204" x2="714" y2="204" stroke="#0e4d92" stroke-width="2.5" marker-end="url(#dim-arrow)"/>
+
+  <!-- Sub-diagram B2: Nested Bolted Flanged Split-Shell inside 40HQ -->
+  <text x="822" y="122" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#0e4d92">FLANGED SPLIT-SHELL NESTING</text>
+  <rect x="734" y="132" width="176" height="142" fill="#ffffff" stroke="#0f1c2e" stroke-width="2.2"/>
+
+  <!-- Two Semi-Cylindrical Flanged Arcs Nested Safely Inside 40HQ -->
+  <!-- Upper Nested Half-Shell with Bolted Flanges -->
+  <path d="M 756 202 A 66 56 0 0 1 888 202" fill="#eef5fc" stroke="#0e4d92" stroke-width="3"/>
+  <line x1="746" y1="202" x2="764" y2="202" stroke="#0f1c2e" stroke-width="4"/>
+  <line x1="880" y1="202" x2="898" y2="202" stroke="#0f1c2e" stroke-width="4"/>
+  <!-- Lower Nested Half-Shell with Bolted Flanges -->
+  <path d="M 756 254 A 66 56 0 0 1 888 254" fill="#ebf6f6" stroke="#0d6969" stroke-width="3"/>
+  <line x1="746" y1="254" x2="764" y2="254" stroke="#0f1c2e" stroke-width="4"/>
+  <line x1="880" y1="254" x2="898" y2="254" stroke="#0f1c2e" stroke-width="4"/>
+  <!-- Bolt Hole Callout Dots -->
+  <circle cx="751" cy="202" r="2.2" fill="#b45309"/>
+  <circle cx="893" cy="202" r="2.2" fill="#b45309"/>
+  <circle cx="751" cy="254" r="2.2" fill="#b45309"/>
+  <circle cx="893" cy="254" r="2.2" fill="#b45309"/>
+
+  <text x="822" y="183" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#0e4d92">HALF-SHELL A</text>
+  <text x="822" y="236" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#0d6969">HALF-SHELL B</text>
+  <text x="822" y="294" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#0d6969">Fits Inside Standard 40HQ</text>
+  <text x="822" y="309" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#2e3d52">CNC-Drilled Flanges + EPDM/PTFE</text>
+  <text x="822" y="323" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#0e4d92">Field-Bolted &amp; Seam-Welded</text>
+
+  <!-- Case B Summary Box -->
+  <rect x="506" y="344" width="412" height="74" rx="2" fill="#ffffff" stroke="#cfd9e4"/>
+  <text x="518" y="363" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#b45309">ENGINEERING ACTION FOR DIAMETERS &gt; 2.20 m</text>
+  <text x="518" y="381" font-family="system-ui, sans-serif" font-size="11" fill="#2e3d52">• Option 1: Bolted flanged split-shell with EPDM/PTFE gaskets + SS316 bolts</text>
+  <text x="518" y="397" font-family="system-ui, sans-serif" font-size="11" fill="#2e3d52">• Option 2: Dual parallel Ø 2.0–2.2 m towers (adds N+1 maintenance redundancy)</text>
+  <text x="518" y="412" font-family="system-ui, sans-serif" font-size="11" fill="#2e3d52">• Verify port crane capacity &amp; inland bridge clearances before ordering OOG</text>
+
+  <!-- Bottom Reference Decision Scale -->
+  <rect x="26" y="446" width="908" height="50" rx="2" fill="#f0f3f7" stroke="#cfd9e4"/>
+  <text x="42" y="467" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0f1c2e">QUICK AIRFLOW → CONTAINER MATRIX (AT Vs ≈ 1.75 m/s):</text>
+  <text x="42" y="486" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#14532d">5,000–22,000 m³/h (Ø 1.0–2.1 m) → 1× Single-Piece 40HQ</text>
+  <text x="458" y="486" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#b45309">| 25,000–60,000+ m³/h (Ø &gt; 2.2 m) → Bolted Split-Shell or 2× Parallel 40HQ</text>
+</svg>

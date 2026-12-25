@@ -1,0 +1,72 @@
+name: GEO Audit CI (Dual-Mode & Preset Verification)
+
+on:
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: "geo-audit-ci-${{ github.ref }}"
+  cancel-in-progress: true
+
+jobs:
+  audit-deploy-modes:
+    name: Build & Audit (${{ matrix.mode }} mode)
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        mode:
+          - ghpages
+          - cname
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Build site in ${{ matrix.mode }} mode
+        run: npm run build:${{ matrix.mode }}
+
+      - name: Run GEO & Redline Self-Check (${{ matrix.mode }})
+        run: npm run check:${{ matrix.mode }}
+
+      - name: Validate IndexNow sitemap extraction (${{ matrix.mode }})
+        run: npm run indexnow:dry
+
+  audit-division-presets:
+    name: Verify Division Preset (${{ matrix.preset }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        preset:
+          - air-emissions
+          - pickling-tank
+          - xicheng-lab
+          - plastic-xc
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Build & audit preset (${{ matrix.preset }}) in ghpages mode
+        run: |
+          node scripts/build.mjs --mode=ghpages --preset=${{ matrix.preset }}
+          node scripts/geo-self-check.mjs --mode=ghpages --preset=${{ matrix.preset }}
+
+      - name: Build & audit preset (${{ matrix.preset }}) in cname mode
+        run: |
+          node scripts/build.mjs --mode=cname --preset=${{ matrix.preset }}
+          node scripts/geo-self-check.mjs --mode=cname --preset=${{ matrix.preset }}

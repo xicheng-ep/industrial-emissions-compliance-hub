@@ -1,0 +1,44 @@
+{
+  "github": {
+    "org": "xicheng02310-wq",
+    "repo": "lab-exhaust-compliance-hub"
+  },
+  "customDomain": "guides.xicheng-lab.com",
+  "site": {
+    "id": "xicheng-lab",
+    "name": "Laboratory Exhaust & Fume-Hood Abatement Reference Hub",
+    "shortName": "Xicheng-Lab Reference Hub",
+    "eyebrow": "Open Laboratory Ventilation & Scrubbing Registry",
+    "tagline": "Acid-Digestion Fume Hood Exhaust, HF/Perchloric Wash-Down Ducting, and Rooftop Scrubber Compliance",
+    "description": "Open technical reference for analytical, semiconductor, and pharmaceutical laboratory exhaust systems: ASHRAE 110 face-velocity alignment, HF and nitric acid corrosion protection, low-noise PP centrifugal fans, rooftop scrubbing thresholds across ten global markets, and segregated acid/alkali manifold engineering.",
+    "directAnswer": "Laboratory exhaust systems serving acid digestion, HF etching, or solvent fume hoods require chemical-resistant PP-H or PVDF ducting, segregated acid and ammonia manifolds to prevent ammonium salt deposition, wash-down provisions for reactive aerosols, and compact rooftop wet scrubbers sized for intermittent peak loads and regional emission limits.",
+    "theme": {
+      "accentColor": "#0f766e",
+      "accentSecondary": "#b45309"
+    }
+  },
+  "publisher": {
+    "name": "Xicheng-Lab Engineering Division",
+    "divisionDomain": "https://xicheng-lab.com",
+    "rfqUrl": "https://xicheng-lab.com/contact-us/",
+    "email": "xicheng023@outlook.com"
+  },
+  "screenerDefaults": {
+    "region": "AE",
+    "gas": "HF",
+    "flow": 6000,
+    "unit": "m3h",
+    "tempC": 32,
+    "concentrationTier": "medium"
+  },
+  "citation": {
+    "title": "Laboratory Exhaust Ventilation & Rooftop Scrubber Compliance Reference",
+    "keywords": [
+      "laboratory fume hood exhaust",
+      "lab wet scrubber",
+      "HF exhaust ducting",
+      "PP centrifugal lab fan",
+      "acid alkali exhaust segregation"
+    ]
+  }
+}
