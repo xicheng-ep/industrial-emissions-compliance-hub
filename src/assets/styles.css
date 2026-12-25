@@ -73,7 +73,7 @@
 
   --radius: 2px;
   --header-h: 68px;
-  --container-max: 1360px;
+  --container-max: 1440px;
   --section-py: clamp(2.75rem, 4.6vw, 4.25rem);
 }
 
@@ -236,7 +236,7 @@ pre code {
   width: 100%;
   max-width: var(--container-max);
   margin-inline: auto;
-  padding-inline: clamp(1rem, 2.8vw, 2.25rem);
+  padding-inline: clamp(1.25rem, 3vw, 2.75rem);
 }
 
 /* --------------------------------------------------------------------------
@@ -664,15 +664,15 @@ body.page-standards .header-cta-desktop {
 }
 
 /* --------------------------------------------------------------------------
-   7. Full-Bleed Architectural Homepage Hero & 4-KPI Hairline Strip (Home)
+   7. Borderless Cinematic Full-Bleed Homepage Hero & 4-KPI Hairline Strip
    -------------------------------------------------------------------------- */
 .editorial-hero {
   position: relative;
   overflow: hidden;
-  min-block-size: clamp(480px, 60vh, 620px);
+  min-block-size: clamp(500px, 62vh, 640px);
   display: flex;
   align-items: center;
-  background: #e8eef4;
+  background: #0f1c2e;
   border-bottom: 1px solid var(--border-std);
   padding: 0;
 }
@@ -683,9 +683,23 @@ body.page-standards .header-cta-desktop {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 60% 42%;
+  object-position: center 52%;
   z-index: 0;
   display: block;
+}
+
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    90deg,
+    rgba(11, 22, 38, 0.84) 0%,
+    rgba(11, 22, 38, 0.62) 38%,
+    rgba(11, 22, 38, 0.16) 72%,
+    rgba(11, 22, 38, 0.04) 100%
+  );
+  pointer-events: none;
 }
 
 .hero-inner {
@@ -695,52 +709,74 @@ body.page-standards .header-cta-desktop {
   padding-block: clamp(2.5rem, 4.5vw, 3.75rem);
 }
 
-.hero-panel {
-  max-width: 560px;
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.96);
-  border-left: 3px solid var(--brand-primary);
-  border-radius: var(--radius);
-  padding: clamp(1.6rem, 2.5vw, 2.25rem);
-  box-shadow: 0 12px 36px rgba(15, 23, 42, 0.12);
+.hero-copy {
+  position: relative;
+  z-index: 2;
+  max-width: 640px;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
 }
 
-.hero-panel h1 {
-  font-size: clamp(1.85rem, 2.6vw, 2.5rem);
-  line-height: 1.14;
-  margin-bottom: 0.85rem;
+.hero-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.785rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.82);
+  margin: 0 0 0.65rem;
+}
+
+.hero-copy h1 {
+  font-size: clamp(2.15rem, 3.1vw, 3.15rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+  text-wrap: balance;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.22);
+  margin: 0 0 1rem;
 }
 
 .hero-abstract {
-  font-size: 0.95rem;
-  line-height: 1.58;
-  color: var(--ink-secondary);
-  margin-bottom: 1.35rem;
+  font-size: 1.02rem;
+  line-height: 1.56;
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 54ch;
+  margin: 0 0 1.5rem;
 }
 
 .hero-cta-row {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 0.7rem;
+  gap: 0.75rem;
 }
 
-.hero-plaque {
-  position: absolute;
-  right: clamp(1rem, 2.5vw, 2rem);
-  bottom: 1rem;
-  z-index: 2;
-  margin: 0;
-  background: rgba(255, 255, 255, 0.92);
-  color: var(--ink-secondary);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  line-height: 1.35;
-  padding: 0.35rem 0.7rem;
-  border: 1px solid rgba(207, 215, 224, 0.92);
-  border-radius: var(--radius);
+.btn-hero-primary {
+  background: #0066be;
+  border-color: #0066be;
+  color: #ffffff;
+}
+
+.btn-hero-primary:hover {
+  background: #00529b;
+  border-color: #00529b;
+  color: #ffffff;
+}
+
+.btn-hero-outline {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.72);
+  color: #ffffff;
+}
+
+.btn-hero-outline:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: #ffffff;
+  color: #ffffff;
 }
 
 /* Unobstructed Photography Frame */
@@ -2803,12 +2839,6 @@ body.page-standards .geo-answer-text {
   }
 }
 
-@media (max-width: 1023px) {
-  .hero-plaque {
-    display: none;
-  }
-}
-
 @media (max-width: 860px) {
   .editorial-hero {
     display: flex;
@@ -2818,29 +2848,67 @@ body.page-standards .geo-answer-text {
     background: var(--bg-canvas);
   }
 
+  .hero-scrim {
+    display: none;
+  }
+
   .hero-bg-img {
     position: static;
     width: 100%;
     height: auto;
     aspect-ratio: 16 / 10;
     object-fit: cover;
-    object-position: 60% 42%;
+    object-position: center 52%;
   }
 
   .hero-inner {
     padding-block: 0;
   }
 
-  .hero-panel {
+  .hero-copy {
     max-width: 100%;
-    background: var(--bg-canvas);
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    border: 0;
+    padding: 1.35rem 0 1.65rem;
     border-top: 3px solid var(--brand-primary);
-    border-radius: 0;
-    box-shadow: none;
-    padding: 1.25rem 0 1.5rem;
+  }
+
+  .hero-eyebrow {
+    color: var(--brand-primary);
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(1.75rem, 6.2vw, 2.25rem);
+    color: var(--ink-primary);
+    text-shadow: none;
+  }
+
+  .hero-abstract {
+    font-size: 0.95rem;
+    color: var(--ink-secondary);
+    max-width: 100%;
+  }
+
+  .btn-hero-primary {
+    background: var(--brand-primary);
+    border-color: var(--brand-primary);
+    color: #ffffff;
+  }
+
+  .btn-hero-primary:hover {
+    background: var(--brand-hover);
+    border-color: var(--brand-hover);
+    color: #ffffff;
+  }
+
+  .btn-hero-outline {
+    background: var(--bg-canvas);
+    border-color: var(--ink-primary);
+    color: var(--ink-primary);
+  }
+
+  .btn-hero-outline:hover {
+    background: var(--bg-stone);
+    border-color: var(--brand-primary);
+    color: var(--brand-primary);
   }
 
   .primary-nav {
@@ -3078,6 +3146,8 @@ body.page-standards .geo-answer-text {
   .site-header,
   .site-footer,
   .no-print,
+  .hero-bg-img,
+  .hero-scrim,
   .screener-inputs,
   .workbench-bar,
   .table-toolbar,
@@ -3086,6 +3156,18 @@ body.page-standards .geo-answer-text {
   .mobile-nav-details,
   .oem-handoff-bar {
     display: none !important;
+  }
+
+  .editorial-hero {
+    background: #ffffff !important;
+    min-block-size: auto !important;
+  }
+
+  .hero-copy h1,
+  .hero-eyebrow,
+  .hero-abstract {
+    color: #111827 !important;
+    text-shadow: none !important;
   }
 
   .container {
