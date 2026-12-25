@@ -19,9 +19,13 @@
   },
   "publisher": {
     "name": "Xicheng-Lab Engineering Division",
-    "divisionDomain": "https://xicheng-lab.com",
+    "url": "https://xicheng-lab.com",
+    "divisionDomain": "xicheng-lab.com",
     "rfqUrl": "https://xicheng-lab.com/contact-us/",
-    "email": "xicheng023@outlook.com"
+    "email": "xicheng023@outlook.com",
+    "parentOrganization": {
+      "url": "https://plastic-xc.com"
+    }
   },
   "screenerDefaults": {
     "region": "AE",

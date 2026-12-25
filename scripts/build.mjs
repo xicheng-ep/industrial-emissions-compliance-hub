@@ -111,6 +111,13 @@ async function copyDirRecursive(src, dest) {
   return count;
 }
 
+function ensureHttpsUrl(val, fallback = 'https://plastic-xc.com') {
+  const s = String(val ?? '').trim();
+  if (!s) return fallback;
+  if (/^https?:\/\//i.test(s)) return s.replace(/\/+$/, '');
+  return `https://${s.replace(/^\/+|\/+$/g, '')}`;
+}
+
 function resolveRuntimeConfig(rawConfig, cliArgs) {
   const deployMode = cliArgs.mode || rawConfig.deployMode || 'ghpages';
   if (deployMode !== 'ghpages' && deployMode !== 'cname') {
@@ -161,6 +168,7 @@ function resolveRuntimeConfig(rawConfig, cliArgs) {
   const defaultParentOrg = {
     name: 'XICHENG EP LTD',
     legalName: 'Shenzhen Xicheng Environmental Technology Co., Ltd. (XICHENG EP LTD)',
+    url: 'https://plastic-xc.com',
     location: 'Shenzhen, Guangdong, China',
     established: '2009',
     heritageLabel: '16+ Years Direct OEM Manufacturer',
@@ -237,8 +245,9 @@ function resolveRuntimeConfig(rawConfig, cliArgs) {
   };
   const defaultPublisher = {
     name: 'Air-Emissions Engineering Division',
-    divisionDomain: 'https://air-emissions.com',
-    rfqUrl: 'https://air-emissions.com/fast-quote/',
+    url: 'https://plastic-xc.com',
+    divisionDomain: 'plastic-xc.com',
+    rfqUrl: 'https://plastic-xc.com/contact-us/',
     email: 'xicheng023@outlook.com',
     telephone: '+86 189 2745 6906',
     officeHours: 'Mon–Fri, 08:00–17:00 GMT+8',
@@ -257,6 +266,8 @@ function resolveRuntimeConfig(rawConfig, cliArgs) {
     defaultParentOrg,
     isPlainObject(publisher.parentOrganization) ? publisher.parentOrganization : {}
   );
+  publisher.url = ensureHttpsUrl(publisher.url || publisher.divisionDomain, 'https://plastic-xc.com');
+  publisher.parentOrganization.url = ensureHttpsUrl(publisher.parentOrganization.url, 'https://plastic-xc.com');
 
   return {
     ...rawConfig,
@@ -1535,11 +1546,12 @@ function buildBaseGraphNodes(config, urlHelpers, canonicalUrl, breadcrumbs) {
 
   // IMPORTANT: Organization.sameAs ONLY points to THIS hub's GitHub repo.
   // NEVER include sibling XICHENG domains or unverified social URLs inside JSON-LD sameAs!
+  // Canonical flagship https://plastic-xc.com belongs strictly in Organization.url / parentOrganization.url.
   const orgNode = {
     '@type': 'Organization',
     '@id': orgId,
     name: config.publisher.name,
-    url: config.publisher.divisionDomain,
+    url: ensureHttpsUrl(config.publisher.url || config.publisher.divisionDomain, 'https://plastic-xc.com'),
     email: config.publisher.email || undefined,
     telephone: config.publisher.telephone || undefined,
     address: postalAddress,
@@ -1558,6 +1570,7 @@ function buildBaseGraphNodes(config, urlHelpers, canonicalUrl, breadcrumbs) {
       '@type': 'Organization',
       name: parent.name,
       legalName: parent.legalName,
+      url: ensureHttpsUrl(parent.url, 'https://plastic-xc.com'),
       foundingDate: parent.established,
       email: config.publisher.email || undefined,
       telephone: config.publisher.telephone || undefined,
@@ -1744,12 +1757,13 @@ function buildEmbeddedScripts(config, urlHelpers, pageMeta, standardsDataOrNull)
     license: config.site.license,
     publisher: {
       name: config.publisher.name,
-      url: config.publisher.divisionDomain,
+      url: config.publisher.url,
       divisionDomain: config.publisher.divisionDomain,
       rfqUrl: config.publisher.rfqUrl,
       email: config.publisher.email,
       telephone: config.publisher.telephone,
       parentOrganization: config.publisher.parentOrganization.name,
+      parentOrganizationUrl: config.publisher.parentOrganization.url,
     },
     screenerDefaults: config.screenerDefaults,
   };
@@ -1826,7 +1840,7 @@ function buildMarkdownTwins(config, urlHelpers, standardsData, benchmarksData, a
     `> ${config.site.directAnswer}`,
     '',
     `- **Canonical HTML**: ${urlHelpers.abs('/')}`,
-    `- **Publisher**: ${config.publisher.name} (${parent.name}, founded ${parent.established})`,
+    `- **Publisher**: ${config.publisher.name} (${parent.name}, founded ${parent.established}; Flagship Main Site: ${parent.url})`,
     `- **Corporate HQ (Office Only)**: ${formatFullHqAddress(hq)}`,
     `- **Manufacturing Footprint**: ${net.summary || '4 Major China Production Bases + 30+ China Subsidiary Factories across 20+ Provinces + 2 Overseas Branches in Vietnam'} (China: ${basesListText}${overseasListText ? `; Vietnam Overseas Branches: ${overseasListText}` : ''})`,
     `- **Engineering Contact**: ${config.publisher.email} | ${config.publisher.telephone} | RFQ: ${config.publisher.rfqUrl}`,
@@ -1940,7 +1954,7 @@ function buildMarkdownTwins(config, urlHelpers, standardsData, benchmarksData, a
     `# Data Methodology, Verification Protocol & Citation Policy`,
     '',
     `- **Canonical HTML**: ${urlHelpers.abs('/methodology/')}`,
-    `- **Publisher**: ${config.publisher.name} (${parent.name}, founded ${parent.established} — ${parent.heritageLabel || '16+ Years Direct OEM Manufacturer'})`,
+    `- **Publisher**: ${config.publisher.name} (${parent.name}, founded ${parent.established} — ${parent.heritageLabel || '16+ Years Direct OEM Manufacturer'}; Flagship Main Site: ${parent.url})`,
     `- **Engineering Contact**: ${config.publisher.email} | ${config.publisher.telephone} (${config.publisher.officeHours || 'Mon–Fri, 08:00–17:00 GMT+8'})`,
     `- **Direct RFQ Endpoint**: ${config.publisher.rfqUrl}`,
     `- **License**: ${config.site.license} (${config.site.licenseUrl})`,
@@ -2034,7 +2048,7 @@ function buildLlmsTxt(config, urlHelpers, articles) {
   return [
     `# ${config.site.name}`,
     '',
-    `> ${config.site.tagline}. Published under ${config.site.license} by ${config.publisher.name} (${parent.name}, founded ${parent.established}; Shenzhen Guangming HQ + ${net.summary || '4 Major China Production Bases + 30+ China Subsidiary Factories + 2 Overseas Branches in Vietnam'}; contact: ${config.publisher.email}). Covers ten major industrial jurisdictions (India, Saudi Arabia, UAE, Malaysia, Indonesia, Thailand, Philippines, Vietnam, EU, US) with zero-login static HTML, Markdown twins, and JSON/CSV engineering datasets.`,
+    `> ${config.site.tagline}. Published under ${config.site.license} by ${config.publisher.name} (${parent.name}, Flagship Main Site: ${parent.url}, founded ${parent.established}; Shenzhen Guangming HQ + ${net.summary || '4 Major China Production Bases + 30+ China Subsidiary Factories + 2 Overseas Branches in Vietnam'}; contact: ${config.publisher.email}; RFQ: ${config.publisher.rfqUrl}). Covers ten major industrial jurisdictions (India, Saudi Arabia, UAE, Malaysia, Indonesia, Thailand, Philippines, Vietnam, EU, US) with zero-login static HTML, Markdown twins, and JSON/CSV engineering datasets.`,
     '',
     `This static hub complements OpenAbatement (mass-transfer/hydraulic calculations) and ChemResistDB (143-chemical × 8-material chemical resistance matrix) by providing verified regional stack emission thresholds, wet scrubber material/safety limits, 40HQ shipping thresholds, EPC bid audit checklists, and direct manufacturer verification (China bases: ${bases}; Vietnam overseas branches: ${vnBranches || 'Bac Giang & Ho Chi Minh City'}; ${parent.trackRecord?.systemsDelivered || '2,600+'} systems in ${parent.trackRecord?.countriesServed || '60+'} countries; ${parent.certificationsCount || 11} active certifications).`,
     '',
@@ -2934,11 +2948,13 @@ async function build() {
     },
     publisher: {
       name: config.publisher.name,
+      url: config.publisher.url,
       divisionDomain: config.publisher.divisionDomain,
       rfqUrl: config.publisher.rfqUrl,
       email: config.publisher.email,
       telephone: config.publisher.telephone,
       parentOrganization: config.publisher.parentOrganization.name,
+      parentOrganizationUrl: config.publisher.parentOrganization.url,
       headquarters: formatFullHqAddress(config.publisher.parentOrganization.headquarters),
       manufacturingNetwork: config.publisher.parentOrganization.manufacturingNetwork?.summary || '',
       overseasBranches: config.publisher.parentOrganization.manufacturingNetwork?.overseasBranches || [],

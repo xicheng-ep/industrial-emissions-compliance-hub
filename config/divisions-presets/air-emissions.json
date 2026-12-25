@@ -18,9 +18,13 @@
   },
   "publisher": {
     "name": "Air-Emissions Engineering Division",
-    "divisionDomain": "https://air-emissions.com",
-    "rfqUrl": "https://air-emissions.com/fast-quote/",
-    "email": "xicheng023@outlook.com"
+    "url": "https://plastic-xc.com",
+    "divisionDomain": "plastic-xc.com",
+    "rfqUrl": "https://plastic-xc.com/contact-us/",
+    "email": "xicheng023@outlook.com",
+    "parentOrganization": {
+      "url": "https://plastic-xc.com"
+    }
   },
   "screenerDefaults": {
     "region": "IN",
@@ -38,6 +42,7 @@
       "acid gas emission standards",
       "HCl scrubbing",
       "HF material compatibility",
+      "Vietnam QCVN 19 emission limits",
       "40HQ containerized scrubber"
     ]
   }

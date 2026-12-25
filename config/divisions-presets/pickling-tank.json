@@ -19,9 +19,13 @@
   },
   "publisher": {
     "name": "Pickling-Tank Engineering Division",
-    "divisionDomain": "https://pickling-tank.com",
+    "url": "https://pickling-tank.com",
+    "divisionDomain": "pickling-tank.com",
     "rfqUrl": "https://pickling-tank.com/request-a-quote/",
-    "email": "xicheng023@outlook.com"
+    "email": "xicheng023@outlook.com",
+    "parentOrganization": {
+      "url": "https://plastic-xc.com"
+    }
   },
   "screenerDefaults": {
     "region": "IN",

@@ -28,14 +28,16 @@
   },
   "publisher": {
     "name": "Air-Emissions Engineering Division",
-    "divisionDomain": "https://air-emissions.com",
-    "rfqUrl": "https://air-emissions.com/fast-quote/",
+    "url": "https://plastic-xc.com",
+    "divisionDomain": "plastic-xc.com",
+    "rfqUrl": "https://plastic-xc.com/contact-us/",
     "email": "xicheng023@outlook.com",
     "telephone": "+86 189 2745 6906",
     "officeHours": "Mon–Fri, 08:00–17:00 GMT+8",
     "parentOrganization": {
       "name": "XICHENG EP LTD",
       "legalName": "Shenzhen Xicheng Environmental Technology Co., Ltd. (XICHENG EP LTD)",
+      "url": "https://plastic-xc.com",
       "location": "Shenzhen, Guangdong, China",
       "established": "2009",
       "heritageLabel": "16+ Years Direct OEM Manufacturer",
@@ -250,23 +252,23 @@
   ],
   "divisionDirectory": [
     {
-      "label": "Air-Emissions",
+      "label": "Plastic-XC (Flagship Main Site — Full Product Line)",
+      "url": "https://plastic-xc.com",
+      "rel": "nofollow noopener"
+    },
+    {
+      "label": "Air-Emissions (Vertical)",
       "url": "https://air-emissions.com",
       "rel": "nofollow noopener"
     },
     {
-      "label": "Pickling-Tank",
+      "label": "Pickling-Tank (Vertical)",
       "url": "https://pickling-tank.com",
       "rel": "nofollow noopener"
     },
     {
-      "label": "Xicheng-Lab",
+      "label": "Xicheng-Lab (Vertical)",
       "url": "https://xicheng-lab.com",
-      "rel": "nofollow noopener"
-    },
-    {
-      "label": "Plastic-XC",
-      "url": "https://plastic-xc.com",
       "rel": "nofollow noopener"
     }
   ],
