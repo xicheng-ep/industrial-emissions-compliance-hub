@@ -2,8 +2,11 @@
   <div class="container">
     <div class="subhero-row">
       <div class="subhero-main">
-        {{BREADCRUMB_HTML}}
-        <span class="hero-kicker">{{ARTICLE_CATEGORY}}</span>
+        <div class="subhero-top-row">
+          {{BREADCRUMB_HTML}}
+          <span class="subhero-sep" aria-hidden="true">&middot;</span>
+          <span class="hero-kicker">{{ARTICLE_CATEGORY}}</span>
+        </div>
         <h1>{{ARTICLE_TITLE}}</h1>
         <p class="subhero-brief">{{ARTICLE_SUBTITLE}}</p>
         <div class="subhero-meta-strip">

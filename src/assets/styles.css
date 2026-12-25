@@ -617,11 +617,19 @@ td[data-num],
 
 @media (max-width: 860px) {
   .primary-nav,
+  .btn.header-cta,
+  .btn.header-cta-desktop,
   .header-cta-desktop {
-    display: none;
+    display: none !important;
   }
   .mobile-nav-details {
     display: block;
+  }
+}
+
+@media (max-width: 640px) {
+  .site-header .header-inner {
+    padding-inline: 28px;
   }
 }
 
@@ -647,7 +655,17 @@ td[data-num],
   text-decoration: none;
   cursor: pointer;
   white-space: nowrap;
+  max-width: 100%;
   transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+@media (max-width: 640px) {
+  .btn {
+    white-space: normal;
+    text-align: center;
+    line-height: 1.35;
+    overflow-wrap: break-word;
+  }
 }
 
 .btn:hover {
@@ -1087,39 +1105,63 @@ td[data-num],
 }
 
 /* ==========================================================================
-   7. Compact Subpage Editorial Subhero (<= 220px Desktop)
+   7. Compact Subpage Editorial Subhero (<= 225px Desktop)
    ========================================================================== */
 
 .editorial-subhero {
   background: linear-gradient(135deg, var(--navy-950) 0%, #0e2034 60%, var(--navy-850) 100%);
   color: #f8fafc;
-  padding-block: clamp(1.15rem, 2vw, 1.65rem);
+  padding-block: clamp(0.85rem, 1.35vw, 1.15rem);
   border-bottom: 2px solid var(--accent-emerald);
 }
 
 .subhero-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  gap: 1.25rem;
+  gap: 1.15rem;
   align-items: end;
 }
 
 .subhero-main {
   min-width: 0;
-  max-width: 82ch;
+  max-width: 96ch;
+}
+
+.subhero-top-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.6rem;
+  margin-bottom: 0.3rem;
+}
+
+.subhero-top-row .breadcrumb {
+  margin-bottom: 0;
+}
+
+.subhero-top-row .hero-kicker {
+  margin-bottom: 0;
+  font-size: 0.74rem;
+}
+
+.subhero-sep {
+  color: rgba(203, 213, 225, 0.45);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
 }
 
 .editorial-subhero h1 {
   color: #ffffff;
-  font-size: clamp(1.38rem, 2.1vw, 1.85rem);
-  margin-bottom: 0.45rem;
+  font-size: clamp(1.32rem, 1.85vw, 1.68rem);
+  line-height: 1.2;
+  margin-bottom: 0.3rem;
 }
 
 .subhero-brief {
-  font-size: 0.92rem;
-  line-height: 1.52;
+  font-size: 0.89rem;
+  line-height: 1.46;
   color: var(--ink-dark-body);
-  margin-bottom: 0.55rem;
+  margin-bottom: 0.4rem;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -1129,9 +1171,9 @@ td[data-num],
 .subhero-meta-strip {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem 1.15rem;
+  gap: 0.3rem 1.05rem;
   font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   color: var(--ink-dark-muted);
 }
 

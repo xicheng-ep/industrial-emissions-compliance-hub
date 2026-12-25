@@ -622,7 +622,7 @@
     if (diaNominalM <= CONTAINER_40HQ_MAX_DIA_M) {
       shippingClass = "40HQ-SINGLE";
       shippingBadgeClass = diaNominalM > 2.0 ? "badge-warn" : "badge-ok";
-      shippingHeadline = "Single-Piece 40HQ Friendly (<= 2.20 m)";
+      shippingHeadline = "Single-Piece 40HQ Friendly (\u2264\u00A02.20\u00A0m)";
       shippingDetail =
         diaNominalM > 2.0
           ? "Near 2.20 m practical OD cap (40HQ door width 2.34 m). Confirm external nozzle/flange projection or ship loose nozzles to keep standard 40HQ dry container freight."
@@ -630,13 +630,13 @@
     } else if (diaNominalM <= DUAL_TRAIN_THRESHOLD_M) {
       shippingClass = "40HQ-SPLIT-SHELL";
       shippingBadgeClass = "badge-warn";
-      shippingHeadline = "Bolted Flanged Split-Shell Required (> 2.20 m)";
+      shippingHeadline = "Bolted Flanged Split-Shell Required (>\u00A02.20\u00A0m)";
       shippingDetail =
         "Diameter exceeds 2.20 m 40HQ door envelope. Specify factory-hydrotested bolted flanged split-shell segments to containerize inside standard 40HQ dry containers and avoid 2x-4x Open-Top / Flat-Rack surcharges.";
     } else {
       shippingClass = "DUAL-TRAIN-OR-SPLIT";
       shippingBadgeClass = "badge-warn";
-      shippingHeadline = "Dual-Train Parallel Towers or Field-Bolted Split-Shell (> 3.60 m)";
+      shippingHeadline = "Dual-Train Parallel Towers or Field-Bolted Split-Shell (>\u00A03.60\u00A0m)";
       shippingDetail =
         "Large cross-section exceeds single-container transport. Consider splitting into 2 parallel trains (<= 2.20 m each where practical for 40HQ shipping & N+1 uptime) or modular field-bolted sections.";
     }
@@ -1213,7 +1213,7 @@
                   <button type="button" class="popover-item" data-gs-export="markdown">Copy Markdown Summary</button>
                   <button type="button" class="popover-item" data-gs-export="csv">Download CSV Spec</button>
                   <button type="button" class="popover-item" data-gs-export="json">Download JSON Spec</button>
-                  <button type="button" class="popover-item" data-gs-export="hash">Copy Shareable #hash URL</button>
+                  <button type="button" class="popover-item" data-gs-export="hash">Copy Shareable Spec Link</button>
                 </div>
               </details>
               <a class="btn btn-primary" id="gs-rfq-cta" href="#" target="_blank" rel="noopener">Request Flagship Quote &rarr;</a>
@@ -1369,9 +1369,9 @@
           : "";
 
       if (handoffCopy) {
-        handoffCopy.innerHTML = `<p><strong>Stamped sizing &amp; P&amp;ID review:</strong> Prefills these parameters directly to <code>${escapeHtml(
+        handoffCopy.innerHTML = `<p><strong>Stamped sizing &amp; P&amp;ID review:</strong> Transfers your calculated flow, gas, temperature, and jurisdiction directly into the <code>${escapeHtml(
           domainLabel
-        )}</code> via clean <code>#hash</code> state.${compactFullLink}</p>`;
+        )}</code> engineering RFQ form.${compactFullLink}</p>`;
       }
       if (rfqCta) {
         rfqCta.setAttribute("href", rfqHandoffUrl);
@@ -1529,8 +1529,8 @@
           }
           const ok = await copyToClipboard(currentResult.shareableUrl);
           if (ok) {
-            flashButtonFeedback(btn, "Copied #hash URL!");
-            announceStatus("Copied shareable #hash link to clipboard.");
+            flashButtonFeedback(btn, "Copied Spec Link!");
+            announceStatus("Copied shareable specification link to clipboard.");
           }
         }
       });
