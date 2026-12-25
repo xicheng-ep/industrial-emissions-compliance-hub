@@ -28,36 +28,37 @@
   <text x="42" y="91" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#15803d">CASE A: TOWER Ø &lt;= 2.20 m — SINGLE-PIECE 40HQ FCL</text>
 
   <!-- 40HQ Rear Door Cross-Section (Left) -->
-  <rect x="148" y="126" width="200" height="202" fill="#ffffff" stroke="#111827" stroke-width="2.2"/>
+  <rect x="148" y="122" width="200" height="194" fill="#ffffff" stroke="#111827" stroke-width="2.2"/>
   <!-- Container Corrugation Marks -->
-  <line x1="142" y1="126" x2="142" y2="328" stroke="#94a3b8" stroke-width="2" stroke-dasharray="8,6"/>
-  <line x1="354" y1="126" x2="354" y2="328" stroke="#94a3b8" stroke-width="2" stroke-dasharray="8,6"/>
+  <line x1="142" y1="122" x2="142" y2="316" stroke="#94a3b8" stroke-width="2" stroke-dasharray="8,6"/>
+  <line x1="354" y1="122" x2="354" y2="316" stroke="#94a3b8" stroke-width="2" stroke-dasharray="8,6"/>
 
   <!-- Width Dimension Line (2.34 m Door Opening) -->
-  <line x1="148" y1="114" x2="348" y2="114" stroke="#111827" stroke-width="1.2" marker-start="url(#dim-arrow)" marker-end="url(#dim-arrow)"/>
-  <text x="248" y="110" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600" fill="#111827">40HQ Door Width: 2.34 m</text>
+  <line x1="148" y1="112" x2="348" y2="112" stroke="#111827" stroke-width="1.2" marker-start="url(#dim-arrow)" marker-end="url(#dim-arrow)"/>
+  <text x="248" y="109" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600" fill="#111827">40HQ Door Width: 2.34 m</text>
 
   <!-- Height Dimension Line (2.58 m Door Height) -->
-  <line x1="128" y1="126" x2="128" y2="328" stroke="#111827" stroke-width="1.2" marker-start="url(#dim-arrow)" marker-end="url(#dim-arrow)"/>
-  <text x="118" y="232" text-anchor="middle" transform="rotate(-90 118 232)" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600" fill="#111827">Door Height: 2.58 m</text>
+  <line x1="128" y1="122" x2="128" y2="316" stroke="#111827" stroke-width="1.2" marker-start="url(#dim-arrow)" marker-end="url(#dim-arrow)"/>
+  <text x="118" y="220" text-anchor="middle" transform="rotate(-90 118 220)" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600" fill="#111827">Door Height: 2.58 m</text>
 
   <!-- Single-Piece Scrubber Cross-Section Circle (<= 2.20 m) -->
-  <circle cx="248" cy="222" r="82" fill="#edf4fb" stroke="#0056a3" stroke-width="2.8"/>
-  <circle cx="248" cy="222" r="72" fill="none" stroke="#93b8dc" stroke-width="1.4" stroke-dasharray="4,3"/>
+  <circle cx="248" cy="212" r="80" fill="#edf4fb" stroke="#0056a3" stroke-width="2.8"/>
+  <circle cx="248" cy="212" r="70" fill="none" stroke="#93b8dc" stroke-width="1.4" stroke-dasharray="4,3"/>
   <!-- Diameter Arrow Inside Circle -->
-  <line x1="170" y1="222" x2="326" y2="222" stroke="#15803d" stroke-width="1.5" marker-start="url(#dim-arrow)" marker-end="url(#dim-arrow)"/>
-  <rect x="200" y="206" width="96" height="30" rx="1" fill="#ffffff" stroke="#cfd7e0"/>
-  <text x="248" y="219" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#15803d">Ø &lt;= 2.20 m</text>
-  <text x="248" y="231" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" fill="#5b6675">Monolithic Shell</text>
+  <line x1="172" y1="212" x2="324" y2="212" stroke="#15803d" stroke-width="1.5" marker-start="url(#dim-arrow)" marker-end="url(#dim-arrow)"/>
+  <rect x="200" y="196" width="96" height="30" rx="1" fill="#ffffff" stroke="#cfd7e0"/>
+  <text x="248" y="209" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#15803d">Ø &lt;= 2.20 m</text>
+  <text x="248" y="221" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" fill="#5b6675">Monolithic Shell</text>
 
-  <!-- Low-Profile Steel Shipping Cradle -->
-  <path d="M 180 304 L 204 294 L 292 294 L 316 304 L 316 326 L 180 326 Z" fill="#e5e9ef" stroke="#111827" stroke-width="1.4"/>
-  <text x="248" y="319" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="600" fill="#111827">LOW-PROFILE SKID CRADLE (~150 mm)</text>
+  <!-- Low-Profile Steel Shipping Cradle (Clean Unobstructed Label Below Base) -->
+  <path d="M 180 296 L 204 287 L 292 287 L 316 296 L 316 314 L 180 314 Z" fill="#e5e9ef" stroke="#111827" stroke-width="1.4"/>
+  <line x1="248" y1="314" x2="248" y2="322" stroke="#5b6675" stroke-width="1" stroke-dasharray="2,2"/>
+  <text x="248" y="335" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="600" fill="#111827">LOW-PROFILE SKID CRADLE (~150 mm)</text>
 
   <!-- Clearance Annotation -->
-  <text x="366" y="218" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="600" fill="#15803d">70 mm+</text>
-  <text x="366" y="232" font-family="IBM Plex Sans, Arial, sans-serif" font-size="10" fill="#374151">side clearance</text>
-  <text x="366" y="245" font-family="IBM Plex Sans, Arial, sans-serif" font-size="10" fill="#374151">per wall</text>
+  <text x="366" y="208" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="600" fill="#15803d">70 mm+</text>
+  <text x="366" y="222" font-family="IBM Plex Sans, Arial, sans-serif" font-size="10" fill="#374151">side clearance</text>
+  <text x="366" y="235" font-family="IBM Plex Sans, Arial, sans-serif" font-size="10" fill="#374151">per wall</text>
 
   <!-- Case A Summary Box -->
   <rect x="42" y="344" width="412" height="74" rx="1" fill="#ffffff" stroke="#e5e9ef"/>

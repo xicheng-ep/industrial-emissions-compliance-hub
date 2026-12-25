@@ -1392,9 +1392,11 @@
             </tr>
             <tr>
               <th scope="row">Flow &amp; Thermal Duty</th>
-              <td class="mono">${escapeHtml(formatNumber(flowM3h, 0))} m³/h (${escapeHtml(
-        formatNumber(flowM3h, 0)
-      )} cumtr/hr) &middot; ${escapeHtml(formatNumber(state.tempC, 0))} °C</td>
+              <td class="mono">${escapeHtml(formatNumber(flowM3h, 0))} ${
+        state.unit === "cumtrhr" ? "cumtr/hr" : "m³/h"
+      } (${escapeHtml(formatNumber(flowCfm, 0))} CFM) &middot; ${escapeHtml(
+        formatNumber(state.tempC, 0)
+      )} °C</td>
               <td><span class="status-dot ${tempDot}" aria-hidden="true"></span>${escapeHtml(tempStatus)}</td>
             </tr>
             <tr>

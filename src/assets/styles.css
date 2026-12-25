@@ -365,8 +365,7 @@ pre code {
   position: sticky;
   top: 0;
   z-index: 90;
-  background: rgba(255, 255, 255, 0.97);
-  backdrop-filter: blur(8px);
+  background: #ffffff;
   border-bottom: 1px solid var(--border-weak);
 }
 
@@ -665,33 +664,60 @@ body.page-standards .header-cta-desktop {
 }
 
 /* --------------------------------------------------------------------------
-   7. Light-First Editorial Split Hero & 4-KPI Hairline Strip (Home)
+   7. Full-Bleed Architectural Homepage Hero & 4-KPI Hairline Strip (Home)
    -------------------------------------------------------------------------- */
 .editorial-hero {
-  background: var(--bg-canvas);
-  border-bottom: 1px solid var(--border-weak);
-  padding-block: clamp(2rem, 4vw, 3.35rem);
-}
-
-.hero-split {
-  display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-  gap: clamp(1.75rem, 4vw, 3.75rem);
+  position: relative;
+  overflow: hidden;
+  min-block-size: clamp(480px, 60vh, 620px);
+  display: flex;
   align-items: center;
+  background: #e8eef4;
+  border-bottom: 1px solid var(--border-std);
+  padding: 0;
 }
 
-.hero-copy h1 {
-  margin-bottom: 1rem;
+.hero-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 60% 42%;
+  z-index: 0;
+  display: block;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding-block: clamp(2.5rem, 4.5vw, 3.75rem);
+}
+
+.hero-panel {
+  max-width: 560px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  border-left: 3px solid var(--brand-primary);
+  border-radius: var(--radius);
+  padding: clamp(1.6rem, 2.5vw, 2.25rem);
+  box-shadow: 0 12px 36px rgba(15, 23, 42, 0.12);
+}
+
+.hero-panel h1 {
+  font-size: clamp(1.85rem, 2.6vw, 2.5rem);
+  line-height: 1.14;
+  margin-bottom: 0.85rem;
 }
 
 .hero-abstract {
-  font-size: 0.985rem;
-  line-height: 1.62;
+  font-size: 0.95rem;
+  line-height: 1.58;
   color: var(--ink-secondary);
-  max-width: 60ch;
-  padding-left: 1rem;
-  border-left: 2px solid var(--brand-primary);
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.35rem;
 }
 
 .hero-cta-row {
@@ -701,8 +727,20 @@ body.page-standards .header-cta-desktop {
   gap: 0.7rem;
 }
 
-.hero-photo {
+.hero-plaque {
+  position: absolute;
+  right: clamp(1rem, 2.5vw, 2rem);
+  bottom: 1rem;
+  z-index: 2;
   margin: 0;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--ink-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.35;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid rgba(207, 215, 224, 0.92);
+  border-radius: var(--radius);
 }
 
 /* Unobstructed Photography Frame */
@@ -2726,10 +2764,6 @@ body.page-standards .geo-answer-text {
 }
 
 @media (max-width: 1024px) {
-  .hero-split {
-    grid-template-columns: 1fr;
-  }
-
   .screener-workbench {
     grid-template-columns: 1fr;
   }
@@ -2769,7 +2803,46 @@ body.page-standards .geo-answer-text {
   }
 }
 
+@media (max-width: 1023px) {
+  .hero-plaque {
+    display: none;
+  }
+}
+
 @media (max-width: 860px) {
+  .editorial-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    min-block-size: auto;
+    background: var(--bg-canvas);
+  }
+
+  .hero-bg-img {
+    position: static;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: 60% 42%;
+  }
+
+  .hero-inner {
+    padding-block: 0;
+  }
+
+  .hero-panel {
+    max-width: 100%;
+    background: var(--bg-canvas);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border: 0;
+    border-top: 3px solid var(--brand-primary);
+    border-radius: 0;
+    box-shadow: none;
+    padding: 1.25rem 0 1.5rem;
+  }
+
   .primary-nav {
     display: none;
   }
@@ -2890,9 +2963,50 @@ body.page-standards .geo-answer-text {
     border-bottom: 0;
   }
 
+  .calc-sheet-ledger-wrap {
+    overflow-x: visible;
+  }
+
+  .calc-ledger-table,
+  .calc-ledger-table tbody,
+  .calc-ledger-table tr,
+  .calc-ledger-table th,
+  .calc-ledger-table td {
+    display: block;
+    width: 100% !important;
+  }
+
+  .calc-ledger-table thead {
+    display: none;
+  }
+
+  .calc-ledger-table tbody tr {
+    padding: 0.55rem 0;
+    border-bottom: 1px solid var(--border-weak);
+  }
+
+  .calc-ledger-table tbody tr:last-child {
+    border-bottom: 0;
+  }
+
   .calc-ledger-table tbody th {
+    padding: 0 0 0.16rem;
+    border: 0;
+    font-size: 0.75rem;
+    color: var(--ink-muted);
     white-space: normal;
-    width: 38%;
+  }
+
+  .calc-ledger-table tbody td {
+    padding: 0.08rem 0;
+    border: 0;
+    font-size: 0.84rem;
+    overflow-wrap: anywhere;
+  }
+
+  .calc-ledger-table tbody td:nth-of-type(2) {
+    font-size: 0.78rem;
+    color: var(--ink-muted);
   }
 
   .calc-gate-row {
